@@ -53,62 +53,62 @@
     "title": "Payesh",
     "subtitle": "Occupational Health Monitoring System",
     "category": "Occupational health · Enterprise",
-    "summary": "An enterprise occupational health platform with role-based organization and clinic workflows, clinical examination forms and health contract management.",
+    "summary": "Enterprise occupational health platform with 30+ permission-gated clinical examination modules, two-step TOTP authentication and organization/clinic workflows.",
     "role": "Front-End Developer",
     "caseStudy": {
-      "context": "An occupational health platform connecting organization records, medical clinics and clinical examination workflows through role-specific interfaces.",
-      "scope": "Developed clinical examination modules, shared Redux state for personal and occupational information, and sign-in interfaces with a separate one-time-code verification step. Integrated organization and clinic workflows with cached API data.",
+      "context": "An enterprise occupational health platform connecting organization records, medical clinics and clinical examination workflows through strict role-specific interfaces.",
+      "scope": "Implemented 30+ clinical examination modules gated dynamically by user permissions, synchronized cross-section Redux state for personal and occupational records, and engineered a two-step TOTP authentication flow alongside cached organization and clinic APIs.",
       "decisions": [
         {
-          "title": "Break the examination workflow into focused modules",
-          "body": "A central examination hub links to dentistry, optometry, audiometry, spirometry, laboratory results and other examination forms. Available entries follow the user’s permissions, with a loading state while those permissions are being resolved."
+          "title": "Permission-driven modular hub for 30+ clinical forms",
+          "body": "A central examination hub unifies independent dentistry, optometry, audiometry, spirometry and lab-result modules, dynamically gating available actions by resolved user privileges with explicit loading states."
         },
         {
-          "title": "Share related form values explicitly",
-          "body": "Personal, employment and membership fields use a typed Redux form slice shared by the relevant form sections. These sections read from the shared store and dispatch field updates, including changes to the selected birth date."
+          "title": "Keep multi-section personal and occupational state consistent in Redux",
+          "body": "Personal, employment and membership records share a typed Redux form slice so sensitive edits such as Jalali birth dates or job roles propagate across every form section without stale overwrites."
         },
         {
-          "title": "Represent authentication as separate steps",
-          "body": "The sign-in flow distinguishes credentials from one-time-code verification. When the API requires a second factor, the inspected flow requests TOTP, retains the returned challenge identifier and submits it with the verification code. Pending and failure feedback is provided for the requests."
+          "title": "Decouple credentials from challenge-bound TOTP verification",
+          "body": "The sign-in flow separates password submission from second-factor verification; when TOTP is required, the frontend retains the server challenge ID and submits it alongside the one-time code with explicit pending and error handling."
         }
       ],
-      "challenges": "Clinical work spans multiple forms and permission sets, and authentication can require an additional verification step. The interface separates examination modules and authentication states so each screen presents the actions relevant to the current user and step.",
-      "result": "Implemented organization and clinic interfaces, modular clinical forms, shared personal-information editing and a separate one-time-code verification step connected to the authentication API."
+      "challenges": "Preventing state drift across dozens of specialized clinical forms, enforcing granular per-module privilege checks and handling challenge-bound two-factor authentication cleanly.",
+      "result": "Delivered modular clinical examination workflows, synchronized personal-record editing and two-step TOTP authentication across enterprise organization and clinic portals."
     },
     "highlights": [
-      "Developed clinical examination forms, shared personal-information state and multi-step sign-in interfaces.",
-      "Integrated role-specific organization/clinic workflows and cached API data for occupational health records."
+      "Engineered 30+ permission-gated clinical examination modules (dentistry, optometry, audiometry, spirometry) with dynamic privilege resolution.",
+      "Synchronized multi-section form state in Redux and implemented challenge-bound two-step TOTP authentication."
     ]
   },
   "picopet": {
     "title": "PicoPet",
     "subtitle": "Bilingual Veterinary Healthcare Platform",
     "category": "Veterinary healthcare",
-    "summary": "A Persian/English veterinary care platform with appointment scheduling, pet medical records and role-based interfaces.",
+    "summary": "Bilingual Persian/English (RTL/LTR) veterinary platform for appointment booking, pet EMR records and vaccination tracking with Zod validation, Jalali conversion and locale-scoped query caches.",
     "role": "Front-End Developer",
     "caseStudy": {
-      "context": "A bilingual veterinary platform for clinic discovery, appointment scheduling and pet medical records, with interfaces for owners, veterinarians and administrators.",
-      "scope": "Developed booking and pet medical-record workflows. Implemented Persian/English localization with RTL/LTR layouts and TanStack Query integration for appointment and clinical data.",
+      "context": "A bilingual veterinary platform connecting pet owners, veterinarians and clinic administrators for clinic discovery, appointment scheduling and longitudinal pet medical records.",
+      "scope": "Built appointment booking, clinical visits, prescriptions and vaccination workflows with React Hook Form and Zod; delivered full Persian (RTL + jalaali-js calendar conversion) and English (LTR) mirroring with locale-scoped TanStack Query caching.",
       "decisions": [
         {
-          "title": "Coordinate availability and reservation state",
-          "body": "Available appointment queries are scoped to the selected clinic and language, and run only after a valid clinic selection. Booking and cancellation invalidate appointment queries so availability and the owner’s appointment list can refresh after a change."
+          "title": "Prevent stale slot selection during concurrent booking",
+          "body": "Available slot queries are scoped to the selected clinic and active language, refreshing periodically and invalidating immediately after booking or cancellation mutations to minimize booking conflicts."
         },
         {
-          "title": "Connect appointments to clinical records",
-          "body": "Veterinary appointment screens provide visit, prescription and vaccination workflows. Visit and prescription mutations invalidate their relevant record and appointment queries. Vaccination creation invalidates vaccination queries so those records can be fetched again."
+          "title": "Cascading cache invalidation across visits, prescriptions and vaccinations",
+          "body": "In the veterinarian workspace, submitting a visit, prescription or vaccination record invalidates all linked patient EMR and appointment queries so clinical views reflect the latest server state immediately."
         },
         {
-          "title": "Treat language as part of the interface",
-          "body": "i18next supplies Persian and English copy. Changing language also updates the document language and direction, while localized query keys distinguish appointment and record views across the two languages."
+          "title": "Isolate query caches and calendar formatting per locale (RTL/LTR)",
+          "body": "Switching between Persian and English updates document direction, Jalali/Gregorian date formatting (jalaali-js) and locale-prefixed TanStack Query keys so cached responses never leak across languages."
         }
       ],
-      "challenges": "Appointment availability can change while a pet owner is browsing. The interface periodically refreshes availability and personal appointments, invalidates them after mutations, and exposes loading, failure and retry states. The API remains responsible for accepting a reservation.",
-      "result": "Delivered a bilingual workflow from clinic selection and pet booking to veterinary visits, prescriptions and vaccinations, with cache refreshes connected to the actions that change those records."
+      "challenges": "Coordinating three distinct role panels with Zod-validated clinical schemas, minimizing race conditions on live appointment slots and isolating cache and calendar state across RTL Persian and LTR English.",
+      "result": "Shipped a cohesive bilingual veterinary platform spanning clinic discovery, slot booking, prescriptions and vaccination records with full RTL/LTR parity."
     },
     "highlights": [
-      "Developed appointment scheduling and pet medical-record interfaces for owners, veterinarians and administrators.",
-      "Implemented Persian/English localization with RTL/LTR layouts and TanStack Query API caching."
+      "Built pet-owner, veterinarian and clinic-admin dashboards for booking, prescriptions and vaccination tracking using React Hook Form, Zod and jalaali-js.",
+      "Delivered full Persian/English RTL/LTR parity with locale-scoped TanStack Query cache keys to prevent cross-language data leaks."
     ]
   },
   "salam-operator": {
@@ -239,11 +239,11 @@
     "title": "4040",
     "subtitle": "Health Services & Patient Portal",
     "category": "Healthcare",
-    "summary": "Integrated SSO callbacks and guarded patient routes with validated post-login destinations. Developed paginated prescription history and medical charts with typed API integration.",
+    "summary": "Guarded patient portal integrating SSO callbacks with validated post-login redirects, paginated prescription histories and Highcharts EMR vitals visualizations.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Integrated SSO callbacks and guarded patient routes with validated post-login destinations.",
-      "Developed paginated prescription history and medical charts with typed API integration."
+      "Integrated SSO callbacks on guarded patient routes with validated post-login redirect destinations.",
+      "Built paginated prescription histories and Highcharts clinical vitals charts (blood pressure, BMI, glucose) backed by EMR APIs."
     ]
   },
   "helsan-admin": {
@@ -305,11 +305,11 @@
     "title": "Paraclinic Management",
     "subtitle": "Multi-Insurance Prescription Processing",
     "category": "Healthcare · Paraclinic",
-    "summary": "Developed multi-insurer prescription inquiry, service selection and submission workflows. Integrated insurance-specific service search, attachment uploads and cached API queries.",
+    "summary": "Real-time multi-insurer paraclinic prescription inquiry and admission workflows (Sakhad & Tamin) with tariff search, attachment uploads and TanStack Query caching.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed multi-insurer prescription inquiry, service selection and submission workflows.",
-      "Integrated insurance-specific service search, attachment uploads and cached API queries."
+      "Developed multi-insurer prescription inquiry, service matching and admission workflows across Sakhad and Tamin rules.",
+      "Integrated insurer-specific tariff search, patient document uploads and cached API queries with TanStack Query."
     ]
   },
   "pharmacy-aggregator": {

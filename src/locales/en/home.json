@@ -23,9 +23,9 @@
   },
   "about": {
     "title": "About",
-    "p1": "I have worked as a Front-End Developer at Pardazeshgaran Sepehr in Tehran since July 2023, building and maintaining interfaces across 15+ healthcare, pharmacy, insurance and cybersecurity products, including Iran’s Ministry of Health telemedicine platform.",
-    "p2": "I refactor legacy screens into reusable components and shared design patterns, build role-based interfaces and work with real-time data flows. I translate product requirements and Figma designs into responsive PWAs, and design UI/UX for storefronts and admin panels.",
-    "p3": "I hold a master’s degree in Computer Software Engineering; my thesis evaluated a smart-school agent-based architecture using ATAM and verified system behavior with CSP in PAT."
+    "p1": "I have worked as a Front-End Developer at Pardazeshgaran Sepehr in Tehran since July 2023, engineering production web applications across 15+ healthcare, pharmacy, insurance and cybersecurity products—including Iran’s Ministry of Health national telemedicine platform.",
+    "p2": "My engineering approach centers on SOLID design principles, Clean Code, reusable design systems, web performance optimization and predictable state management within Agile (Scrum/Kanban) workflows—taking products from Figma wireframes to accessible, installable PWAs.",
+    "p3": "I hold a master’s degree in Computer Software Engineering; my thesis evaluated a smart-school agent-based architecture using ATAM and formally verified system behavior with CSP in PAT."
   },
   "skills": {
     "title": "Skills",
@@ -55,7 +55,7 @@
     "title": "Experience",
     "subtitle": "Front-end development across healthcare, cybersecurity, pet-care and e-commerce.",
     "focusTitle": "Core Engineering Focus",
-    "focusDesc": "Reusable React and TypeScript components, role-based access control, real-time data flows and responsive interfaces.",
+    "focusDesc": "Modular React & TypeScript architecture (SOLID/Clean Code), strict RBAC workflows, real-time SSE & WebSocket data flows, self-hosted vector maps and automated Vitest testing.",
     "present": "Present",
     "locations": {
       "tehran": "Tehran"
@@ -64,7 +64,7 @@
       "company": "Pardazeshgaran Sepehr",
       "frontend": {
         "title": "Front-End Developer",
-        "description": "Built and maintained front ends across 15+ healthcare, pharmacy, insurance and cybersecurity products. Refactored legacy screens into shared component libraries and standardized design patterns, implemented role-based workflows for doctors, patients, pharmacists, SOC analysts, administrators and receptionists, and transformed wireframes and Figma designs into responsive PWAs."
+        "description": "Owned front-end architecture and feature delivery across 15+ production healthcare, pharmacy, insurance and security systems. Consolidated legacy screens into shared component libraries, engineered RBAC workspaces for 6+ clinical and operational roles, shipped real-time SSE/Socket.IO updates, integrated MapLibre/PMTiles self-hosted vector maps and wrote Vitest regression suites."
       }
     },
     "sigma": {

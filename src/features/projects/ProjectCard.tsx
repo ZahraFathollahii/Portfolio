@@ -83,10 +83,10 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
               {project.hasCaseStudy && (
                 <span
                   aria-hidden
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-text"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent"
                 >
                   {tActions("viewCaseStudy")}
-                  <FiArrowRight className="size-3.5 rtl:-scale-x-100" />
+                  <FiArrowRight className="size-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:motion-safe:group-hover:-translate-x-0.5" />
                 </span>
               )}
               {project.url && (
