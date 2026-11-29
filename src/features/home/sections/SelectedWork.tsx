@@ -76,6 +76,7 @@ export async function SelectedWork({ locale }: SelectedWorkProps) {
 
       {archiveItems.length > 0 && (
         <ProjectArchive
+          locale={locale}
           title={t("work.archiveTitle")}
           subtitle={t("work.archiveSubtitle")}
           countLabel={formatNumber(archiveItems.length, locale)}

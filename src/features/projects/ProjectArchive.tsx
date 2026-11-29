@@ -4,6 +4,8 @@ import { useState, type ReactNode } from "react";
 import { FiChevronDown, FiChevronUp, FiLayers } from "react-icons/fi";
 
 import { cn } from "@/lib/cn";
+import { formatNumber } from "@/lib/format";
+import type { Locale } from "@/i18n/settings";
 
 export type ArchiveDomain = "healthcare" | "pharmacy" | "enterprise";
 
@@ -18,6 +20,7 @@ export type ArchiveItem = {
 type FilterKey = "all" | ArchiveDomain;
 
 type ProjectArchiveProps = {
+  locale: Locale;
   title: string;
   subtitle: string;
   countLabel: string;
@@ -29,6 +32,7 @@ type ProjectArchiveProps = {
 
 /** Creative interactive archive: compact preview pills when collapsed, domain-filtered grid when expanded. */
 export function ProjectArchive({
+  locale,
   title,
   subtitle,
   countLabel,
@@ -167,7 +171,7 @@ export function ProjectArchive({
                 >
                   <span>{filterLabels[key]}</span>
                   <span className="font-mono text-[11px] opacity-80">
-                    ({domainCounts[key]})
+                    ({formatNumber(domainCounts[key], locale)})
                   </span>
                 </button>
               );

@@ -29,7 +29,7 @@
 
 @media (max-width: 480px) {
   .actions > a {
-    flex: 1;
+    flex: 1 1 11rem;
     padding-inline: 1rem;
   }
 }
