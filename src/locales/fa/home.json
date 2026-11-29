@@ -112,6 +112,10 @@
     },
     "personal": {
       "title": "اطلاعات فردی",
+      "birthDateLabel": "تاریخ تولد",
+      "birthDateValue": "۵ شهریور ۱۳۷۹",
+      "maritalStatusLabel": "وضعیت تأهل",
+      "maritalStatusValue": "مجرد",
       "locationLabel": "موقعیت مکانی",
       "locationValue": "تهران، ایران",
       "availabilityLabel": "وضعیت همکاری",

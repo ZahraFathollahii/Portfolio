@@ -112,6 +112,10 @@
     },
     "personal": {
       "title": "Personal Details",
+      "birthDateLabel": "Date of Birth",
+      "birthDateValue": "August 26, 2000",
+      "maritalStatusLabel": "Marital Status",
+      "maritalStatusValue": "Single",
       "locationLabel": "Location",
       "locationValue": "Tehran, Iran",
       "availabilityLabel": "Status",

@@ -98,32 +98,47 @@ export async function Research({ locale }: ResearchProps) {
               {t("research.personal.title")}
             </Heading>
           </div>
-          <div className="mt-4 space-y-2 text-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 py-2">
-              <span className="text-muted">
-                {t("research.personal.locationLabel")}
-              </span>
-              <span className="font-semibold text-text">
-                {t("research.personal.locationValue")}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 py-2">
-              <span className="text-muted">
-                {t("research.personal.availabilityLabel")}
-              </span>
-              <span className="font-semibold text-accent">
-                {t("research.personal.availabilityValue")}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <span className="text-muted">
-                {t("research.personal.workModeLabel")}
-              </span>
-              <span className="font-semibold text-text">
-                {t("research.personal.workModeValue")}
-              </span>
-            </div>
-          </div>
+          <dl className="mt-4 divide-y divide-border/50 text-sm">
+            {[
+              {
+                label: t("research.personal.birthDateLabel"),
+                value: t("research.personal.birthDateValue"),
+              },
+              {
+                label: t("research.personal.maritalStatusLabel"),
+                value: t("research.personal.maritalStatusValue"),
+              },
+              {
+                label: t("research.personal.locationLabel"),
+                value: t("research.personal.locationValue"),
+              },
+              {
+                label: t("research.personal.availabilityLabel"),
+                value: t("research.personal.availabilityValue"),
+                accent: true,
+              },
+              {
+                label: t("research.personal.workModeLabel"),
+                value: t("research.personal.workModeValue"),
+              },
+            ].map(({ label, value, accent }) => (
+              <div
+                key={label}
+                className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-1 last:pb-0"
+              >
+                <dt className="text-muted">{label}</dt>
+                <dd
+                  className={
+                    accent
+                      ? "font-semibold text-accent"
+                      : "font-semibold text-text"
+                  }
+                >
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Card>
       </div>
     </Section>
