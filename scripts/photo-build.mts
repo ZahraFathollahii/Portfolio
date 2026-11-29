@@ -42,12 +42,19 @@ if (Math.min(width, height) < photoFiles.size) {
 }
 
 // rotate() applies the EXIF orientation before the metadata is dropped;
-// "attention" crops the square around the most salient region (the face).
+// for vertical portraits, frame from the upper-third so headroom and face stay centered.
+const oriented = await sharp(source).rotate().metadata();
+const srcW = oriented.width ?? width;
+const srcH = oriented.height ?? height;
+const side = Math.min(srcW, srcH);
+const cropLeft = Math.round((srcW - side) / 2);
+const cropTop = srcH > srcW ? Math.round((srcH - side) * 0.2) : 0;
+
 function square(size: number) {
   return sharp(source)
     .rotate()
     .toColourspace("srgb")
-    .extract({ left: 0, top: 120, width: 750, height: 750 })
+    .extract({ left: cropLeft, top: cropTop, width: side, height: side })
     .resize(size, size);
 }
 
