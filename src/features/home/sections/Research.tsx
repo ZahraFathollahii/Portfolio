@@ -59,7 +59,7 @@ export async function Research({ locale }: ResearchProps) {
         </ul>
 
         {/* Row 2, Col 1: Languages Card */}
-        <Card className="flex flex-col justify-between">
+        <Card className="flex flex-col">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-full border border-accent/30 text-accent">
               <FiGlobe className="size-4" />
@@ -68,23 +68,46 @@ export async function Research({ locale }: ResearchProps) {
               {t("research.languages.title")}
             </Heading>
           </div>
-          <div className="mt-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-2.5 text-sm">
-              <span className="font-semibold text-text">
-                {t("research.languages.en")}
-              </span>
-              <span className="rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
-                {t("research.languages.enLevel")}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-sm">
-              <span className="font-semibold text-text">
-                {t("research.languages.fa")}
-              </span>
-              <span className="text-xs text-muted">
-                {t("research.languages.faLevel")}
-              </span>
-            </div>
+          <div className="mt-5 grid gap-3">
+            {[
+              {
+                name: t("research.languages.en"),
+                level: t("research.languages.enLevel"),
+                note: t("research.languages.enNote"),
+                score: 4,
+              },
+              {
+                name: t("research.languages.fa"),
+                level: t("research.languages.faLevel"),
+                note: t("research.languages.faNote"),
+                score: 5,
+              },
+            ].map(({ name, level, note, score }) => (
+              <div
+                key={name}
+                className="rounded-xl border border-border/60 bg-bg/60 p-3.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span className="font-semibold text-text">{name}</span>
+                  <span className="rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
+                    {level}
+                  </span>
+                </div>
+                <div aria-hidden className="mt-2.5 flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((step) => (
+                    <span
+                      key={step}
+                      className={
+                        step <= score
+                          ? "h-1.5 flex-1 rounded-full bg-accent"
+                          : "h-1.5 flex-1 rounded-full bg-border/80"
+                      }
+                    />
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-muted">{note}</p>
+              </div>
+            ))}
           </div>
         </Card>
 

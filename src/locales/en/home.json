@@ -107,8 +107,10 @@
       "title": "Languages",
       "fa": "Persian",
       "faLevel": "Native",
+      "faNote": "Daily communication & RTL product localization",
       "en": "English",
-      "enLevel": "Professional working proficiency"
+      "enLevel": "Professional working proficiency",
+      "enNote": "Technical documentation, codebases & bilingual UI"
     },
     "personal": {
       "title": "Personal Details",
