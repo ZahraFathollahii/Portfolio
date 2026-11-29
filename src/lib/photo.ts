@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { assetPath } from "@/lib/paths";
@@ -27,6 +28,16 @@ export type ProfilePhoto = {
   size: number;
 };
 
+/** Append a short content hash so CDN and browser caches bust when the photo changes. */
+function versionedAssetPath(publicPath: `/${string}`): string {
+  const fullPath = join(process.cwd(), "public", publicPath);
+  const hash = createHash("sha256")
+    .update(readFileSync(fullPath))
+    .digest("hex")
+    .slice(0, 8);
+  return `${assetPath(publicPath)}?v=${hash}`;
+}
+
 /** Build-time only (Server Components): the processed photo, or null until all files exist. */
 export function getProfilePhoto(): ProfilePhoto | null {
   const files = [...photoFiles.webp, photoFiles.jpeg];
@@ -37,10 +48,10 @@ export function getProfilePhoto(): ProfilePhoto | null {
 
   return {
     srcSet: photoFiles.webp
-      .map((file) => `${assetPath(file.path)} ${file.width}w`)
+      .map((file) => `${versionedAssetPath(file.path)} ${file.width}w`)
       .join(", "),
-    src: assetPath(photoFiles.jpeg.path),
-    thumbnailSrc: assetPath(photoFiles.webp[0].path),
+    src: versionedAssetPath(photoFiles.jpeg.path),
+    thumbnailSrc: versionedAssetPath(photoFiles.webp[0].path),
     size: photoFiles.size,
   };
 }
