@@ -13,9 +13,9 @@
   "caseStudy": {
     "context": "Context",
     "scope": "My scope",
-    "decisions": "Key decisions",
-    "challenges": "What was hard",
-    "result": "Result",
+    "decisions": "Engineering approach",
+    "challenges": "Implementation constraints",
+    "result": "Delivered functionality",
     "gallery": "Screenshots"
   },
   "mssp": {
@@ -25,20 +25,24 @@
     "summary": "Managed security services with administrator, customer and SOC workspaces, security dashboards and REST API integration.",
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
-      "context": "A managed security services platform with separate administrator, customer and SOC workspaces.",
-      "scope": "Designed the UI/UX in Figma and developed core workspace interfaces and security dashboards. Integrated REST APIs with TanStack Query for caching, pagination and response normalization, and wrote unit and integration tests for API services and authentication flows using Vitest.",
+      "context": "A managed security services platform with separate workspaces for administrators, customers and security operations center (SOC) analysts.",
+      "scope": "Designed the UI/UX in Figma and developed workspace interfaces and security dashboards. Integrated REST APIs with TanStack Query and wrote Vitest unit and integration tests for API services and authentication flows.",
       "decisions": [
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Normalize API responses at the service boundary",
+          "body": "The customer service accepts several response envelopes and maps alternative field names and numeric values into one typed shape. List components receive consistent items, totals and pagination metadata. Unrecognized list envelopes and non-object list entries produce errors; some missing fields receive defaults."
         },
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Keep query identity tied to the request",
+          "body": "Customer-list query keys include pagination and filters, and requests receive TanStack Query’s abort signal. Creating a customer invalidates the related query family so list and summary data can be refreshed together."
+        },
+        {
+          "title": "Verify role navigation and logout behavior",
+          "body": "Login destinations are checked against the current role’s internal routes. Vitest coverage checks external and cross-role redirect rejection, response normalization and logout behavior, including clearing cached workspace data and updating the active authentication state."
         }
       ],
-      "challenges": "TODO",
-      "result": "TODO"
+      "challenges": "The customer adapter supports multiple response envelopes and field names, while each role has a distinct navigation path. Normalization happens before rendering, and role-aware destination checks constrain where the frontend sends a signed-in user.",
+      "result": "Delivered role-specific workspaces with API-backed customer lists and summaries, cache invalidation after customer creation, and regression coverage for important service and authentication behavior."
     },
     "highlights": [
       "Designed UI/UX in Figma and developed administrator, customer and SOC workspaces with security dashboards.",
@@ -52,23 +56,27 @@
     "summary": "An enterprise occupational health platform with role-based organization and clinic workflows, clinical examination forms and health contract management.",
     "role": "Front-End Developer",
     "caseStudy": {
-      "context": "An occupational health monitoring platform with role-based interfaces for organizations and medical clinics.",
-      "scope": "Developed clinical examination forms with shared Redux state, multi-step onboarding and SMS verification.",
+      "context": "An occupational health platform connecting organization records, medical clinics and clinical examination workflows through role-specific interfaces.",
+      "scope": "Developed clinical examination modules, shared Redux state for personal and occupational information, and sign-in interfaces with a separate one-time-code verification step. Integrated organization and clinic workflows with cached API data.",
       "decisions": [
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Break the examination workflow into focused modules",
+          "body": "A central examination hub links to dentistry, optometry, audiometry, spirometry, laboratory results and other examination forms. Available entries follow the user’s permissions, with a loading state while those permissions are being resolved."
         },
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Share related form values explicitly",
+          "body": "Personal, employment and membership fields use a typed Redux form slice shared by the relevant form sections. These sections read from the shared store and dispatch field updates, including changes to the selected birth date."
+        },
+        {
+          "title": "Represent authentication as separate steps",
+          "body": "The sign-in flow distinguishes credentials from one-time-code verification. When the API requires a second factor, the inspected flow requests TOTP, retains the returned challenge identifier and submits it with the verification code. Pending and failure feedback is provided for the requests."
         }
       ],
-      "challenges": "TODO",
-      "result": "TODO"
+      "challenges": "Clinical work spans multiple forms and permission sets, and authentication can require an additional verification step. The interface separates examination modules and authentication states so each screen presents the actions relevant to the current user and step.",
+      "result": "Implemented organization and clinic interfaces, modular clinical forms, shared personal-information editing and a separate one-time-code verification step connected to the authentication API."
     },
     "highlights": [
-      "Developed clinical examination forms and multi-step onboarding with shared Redux state.",
+      "Developed clinical examination forms, shared personal-information state and multi-step sign-in interfaces.",
       "Integrated role-specific organization/clinic workflows and cached API data for occupational health records."
     ]
   },
@@ -79,20 +87,24 @@
     "summary": "A Persian/English veterinary care platform with appointment scheduling, pet medical records and role-based interfaces.",
     "role": "Front-End Developer",
     "caseStudy": {
-      "context": "PicoPet is a comprehensive veterinary platform streamlining clinic discovery, specialist appointments, and pet medical history.",
-      "scope": "Developed appointment scheduling and pet medical record management for pet owners, veterinarians and administrators. Implemented Persian/English localization with RTL/LTR support and API caching with TanStack Query.",
+      "context": "A bilingual veterinary platform for clinic discovery, appointment scheduling and pet medical records, with interfaces for owners, veterinarians and administrators.",
+      "scope": "Developed booking and pet medical-record workflows. Implemented Persian/English localization with RTL/LTR layouts and TanStack Query integration for appointment and clinical data.",
       "decisions": [
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Coordinate availability and reservation state",
+          "body": "Available appointment queries are scoped to the selected clinic and language, and run only after a valid clinic selection. Booking and cancellation invalidate appointment queries so availability and the owner’s appointment list can refresh after a change."
         },
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Connect appointments to clinical records",
+          "body": "Veterinary appointment screens provide visit, prescription and vaccination workflows. Visit and prescription mutations invalidate their relevant record and appointment queries. Vaccination creation invalidates vaccination queries so those records can be fetched again."
+        },
+        {
+          "title": "Treat language as part of the interface",
+          "body": "i18next supplies Persian and English copy. Changing language also updates the document language and direction, while localized query keys distinguish appointment and record views across the two languages."
         }
       ],
-      "challenges": "TODO",
-      "result": "TODO"
+      "challenges": "Appointment availability can change while a pet owner is browsing. The interface periodically refreshes availability and personal appointments, invalidates them after mutations, and exposes loading, failure and retry states. The API remains responsible for accepting a reservation.",
+      "result": "Delivered a bilingual workflow from clinic selection and pet booking to veterinary visits, prescriptions and vaccinations, with cache refreshes connected to the actions that change those records."
     },
     "highlights": [
       "Developed appointment scheduling and pet medical-record interfaces for owners, veterinarians and administrators.",
@@ -106,20 +118,24 @@
     "summary": "Iran’s Ministry of Health national platform for appointment booking, patient health records and remote consultations.",
     "role": "Front-End Developer",
     "caseStudy": {
-      "context": "A national Ministry of Health platform for healthcare appointments, patient health records and telemedicine.",
-      "scope": "Developed Jalali appointment booking, filterable specialist directories with infinite loading and map-based discovery, and patient health-record interfaces with themed medical charts. Implemented text consultations with file attachments, integrated APIs for video and voice meeting links and payment verification, and delivered real-time SSE notifications with browser alerts through Service Workers.",
+      "context": "A national Ministry of Health platform for healthcare appointments, patient health records and remote consultations.",
+      "scope": "Developed Jalali booking, filterable specialist directories, map discovery and patient-record interfaces with medical charts. Integrated text consultations with attachments, meeting and payment APIs, and SSE notifications displayed through Service Workers.",
       "decisions": [
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Make specialist pagination tolerate API variation",
+          "body": "Infinite-query keys include specialist type, filters and page size. Pagination checks the returned items and treats ambiguous count values cautiously. A failed response throws an error so a network failure is not mistaken for the end of the directory."
         },
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Connect booking with consultation workflows",
+          "body": "The frontend covers Jalali appointment selection, text conversations and file attachments, alongside API integrations for voice/video meeting links and payment verification. Map-based discovery and patient charts support the wider healthcare journey."
+        },
+        {
+          "title": "Handle browser notification capabilities explicitly",
+          "body": "The notification flow checks browser support and permission, registers a Service Worker and opens an EventSource connection. Incoming events are parsed into Persian browser notifications; connection state is exposed, and disabling alerts closes the stream."
         }
       ],
-      "challenges": "TODO",
-      "result": "TODO"
+      "challenges": "The directory pagination code handles count values that may represent the current page rather than the total. It distinguishes failed requests from the end of a list. Browser alerts also depend on permission and an active event stream, with support, permission and connection errors handled during notification setup.",
+      "result": "Delivered connected discovery, booking and consultation interfaces with incremental specialist loading and live browser alerts while the SSE connection is active. Notification clicks return users to the application."
     },
     "highlights": [
       "Developed Jalali booking and filterable specialist directories with infinite loading and map-based discovery.",
@@ -133,20 +149,20 @@
     "summary": "A health and wellness e-commerce platform with a Persian RTL Next.js PWA storefront, React admin panel and a reusable Figma design system.",
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
-      "context": "A health and wellness e-commerce platform with a storefront and administration panel.",
-      "scope": "Developed an installable Next.js PWA storefront with Persian RTL support and SEO-focused implementation. Built a React admin panel with order management, product catalog filtering and payment gateway integration, and designed the UI/UX and reusable design system in Figma.",
+      "context": "A health and wellness shop with two distinct interfaces: a Persian storefront for customers and an administration panel for daily operations.",
+      "scope": "Designed the UI/UX and reusable design system in Figma. Developed the Next.js PWA storefront with Persian RTL support and SEO-focused implementation, plus the React administration interfaces for orders, catalog filtering and payment gateway integration.",
       "decisions": [
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "Design system from Figma to the interface",
+          "body": "Created reusable visual patterns for the storefront and administration screens, then implemented them as working interfaces. The design work covered both customer shopping and the denser order and catalog management workflows."
         },
         {
-          "title": "TODO",
-          "body": "TODO"
+          "title": "A Persian storefront and an operational workspace",
+          "body": "Built the customer experience in Next.js with right-to-left layouts and PWA installation. The React admin panel covers the operational side of the same product: managing orders, finding catalog items and integrating payment workflows."
         }
       ],
-      "challenges": "TODO",
-      "result": "TODO"
+      "challenges": "The product combines customer shopping with administrative tasks. The frontend work had to support Persian RTL presentation, storefront SEO and installation, while giving staff interfaces suited to catalog and order management.",
+      "result": "Delivered the storefront and administration interfaces, supported by a reusable Figma design system. Customers can access an installable Persian shopping experience, and staff have interfaces for catalog, order and payment operations."
     },
     "highlights": [
       "Developed a Persian RTL Next.js PWA storefront and React admin panel for orders, catalog filtering and payments.",
@@ -162,7 +178,27 @@
     "highlights": [
       "Developed product/prescription checkout with cart, shipping, payments and invoice generation.",
       "Implemented real-time prescription updates, inventory tools, Excel uploads and PWA installation/update flows."
-    ]
+    ],
+    "caseStudy": {
+      "context": "An online pharmacy combining product purchases, prescription fulfillment and operational tools for pharmacy staff.",
+      "scope": "Developed cart, shipping, payment and invoice interfaces for product and prescription orders. Implemented inventory search and Excel uploads, real-time prescription updates, and PWA installation and update flows.",
+      "decisions": [
+        {
+          "title": "Adapt two checkout contracts into one view model",
+          "body": "Product baskets and prescription orders return different item and pricing structures. A frontend adapter maps them into a shared checkout model for items, totals and tracking identifiers while preserving the differences between the two flows."
+        },
+        {
+          "title": "Synchronize expiry and prescription events",
+          "body": "Cart validation checks the stored cart’s expiry and clears Redux basket items when it expires. The prescription workspace subscribes to Socket.IO events and removes its event listener on cleanup, keeping live updates tied to the active screen."
+        },
+        {
+          "title": "Make application updates an explicit action",
+          "body": "The PWA update prompt detects a waiting Service Worker and offers update-now or later actions. It can display the incoming version and checks for updates when the application returns online or the tab becomes visible again."
+        }
+      ],
+      "challenges": "A product basket and a prescription order cannot share raw API assumptions. Expired cart identifiers also need to be reconciled with the visible basket. The checkout adapter and expiry synchronization handle those differences before the shared interface renders them.",
+      "result": "Delivered product and prescription checkout, pharmacy inventory tools, live prescription updates and install/update interfaces for the PWA. Checkout screens share a consistent frontend model across the two order types."
+    }
   },
   "sepehr-salamat": {
     "title": "Sepehr Salamat",
@@ -173,7 +209,27 @@
     "highlights": [
       "Developed doctor, receptionist and patient panels with multi-insurer e-prescriptions, appointments and patient records.",
       "Implemented React Flow cancer pathways with version-conflict handling, request retries and unsaved-change warnings."
-    ]
+    ],
+    "caseStudy": {
+      "context": "A medical-center platform with doctor, receptionist and patient panels, multi-insurer electronic prescriptions and interactive cancer treatment pathways.",
+      "scope": "Developed prescription, appointment and patient-record interfaces. Implemented React Flow pathway interfaces and EMR-save handling for version conflicts, uncertain requests and unsaved changes.",
+      "decisions": [
+        {
+          "title": "Keep pathway work and EMR saves distinct",
+          "body": "The pathway interface presents the local document alongside its saved EMR version. Save status distinguishes idle, saving, saved and error states, while pending edits and unconfirmed requests remain visible to the workflow."
+        },
+        {
+          "title": "Retry the same write after an uncertain response",
+          "body": "A save attempt retains an immutable document snapshot and its request identifier. Retrying an unconfirmed save reuses that attempt, while expected-version checks allow the frontend to recognize conflicts with a newer record."
+        },
+        {
+          "title": "Handle conflicts without silently replacing records",
+          "body": "A version conflict stops further finalization and directs the user to preserve their local copy, open the latest record and reconcile changes. An unload warning covers pending edits and saves that still need attention."
+        }
+      ],
+      "challenges": "A timeout does not establish whether the server stored a clinical record, and another user may have saved a newer version. The frontend retains the original request for uncertain retries and treats a version conflict as a separate state requiring reconciliation.",
+      "result": "Delivered interactive pathway and patient-record interfaces with visible save states, retries that retain their original request identity, conflict feedback and unsaved-change warnings alongside the platform’s prescription and appointment workflows."
+    }
   },
   "4040": {
     "title": "4040",

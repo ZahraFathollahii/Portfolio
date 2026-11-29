@@ -108,7 +108,7 @@ const allProjects = [
     ],
     statusKey: null,
     featured: false,
-    hasCaseStudy: false,
+    hasCaseStudy: true,
   },
   {
     slug: "sepehr-salamat",
@@ -127,7 +127,7 @@ const allProjects = [
     ],
     statusKey: null,
     featured: false,
-    hasCaseStudy: false,
+    hasCaseStudy: true,
   },
   {
     slug: "4040",

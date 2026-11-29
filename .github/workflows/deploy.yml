@@ -42,8 +42,26 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
+      - name: Check types
+        run: yarn typecheck
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Check formatting
+        run: yarn format:check
+
+      - name: Test
+        run: yarn test
+
+      - name: Check translations
+        run: yarn i18n:check
+
       - name: Build static site
         run: yarn build
+
+      - name: Check launch content and exported pages
+        run: yarn launch:check --built
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -14,7 +14,7 @@ export type Project = {
   techs: readonly string[];
   /** Company projects have no status line. */
   statusKey: ProjectStatusKey | null;
-  /** Shown as a full card in "Selected work"; otherwise in the compact "More work" list. */
+  /** Original selection metadata; every project is visible in the same compact grid. */
   featured: boolean;
   hasCaseStudy: boolean;
 };

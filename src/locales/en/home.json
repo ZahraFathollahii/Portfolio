@@ -49,7 +49,7 @@
   },
   "work": {
     "title": "Projects",
-    "intro": "Front-end projects across healthcare, cybersecurity, e-commerce and enterprise platforms."
+    "intro": "{{projectCount}} projects across healthcare, cybersecurity, commerce and enterprise platforms. Explore {{caseStudyCount}} detailed engineering write-ups."
   },
   "experience": {
     "title": "Experience",

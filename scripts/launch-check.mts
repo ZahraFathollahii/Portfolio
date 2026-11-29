@@ -2,10 +2,11 @@
  * Fails while the site isn't ready to go live. Source checks (run before `yarn build`):
  * - profile email is not set
  * - a resume PDF linked from any locale is missing from public/ (FA falls back to EN, like lib/resume.ts)
- * - a visible project (respecting SHOW_GANOTIC) has a TODO role, or a TODO caseStudy.scope
+ * - a visible project (respecting SHOW_GANOTIC) has an incomplete role or case study
  * With `--built` (run after `yarn build`), it also scans every generated HTML page in out/ for
  * rendered "TODO" text — the only way to prove no placeholder reaches a visitor.
- * Every project card must also be present in each locale's initial home-page HTML.
+ * Every project card must also be present in each locale's initial home-page HTML,
+ * and every case study must export its required sections in both languages.
  *
  * The profile photo is optional: its absence is reported as a note, never a failure.
  *
@@ -16,8 +17,6 @@ import { join, relative } from "node:path";
 
 import { importApp, root } from "./app-modules.mts";
 
-type Json = { [key: string]: string | Json };
-
 const srcDir = join(root, "src");
 const checkBuilt = process.argv.includes("--built");
 
@@ -25,7 +24,7 @@ const { profile } =
   await importApp<typeof import("../src/content/profile.ts")>(
     "content/profile.ts",
   );
-const { projects } = await importApp<
+const { projects, caseStudyProjects } = await importApp<
   typeof import("../src/features/projects/projects.data.ts")
 >("features/projects/projects.data.ts");
 const { getProfilePhoto } =
@@ -54,25 +53,60 @@ for (const locale of locales) {
   }
 }
 
-function lookup(object: Json, path: string): string | undefined {
-  let value: string | Json | undefined = object;
+function lookup(object: unknown, path: string): unknown {
+  let value = object;
   for (const segment of path.split(".")) {
-    if (typeof value !== "object") return undefined;
-    value = value[segment];
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      return undefined;
+    }
+    value = (value as Record<string, unknown>)[segment];
   }
-  return typeof value === "string" ? value : undefined;
+  return value;
 }
+
+function isWritten(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    value.trim().length > 0 &&
+    !value.trimStart().startsWith("TODO")
+  );
+}
+
+const requiredSections = ["context", "scope", "challenges", "result"] as const;
 
 for (const locale of locales) {
   const copy = JSON.parse(
     readFileSync(join(srcDir, "locales", locale, "projects.json"), "utf8"),
-  ) as Json;
+  ) as unknown;
   for (const project of projects) {
     const keys = [`${project.slug}.role`];
-    if (project.hasCaseStudy) keys.push(`${project.slug}.caseStudy.scope`);
+    if (project.hasCaseStudy) {
+      keys.push(
+        ...requiredSections.map(
+          (section) => `${project.slug}.caseStudy.${section}`,
+        ),
+      );
+      const decisionsKey = `${project.slug}.caseStudy.decisions`;
+      const decisions = lookup(copy, decisionsKey);
+      if (
+        !Array.isArray(decisions) ||
+        decisions.length === 0 ||
+        decisions.some(
+          (decision: unknown) =>
+            !isWritten(lookup(decision, "title")) ||
+            !isWritten(lookup(decision, "body")),
+        )
+      ) {
+        missing.push(
+          `Project copy (${locale}): projects:${decisionsKey} is incomplete.`,
+        );
+      }
+    }
     for (const key of keys) {
-      if (lookup(copy, key)?.trimStart().startsWith("TODO") ?? true) {
-        missing.push(`Project copy (${locale}): projects:${key} is TODO.`);
+      if (!isWritten(lookup(copy, key))) {
+        missing.push(
+          `Project copy (${locale}): projects:${key} is incomplete.`,
+        );
       }
     }
   }
@@ -103,6 +137,29 @@ if (checkBuilt) {
           missing.push(
             `Home page (${locale}): ${project.slug} is missing from the initial HTML.`,
           );
+        }
+      }
+      for (const project of caseStudyProjects) {
+        const detailPath = join(
+          outDir,
+          locale,
+          "projects",
+          project.slug,
+          "index.html",
+        );
+        if (!existsSync(detailPath)) {
+          missing.push(
+            `Case study (${locale}/${project.slug}): generated HTML is missing.`,
+          );
+          continue;
+        }
+        const detailHtml = readFileSync(detailPath, "utf8");
+        for (const section of [...requiredSections, "decisions"]) {
+          if (!detailHtml.includes(`id="${section}"`)) {
+            missing.push(
+              `Case study (${locale}/${project.slug}): ${section} section is missing.`,
+            );
+          }
         }
       }
     }

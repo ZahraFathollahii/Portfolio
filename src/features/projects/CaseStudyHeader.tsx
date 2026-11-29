@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { FiArrowLeft, FiArrowUpRight, FiLock } from "react-icons/fi";
+import {
+  FiArrowDownRight,
+  FiArrowLeft,
+  FiArrowUpRight,
+  FiLock,
+} from "react-icons/fi";
 
 import {
   ButtonLink,
@@ -69,7 +74,16 @@ export async function CaseStudyHeader({
         </dl>
         <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
           <ButtonLink
+            href="#decisions"
+            icon={FiArrowDownRight}
+            iconPosition="end"
+            mirrorIcon
+          >
+            {t("caseStudy.decisions")}
+          </ButtonLink>
+          <ButtonLink
             href={project.url}
+            variant="secondary"
             icon={FiArrowUpRight}
             iconPosition="end"
             mirrorIcon

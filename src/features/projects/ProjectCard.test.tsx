@@ -72,10 +72,10 @@ describe("ProjectCard", () => {
   });
 
   it("has no case-study link for projects without one", async () => {
-    const card = await renderCard("sepehr-pharmacy");
+    const card = await renderCard("paraclinic");
 
     expect(
-      within(card).queryByRole("link", { name: "Sepehr Online Pharmacy" }),
+      within(card).queryByRole("link", { name: "Paraclinic Management" }),
     ).not.toBeInTheDocument();
     expect(within(card).queryByText("Read the case study")).toBeNull();
     expect(within(card).getAllByRole("link")).toHaveLength(1);

@@ -3,12 +3,10 @@
 Bilingual (English / Persian) portfolio of Zahra Fathollahi, front-end developer.
 Live at **https://zahrafathollahi.ir**.
 
-<!-- TODO(screenshots): add home page screenshots (EN + FA, dark + light) before launch. -->
-
 ## What's inside
 
 - Home page: hero, all projects, about, grouped skills, experience timeline, research & education, contact
-- Project detail pages with confirmed context and contribution scope; unwritten case-study sections stay hidden
+- Seven bilingual engineering write-ups covering context, contribution scope, implementation, constraints and delivered functionality
 - Full RTL/LTR parity, Persian digits and Jalali dates in FA, dark/light theme without a flash on load
 - Fully static export — no server, no API routes
 
@@ -64,8 +62,10 @@ The supplied English resume lives at `public/resume/zahra-fathollahi-en.pdf`.
 Persian pages use this PDF until a Persian version is added. Profile, experience, education and
 the original project summaries follow that resume. Additional frontend projects have two concise
 contribution bullets per card, based on source inspection and the author’s contribution notes.
-Unconfirmed public URLs are omitted. Detailed case-study decisions, challenges, results and
-screenshots remain pending author input.
+Unconfirmed public URLs are omitted. Seven project write-ups explain engineering approaches,
+implementation constraints and delivered functionality using the résumé and inspected source.
+They do not claim measured business outcomes. Screenshots are optional and are included only
+when verified assets are available.
 Copy decks are in `docs/project-descriptions-en.md` and `docs/project-descriptions-fa.md`;
 source evidence and scope limitations are recorded in `docs/project-evidence.md`. The older HTML resume source is kept in
 `docs/resume-draft.html` as a draft; the PDF is the current source of truth.
@@ -73,13 +73,13 @@ source evidence and scope limitations are recorded in `docs/project-evidence.md`
 ## Deployment
 
 - **Deploy** (`.github/workflows/deploy.yml`) builds and publishes `out/` to GitHub Pages on pushes to `main`, or when started manually from the Actions tab. The custom domain is configured in `public/CNAME`.
-- Before publishing, run `yarn lint`, `yarn typecheck`, `yarn format:check`, `yarn test`, `yarn i18n:check`, `yarn build` and `yarn launch:check --built`. The deployment workflow currently runs the build only.
+- Before publishing, run `yarn lint`, `yarn typecheck`, `yarn format:check`, `yarn test`, `yarn i18n:check`, `yarn build` and `yarn launch:check --built`. The deployment workflow runs these checks before uploading the site artifact.
 
 The production CDN should enable Brotli or gzip for HTML, CSS, JavaScript, JSON and Next.js
 route payloads (`.txt`). Cache versioned `/_next/static/` assets as immutable; revalidate HTML
 and route payloads when deploying. A bare local static server has no compression and is not
 representative of production transfer sizes. Browser and Lighthouse audit results are recorded in
-`docs/browser-audit-2026-11-24.md`.
+`docs/browser-audit-2026-11-29.md` (current) and `docs/browser-audit-2026-11-24.md` (earlier baseline).
 
 ## License
 
