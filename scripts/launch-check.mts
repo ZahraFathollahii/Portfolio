@@ -5,6 +5,7 @@
  * - a visible project (respecting SHOW_GANOTIC) has a TODO role, or a TODO caseStudy.scope
  * With `--built` (run after `yarn build`), it also scans every generated HTML page in out/ for
  * rendered "TODO" text — the only way to prove no placeholder reaches a visitor.
+ * Every project card must also be present in each locale's initial home-page HTML.
  *
  * The profile photo is optional: its absence is reported as a note, never a failure.
  *
@@ -90,6 +91,21 @@ if (checkBuilt) {
   if (!existsSync(outDir)) {
     missing.push("Build output: out/ not found — run `yarn build` first.");
   } else {
+    for (const locale of locales) {
+      const homePath = join(outDir, locale, "index.html");
+      if (!existsSync(homePath)) {
+        missing.push(`Home page (${locale}): generated HTML is missing.`);
+        continue;
+      }
+      const homeHtml = readFileSync(homePath, "utf8");
+      for (const project of projects) {
+        if (!homeHtml.includes(`id="project-${project.slug}-title"`)) {
+          missing.push(
+            `Home page (${locale}): ${project.slug} is missing from the initial HTML.`,
+          );
+        }
+      }
+    }
     for (const file of listHtml(outDir)) {
       const html = readFileSync(file, "utf8");
       for (const match of html.matchAll(/.{0,40}\bTODO\b.{0,40}/g)) {

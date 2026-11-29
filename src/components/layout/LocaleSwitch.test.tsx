@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -38,6 +38,7 @@ describe("switchLocalePath", () => {
 describe("LocaleSwitch", () => {
   beforeEach(() => {
     navigation.pathname = "/";
+    window.history.replaceState(null, "", "/");
   });
 
   it("links EN pages to the same FA page", () => {
@@ -64,5 +65,26 @@ describe("LocaleSwitch", () => {
 
     expect(screen.getByText("فارسی")).toHaveAttribute("lang", "fa");
     expect(screen.getByRole("link")).not.toHaveAttribute("lang");
+  });
+
+  it("keeps the query and selected section when switching languages", () => {
+    window.history.replaceState(null, "", "/en/?ref=resume#skills");
+    renderAt("en", "/en/");
+
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      "/fa/?ref=resume#skills",
+    );
+  });
+
+  it("updates the target when a section anchor changes after hydration", () => {
+    renderAt("fa", "/fa/");
+
+    act(() => {
+      window.history.replaceState(null, "", "/fa/#contact");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/en/#contact");
   });
 });

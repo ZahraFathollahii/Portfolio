@@ -30,7 +30,7 @@ export async function About({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <Section id="about" title={t("about.title")}>
+    <Section id="about" locale={locale} title={t("about.title")}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="space-y-6 text-muted lg:col-span-7">
           <p className="text-lead text-pretty text-text">{t("about.p1")}</p>

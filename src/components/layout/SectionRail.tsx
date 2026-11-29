@@ -14,7 +14,7 @@ export function SectionRail() {
   const activeId = pathname.includes("/projects/") ? "work" : activeSection;
 
   return (
-    <nav aria-label={t("nav.sectionsLabel")} className="hidden lg:block">
+    <nav aria-label={t("nav.sectionsLabel")} className="hidden xl:block">
       <ul className="flex items-center gap-6 xl:gap-8">
         {homeSections.map((section) => (
           <li key={section.id}>

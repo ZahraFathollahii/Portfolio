@@ -3,10 +3,13 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
+import type { Locale } from "@/i18n/settings";
 import { cn } from "@/lib/cn";
+import { formatNumber } from "@/lib/format";
 
 type SectionProps = {
   id: string;
+  locale: Locale;
   title: string;
   description?: string;
   className?: string;
@@ -25,6 +28,7 @@ const sectionNumbers: Record<string, string> = {
 /** Shared spacing, section index and reveal behavior for the home page. */
 export function Section({
   id,
+  locale,
   title,
   description,
   className,
@@ -43,7 +47,9 @@ export function Section({
           <div className="mb-9 flex items-center gap-4 sm:mb-12 sm:gap-6">
             {sectionNumbers[id] && (
               <span aria-hidden className="font-mono text-sm text-accent">
-                {sectionNumbers[id]}
+                {formatNumber(Number(sectionNumbers[id]), locale, {
+                  minimumIntegerDigits: 2,
+                })}
               </span>
             )}
             <Heading level={2} id={titleId}>

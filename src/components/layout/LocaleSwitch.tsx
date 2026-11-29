@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
 import { locales, type Locale } from "@/i18n/settings";
@@ -27,6 +28,23 @@ export function switchLocalePath(
   return `/${segments.slice(1).join("/")}`;
 }
 
+function subscribeToLocation(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+
+function getLocationSuffix(): string {
+  return window.location.search + window.location.hash;
+}
+
+function getServerLocationSuffix(): string {
+  return "";
+}
+
 export function LocaleSwitch({
   className,
   reloadDocument = false,
@@ -34,9 +52,14 @@ export function LocaleSwitch({
 }: LocaleSwitchProps) {
   const { t, i18n } = useTranslation("common");
   const routerPathname = usePathname();
+  const suffix = useSyncExternalStore(
+    subscribeToLocation,
+    getLocationSuffix,
+    getServerLocationSuffix,
+  );
   const target =
     locales.find((locale) => locale !== i18n.language) ?? locales[0];
-  const href = switchLocalePath(pathname ?? routerPathname, target);
+  const href: `/${string}` = `${switchLocalePath(pathname ?? routerPathname, target)}${suffix}`;
   const LinkComponent = reloadDocument ? "a" : Link;
 
   return (

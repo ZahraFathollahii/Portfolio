@@ -15,7 +15,7 @@ export async function Experience({ locale }: ExperienceProps) {
   const t = await getT(locale, "home");
 
   return (
-    <Section id="experience" title={t("experience.title")}>
+    <Section id="experience" locale={locale} title={t("experience.title")}>
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Sticky sidebar summary */}
         <div className="lg:col-span-4">

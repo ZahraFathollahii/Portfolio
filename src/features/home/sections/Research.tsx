@@ -15,7 +15,7 @@ export async function Research({ locale }: ResearchProps) {
   const t = await getT(locale, "home");
 
   return (
-    <Section id="research" title={t("research.title")}>
+    <Section id="research" locale={locale} title={t("research.title")}>
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Row 1, Col 1: M.Sc. Thesis */}
         <Card as="article" className="flex flex-col justify-between">

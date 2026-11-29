@@ -9,6 +9,7 @@ import {
   FiBookOpen,
   FiBriefcase,
   FiClock,
+  FiCode,
   FiDownload,
   FiMail,
   FiMenu,
@@ -44,6 +45,7 @@ const sectionMeta: Record<
   }
 > = {
   about: { number: "02", icon: FiUser },
+  skills: { number: "03", icon: FiCode },
   work: { number: "01", icon: FiBriefcase },
   experience: { number: "04", icon: FiClock },
   research: { number: "05", icon: FiBookOpen },
@@ -91,7 +93,7 @@ export function MobileMenu({
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
         onClick={open}
-        className="lg:hidden"
+        className="xl:hidden"
       />
       <dialog
         id="mobile-menu"

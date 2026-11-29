@@ -19,6 +19,7 @@ export async function Contact({ locale }: ContactProps) {
   return (
     <Section
       id="contact"
+      locale={locale}
       title={t("contact.title")}
       description={t("contact.body")}
     >

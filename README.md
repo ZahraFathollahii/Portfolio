@@ -7,8 +7,8 @@ Live at **https://zahrafathollahi.ir**.
 
 ## What's inside
 
-- Home page: hero, selected work, about, grouped skills, experience timeline, research & education, contact
-- Case studies for projects with confirmed supporting content: context → my scope → key decisions → challenges → result
+- Home page: hero, all projects, about, grouped skills, experience timeline, research & education, contact
+- Project detail pages with confirmed context and contribution scope; unwritten case-study sections stay hidden
 - Full RTL/LTR parity, Persian digits and Jalali dates in FA, dark/light theme without a flash on load
 - Fully static export — no server, no API routes
 
@@ -53,7 +53,7 @@ src/
   components/   ui/ (primitives) and layout/ (shell)
   features/     home sections, project cards and case-study parts, shared domain types
   content/      non-translatable data: dates, URLs, tech lists, translation keys
-  locales/      en/ and fa/ JSON (translator notes in locales/CONTEXT.md)
+  locales/      matching en/ and fa/ JSON namespaces
   config/       base path, site URL and feature flags
 scripts/        i18n, launch, photo and OG tooling (Node 24 type stripping)
 ```
@@ -64,16 +64,16 @@ The supplied English resume lives at `public/resume/zahra-fathollahi-en.pdf`.
 Persian pages use this PDF until a Persian version is added. Profile, experience, education and
 the original project summaries follow that resume. Additional frontend projects have two concise
 contribution bullets per card, based on source inspection and the author’s contribution notes.
-The local education workspace is explicitly labeled as a demo, and unconfirmed public URLs are
-omitted. Detailed case-study decisions, challenges, results and screenshots remain pending author input.
+Unconfirmed public URLs are omitted. Detailed case-study decisions, challenges, results and
+screenshots remain pending author input.
 Copy decks are in `docs/project-descriptions-en.md` and `docs/project-descriptions-fa.md`;
 source evidence and scope limitations are recorded in `docs/project-evidence.md`. The older HTML resume source is kept in
 `docs/resume-draft.html` as a draft; the PDF is the current source of truth.
 
 ## Deployment
 
-- **CI** (`.github/workflows/ci.yml`) runs lint, typecheck, format, tests, `i18n:check` and the build on every push and pull request.
-- **Deploy** (`.github/workflows/deploy-arvan.yml`) is started manually from the Actions tab. It runs the quality and launch checks, builds, checks the generated pages and syncs `out/` to ArvanCloud Object Storage on `https://zahrafathollahi.ir`.
+- **Deploy** (`.github/workflows/deploy.yml`) builds and publishes `out/` to GitHub Pages on pushes to `main`, or when started manually from the Actions tab. The custom domain is configured in `public/CNAME`.
+- Before publishing, run `yarn lint`, `yarn typecheck`, `yarn format:check`, `yarn test`, `yarn i18n:check`, `yarn build` and `yarn launch:check --built`. The deployment workflow currently runs the build only.
 
 The production CDN should enable Brotli or gzip for HTML, CSS, JavaScript, JSON and Next.js
 route payloads (`.txt`). Cache versioned `/_next/static/` assets as immutable; revalidate HTML
@@ -94,11 +94,13 @@ Third-party fonts keep their own license: Inter and Vazirmatn are under the SIL 
 ## Visual design
 
 A full-width portfolio with horizontal navigation, warm ink-and-paper colors, an editorial portrait,
-numbered sections and original graphic covers for six featured projects. The archive keeps the other
-projects and their two technical contributions visible. The home page currently includes 21 projects
-and experiments; the hero separately displays the author-confirmed 15+ project experience.
+numbered sections and compact project cards without decorative covers. All 19 projects, including
+Payesh and Cancermed, appear in the initial page with their technical contributions, including
+projects beyond the shorter résumé. No project list needs to be expanded. `yarn launch:check --built`
+verifies that every project card is present in both home pages. The hero separately displays the
+author-confirmed 15+ project experience.
 
 Shared primitives own spacing, card padding, buttons and typography. Persian uses Vazirmatn,
 including monospace-styled labels; English uses Inter. Both locales, light/dark themes, keyboard
-navigation and reduced-motion preferences are supported. Project cover graphics are decorative
-identities, not screenshots of the applications. No UI library or animation dependency was added.
+navigation and reduced-motion preferences are supported. Project cards retain their contribution
+descriptions, technology lists and links. No UI library or animation dependency was added.

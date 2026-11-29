@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 const SHOW_AFTER_PX = 320;
 
-/** Floating back-to-top control shown once the reader scrolls past the fold. */
+/** Floating back-to-top control; the footer provides its own link while visible. */
 export function ScrollToTop() {
   const { t } = useTranslation("actions");
   const [visible, setVisible] = useState(false);
@@ -19,7 +19,14 @@ export function ScrollToTop() {
 
     function update() {
       frame = 0;
-      setVisible(window.scrollY > SHOW_AFTER_PX);
+      const footerRect = document
+        .querySelector("footer")
+        ?.getBoundingClientRect();
+      const footerVisible =
+        footerRect !== undefined &&
+        footerRect.top < window.innerHeight &&
+        footerRect.bottom > 0;
+      setVisible(window.scrollY > SHOW_AFTER_PX && !footerVisible);
     }
 
     function schedule() {
@@ -28,9 +35,11 @@ export function ScrollToTop() {
 
     update();
     window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 

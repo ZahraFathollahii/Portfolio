@@ -19,9 +19,11 @@
 - React, Next.js, TypeScript, JavaScript, HTML5, CSS3, RESTful APIs, Axios, i18next and RTL/LTR.
 - Redux Toolkit, TanStack Query, React Hook Form and Zod.
 - Tailwind CSS, Ant Design, Framer Motion, React Flow, Recharts, Highcharts and Leaflet.
+- SOLID Design Principles, Clean Code, Front-End Architecture, Design Systems, Web Performance and Agile (Scrum/Kanban).
 - PWA, Service Workers, Socket.IO and Server-Sent Events (SSE).
-- Testing: Vitest. Familiar with React Testing Library and Cypress.
-- Git, GitLab, GitHub Actions, Vite, Figma and Chrome DevTools. Familiar with Zustand.
+- Testing: Vitest.
+- Git, GitLab, GitHub Actions, Vite, Figma and Chrome DevTools.
+- Familiar with: Zustand, React Testing Library, Jest, Cypress, Material UI and Nx.
 
 ## Projects
 - Ganotic: https://ganotic.ir — health and wellness e-commerce; Next.js PWA storefront with Persian RTL, React admin panel, order management, catalog filtering, payment integration and a Figma design system.
@@ -48,10 +50,8 @@
 - Laboratory Management: Implemented electronic and paper prescription workflows across insurance providers. Developed laboratory-result upload, review and patient-facing retrieval interfaces.
 - Paraclinic Management: https://paraclinic.isikato.ir/home — Developed multi-insurer prescription inquiry, service selection and submission workflows. Integrated insurance-specific service search, attachment uploads and cached API queries.
 - Pharmacy Aggregator: https://pharmacy.isikato.ir/ — Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels. Developed pharmacy discovery with maps, paginated loading and normalized API responses.
-- Specialized Pharmacy Aggregator: Implemented specialized prescription submission and pharmacy-reservation interfaces with role-specific panels. Integrated operator/supervisor management and cache invalidation after prescription mutations.
 - Pardazeshgaran Sepehr Website: https://picsepehr.com/ — Developed article-publishing interfaces with rich-text editing and media uploads. Implemented localized route metadata and responsive product, article and company-information pages.
 - Registration Portal: https://mokamel.isikato.ir/ — Implemented applicant profiles, family-information forms and supporting-document submission workflows. Developed administrator monitoring with chart drill-downs, filtered user lists and account controls.
 - Training Management: Developed course, training-run and contract-management interfaces within organization-specific workspaces. Integrated Zod-validated APIs, CSRF-token handling and recovery from active-assignment changes.
-- Education Workspace — Demo: Built a bilingual training-management demo with validated course planning and browser-local persistence. Implemented learner histories, CSV export and printable records using shared course/enrollment data.
 
-These descriptions concern frontend contributions. Supplied backend repositories are not claimed as backend development work. The Education Workspace is a browser-local demo.
+These descriptions concern frontend contributions. Supplied backend repositories are not claimed as backend development work.

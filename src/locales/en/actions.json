@@ -13,12 +13,10 @@
   "sendEmail": "Send an email",
   "callPhone": "Call now",
   "messageWhatsapp": "WhatsApp",
-  "viewCaseStudy": "Read the case study",
+  "viewCaseStudy": "View project details",
   "visitLiveSite": "Visit live site",
   "previousProject": "Previous project",
   "nextProject": "Next project",
   "allProjects": "All projects",
-  "backTop": "Back to top",
-  "showMoreProjects": "Show {{count}} more projects",
-  "showFewerProjects": "Show fewer projects"
+  "backTop": "Back to top"
 }

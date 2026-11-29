@@ -13,12 +13,10 @@
   "sendEmail": "ارسال ایمیل",
   "callPhone": "تماس تلفنی",
   "messageWhatsapp": "پیام در واتساپ",
-  "viewCaseStudy": "مطالعه‌ی جزئیات پروژه",
+  "viewCaseStudy": "مشاهده‌ی جزئیات پروژه",
   "visitLiveSite": "مشاهده‌ی نسخه‌ی آنلاین",
   "previousProject": "پروژه‌ی قبلی",
   "nextProject": "پروژه‌ی بعدی",
   "allProjects": "همه‌ی پروژه‌ها",
-  "backTop": "بازگشت به بالای صفحه",
-  "showMoreProjects": "مشاهده‌ی {{count}} پروژه‌ی دیگر",
-  "showFewerProjects": "بستن لیست پروژه‌ها"
+  "backTop": "بازگشت به بالای صفحه"
 }

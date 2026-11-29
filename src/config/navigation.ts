@@ -2,6 +2,7 @@
 export const homeSections = [
   { id: "work", labelKey: "nav.work" },
   { id: "about", labelKey: "nav.about" },
+  { id: "skills", labelKey: "nav.skills" },
   { id: "experience", labelKey: "nav.experience" },
   { id: "research", labelKey: "nav.research" },
   { id: "contact", labelKey: "nav.contact" },
