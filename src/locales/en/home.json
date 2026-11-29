@@ -49,7 +49,15 @@
   },
   "work": {
     "title": "Projects",
-    "intro": "{{projectCount}} projects across healthcare, cybersecurity, commerce and enterprise platforms. Explore {{caseStudyCount}} detailed engineering write-ups."
+    "intro": "{{projectCount}} projects across healthcare, cybersecurity, commerce and enterprise platforms. Explore {{caseStudyCount}} detailed engineering write-ups.",
+    "archiveTitle": "More shipped projects",
+    "archiveSubtitle": "Click any project tag to jump straight to it, or expand the full archive and filter by domain.",
+    "archiveFilters": {
+      "all": "All",
+      "healthcare": "Healthcare & Clinical",
+      "pharmacy": "Pharmacy",
+      "enterprise": "Enterprise & Web"
+    }
   },
   "experience": {
     "title": "Experience",

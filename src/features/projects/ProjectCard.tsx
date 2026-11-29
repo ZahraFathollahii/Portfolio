@@ -17,10 +17,15 @@ import { isTodo } from "@/lib/todo";
 type ProjectCardProps = {
   project: (typeof projects)[number];
   locale: Locale;
+  as?: "li" | "div";
 };
 
 /** Compact project summary with contributions, technologies and direct links. */
-export async function ProjectCard({ project, locale }: ProjectCardProps) {
+export async function ProjectCard({
+  project,
+  locale,
+  as = "li",
+}: ProjectCardProps) {
   const t = await getT(locale, "projects");
   const tActions = await getT(locale, "actions");
   const { slug } = project;
@@ -30,7 +35,7 @@ export async function ProjectCard({ project, locale }: ProjectCardProps) {
 
   return (
     <Card
-      as="li"
+      as={as}
       interactive={project.hasCaseStudy}
       padding="none"
       className="min-w-0"
