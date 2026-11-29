@@ -159,6 +159,10 @@
         {
           "title": "A Persian storefront and an operational workspace",
           "body": "Built the customer experience in Next.js with right-to-left layouts and PWA installation. The React admin panel covers the operational side of the same product: managing orders, finding catalog items and integrating payment workflows."
+        },
+        {
+          "title": "Order operations, catalog filtering and payment verification",
+          "body": "Built modular catalog filtering, order lifecycle tracking and payment-gateway callback verification in the React admin panel so operational workflows stay responsive and consistent."
         }
       ],
       "challenges": "The product combines customer shopping with administrative tasks. The frontend work had to support Persian RTL presentation, storefront SEO and installation, while giving staff interfaces suited to catalog and order management.",
@@ -204,15 +208,15 @@
     "title": "Sepehr Salamat",
     "subtitle": "Medical Center & Cancer Pathway System",
     "category": "Healthtech · Medical Office",
-    "summary": "Doctor, receptionist and patient panels with multi-insurer e-prescription forms, appointments and patient records; interactive cancer treatment pathways in React Flow with version-conflict handling, request retries and unsaved-change warnings.",
+    "summary": "Doctor, receptionist and patient panels with multi-insurer e-prescription forms, appointments, self-hosted vector maps (MapLibre GL / PMTiles) and React Flow cancer treatment pathways with version-conflict handling.",
     "role": "Front-End Developer",
     "highlights": [
-      "Developed doctor, receptionist and patient panels with multi-insurer e-prescriptions, appointments and patient records.",
-      "Implemented React Flow cancer pathways with version-conflict handling, request retries and unsaved-change warnings."
+      "Developed doctor, receptionist and patient panels with multi-insurer e-prescriptions, appointments and self-hosted MapLibre/PMTiles clinic discovery.",
+      "Implemented React Flow cancer pathways with version-conflict handling, idempotent request retries and unsaved-change warnings."
     ],
     "caseStudy": {
-      "context": "A medical-center platform with doctor, receptionist and patient panels, multi-insurer electronic prescriptions and interactive cancer treatment pathways.",
-      "scope": "Developed prescription, appointment and patient-record interfaces. Implemented React Flow pathway interfaces and EMR-save handling for version conflicts, uncertain requests and unsaved changes.",
+      "context": "A medical-center platform with doctor, receptionist and patient panels, multi-insurer electronic prescriptions, self-hosted vector maps and interactive cancer treatment pathways.",
+      "scope": "Developed prescription, appointment, MapLibre/PMTiles medical-center locator and patient-record interfaces. Implemented React Flow pathway interfaces and EMR-save handling for version conflicts, uncertain requests and unsaved changes.",
       "decisions": [
         {
           "title": "Keep pathway work and EMR saves distinct",
@@ -310,13 +314,13 @@
   },
   "pharmacy-aggregator": {
     "title": "Pharmacy Aggregator",
-    "subtitle": "Prescription Routing & Pharmacy Discovery",
+    "subtitle": "Prescription Routing & Vector Map Discovery",
     "category": "Healthcare · Pharmacy network",
-    "summary": "Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels. Developed pharmacy discovery with maps, paginated loading and normalized API responses.",
+    "summary": "Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels, paired with a self-hosted MapLibre GL / PMTiles vector map for pharmacy discovery.",
     "role": "Front-End Contributor",
     "highlights": [
       "Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels.",
-      "Developed pharmacy discovery with maps, paginated loading and normalized API responses."
+      "Built pharmacy discovery on a custom self-hosted MapLibre GL / PMTiles vector map with paginated loading and normalized API responses."
     ]
   },
   "sepehr-website": {

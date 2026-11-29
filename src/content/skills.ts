@@ -58,6 +58,7 @@ export const skillGroups = [
       { name: "i18next (RTL/LTR)", icon: SiI18Next },
       { name: "Figma", icon: SiFigma },
       { name: "Highcharts", icon: TbChartBar },
+      { name: "MapLibre GL / PMTiles" },
       { name: "Leaflet" },
     ],
   },
