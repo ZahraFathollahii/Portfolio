@@ -61,14 +61,12 @@ jobs:
       - name: Check launch content and exported pages
         run: yarn launch:check --built
 
-      - name: Configure AWS credentials for ArvanCloud
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.ARVAN_ACCESS_KEY }}
-          aws-secret-access-key: ${{ secrets.ARVAN_SECRET_KEY }}
-          aws-region: ir-central1
-
       - name: Sync out directory to ArvanCloud Object Storage
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ARVAN_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ARVAN_SECRET_KEY }}
+          AWS_DEFAULT_REGION: ir-central1
+          AWS_EC2_METADATA_DISABLED: "true"
         run: |
           aws s3 sync ./out s3://zahrafathollahi-ir \
             --delete \
