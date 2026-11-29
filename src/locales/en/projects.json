@@ -22,11 +22,11 @@
     "title": "MSSP",
     "subtitle": "Managed Security Services Platform",
     "category": "Cybersecurity",
-    "summary": "Managed security services with three isolated workspaces (admin, customer, SOC), a custom in-house Tailwind UI library and an 18-file Vitest + MSW test suite.",
+    "summary": "Managed security services with three isolated workspaces (admin, customer, SOC), a custom in-house Tailwind UI library and Vitest automated test coverage.",
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
       "context": "A managed security services platform providing isolated workspaces for super administrators, customer organizations and security operations center (SOC) analysts.",
-      "scope": "Designed the UI/UX in Figma and built a custom in-house Tailwind CSS component system (dynamic Form/FormList engine, floating inputs, tables, modals, Recharts threat dashboards) alongside RBAC route guards, CAPTCHA challenges and Vitest + React Testing Library + MSW automated tests.",
+      "scope": "Designed the UI/UX in Figma and built a custom in-house Tailwind CSS component system (dynamic Form/FormList engine, floating inputs, tables, modals, Recharts threat dashboards) alongside RBAC route guards, CAPTCHA challenges and Vitest + React Testing Library automated tests.",
       "decisions": [
         {
           "title": "In-house UI component library and strict RBAC route guards",
@@ -37,16 +37,16 @@
           "body": "Legacy and modern backend envelopes in customer and incident services are mapped into a single typed model before rendering; TanStack Query keys track pagination and filters while AbortSignal prevents stale concurrent requests."
         },
         {
-          "title": "Regression coverage with Vitest and Mock Service Worker (MSW)",
-          "body": "Shipped an 18-file test suite covering route guards, login and CAPTCHA flows, API normalization adapters and authentication services using MSW network mocking and automated i18n key checks."
+          "title": "Automated regression coverage with Vitest and React Testing Library",
+          "body": "Shipped automated unit and component tests covering route guards, login and CAPTCHA flows, API normalization adapters and authentication services alongside automated i18n key checks."
         }
       ],
-      "challenges": "Building a cohesive component system without external UI libraries, preventing cross-role route or cache leaks across three security tiers, and realistically testing network and auth flows with MSW.",
-      "result": "Delivered three role-isolated security workspaces with interactive Recharts dashboards, report exports, PWA support and an 18-file Vitest + MSW regression suite."
+      "challenges": "Building a cohesive component system without external UI libraries, preventing cross-role route or cache leaks across three security tiers, and maintaining reliable test coverage for authentication and API adapters.",
+      "result": "Delivered three role-isolated security workspaces with interactive Recharts dashboards, report exports, PWA support and Vitest regression coverage."
     },
     "highlights": [
       "Designed UI/UX in Figma and built three RBAC-isolated workspaces (admin, customer, SOC) with a custom Tailwind UI library and Recharts dashboards.",
-      "Normalized inconsistent REST contracts in TanStack Query and shipped 18 automated test files with Vitest, React Testing Library and MSW."
+      "Normalized inconsistent REST contracts in TanStack Query and wrote automated tests with Vitest and React Testing Library."
     ]
   },
   "payesh": {

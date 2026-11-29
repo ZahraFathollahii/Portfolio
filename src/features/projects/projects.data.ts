@@ -33,7 +33,6 @@ const allProjects = [
       "Framer Motion",
       "i18next",
       "Vitest",
-      "MSW",
       "PWA",
       "Figma",
     ],
