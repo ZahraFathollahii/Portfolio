@@ -22,31 +22,31 @@
     "title": "MSSP",
     "subtitle": "Managed Security Services Platform",
     "category": "Cybersecurity",
-    "summary": "Managed security services with administrator, customer and SOC workspaces, security dashboards and REST API integration.",
+    "summary": "Managed security services with three isolated workspaces (admin, customer, SOC), a custom in-house Tailwind UI library and an 18-file Vitest + MSW test suite.",
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
-      "context": "A managed security services platform with separate workspaces for administrators, customers and security operations center (SOC) analysts.",
-      "scope": "Designed the UI/UX in Figma and developed workspace interfaces and security dashboards. Integrated REST APIs with TanStack Query and wrote Vitest unit and integration tests for API services and authentication flows.",
+      "context": "A managed security services platform providing isolated workspaces for super administrators, customer organizations and security operations center (SOC) analysts.",
+      "scope": "Designed the UI/UX in Figma and built a custom in-house Tailwind CSS component system (dynamic Form/FormList engine, floating inputs, tables, modals, Recharts threat dashboards) alongside RBAC route guards, CAPTCHA challenges and Vitest + React Testing Library + MSW automated tests.",
       "decisions": [
         {
-          "title": "Normalize API responses at the service boundary",
-          "body": "The customer service accepts several response envelopes and maps alternative field names and numeric values into one typed shape. List components receive consistent items, totals and pagination metadata. Unrecognized list envelopes and non-object list entries produce errors; some missing fields receive defaults."
+          "title": "In-house UI component library and strict RBAC route guards",
+          "body": "Built core primitives from scratch without external UI kits—including a custom Form/FormList engine, paginated tables and RoleRouteGuard/GuestRouteGuard checks—so post-login redirects and logout cache clearing stay strictly isolated per role."
         },
         {
-          "title": "Keep query identity tied to the request",
-          "body": "Customer-list query keys include pagination and filters, and requests receive TanStack Query’s abort signal. Creating a customer invalidates the related query family so list and summary data can be refreshed together."
+          "title": "Normalize disparate API contracts at the service boundary",
+          "body": "Legacy and modern backend envelopes in customer and incident services are mapped into a single typed model before rendering; TanStack Query keys track pagination and filters while AbortSignal prevents stale concurrent requests."
         },
         {
-          "title": "Verify role navigation and logout behavior",
-          "body": "Login destinations are checked against the current role’s internal routes. Vitest coverage checks external and cross-role redirect rejection, response normalization and logout behavior, including clearing cached workspace data and updating the active authentication state."
+          "title": "Regression coverage with Vitest and Mock Service Worker (MSW)",
+          "body": "Shipped an 18-file test suite covering route guards, login and CAPTCHA flows, API normalization adapters and authentication services using MSW network mocking and automated i18n key checks."
         }
       ],
-      "challenges": "The customer adapter supports multiple response envelopes and field names, while each role has a distinct navigation path. Normalization happens before rendering, and role-aware destination checks constrain where the frontend sends a signed-in user.",
-      "result": "Delivered role-specific workspaces with API-backed customer lists and summaries, cache invalidation after customer creation, and regression coverage for important service and authentication behavior."
+      "challenges": "Building a cohesive component system without external UI libraries, preventing cross-role route or cache leaks across three security tiers, and realistically testing network and auth flows with MSW.",
+      "result": "Delivered three role-isolated security workspaces with interactive Recharts dashboards, report exports, PWA support and an 18-file Vitest + MSW regression suite."
     },
     "highlights": [
-      "Designed UI/UX in Figma and developed administrator, customer and SOC workspaces with security dashboards.",
-      "Integrated API caching, pagination and response normalization; wrote Vitest tests for services and authentication."
+      "Designed UI/UX in Figma and built three RBAC-isolated workspaces (admin, customer, SOC) with a custom Tailwind UI library and Recharts dashboards.",
+      "Normalized inconsistent REST contracts in TanStack Query and shipped 18 automated test files with Vitest, React Testing Library and MSW."
     ]
   },
   "payesh": {
@@ -146,31 +146,31 @@
     "title": "Ganotic",
     "subtitle": "Health & Wellness E-Commerce Platform",
     "category": "Health & wellness · E-commerce",
-    "summary": "A health and wellness e-commerce platform with a Persian RTL Next.js PWA storefront, React admin panel and a reusable Figma design system.",
+    "summary": "Yarn 4 monorepo pairing an SEO-focused Next.js 16 Persian RTL PWA storefront (Serwist + Altcha) with a React 19 admin panel on shared Tailwind v4 UI tokens and OpenAPI types.",
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
-      "context": "A health and wellness shop with two distinct interfaces: a Persian storefront for customers and an administration panel for daily operations.",
-      "scope": "Designed the UI/UX and reusable design system in Figma. Developed the Next.js PWA storefront with Persian RTL support and SEO-focused implementation, plus the React administration interfaces for orders, catalog filtering and payment gateway integration.",
+      "context": "A health and wellness e-commerce platform architected as a Yarn 4 monorepo with a public SEO-focused storefront and an operational React administration panel.",
+      "scope": "Designed the UI/UX and design tokens in Figma, structured shared workspace packages (@ganotic/ui and OpenAPI-generated @ganotic/types), built the Next.js 16 storefront with Serwist PWA and Altcha CAPTCHA, developed the Vite/React 19 admin panel with Jalali scheduling and QRCode 2FA, and verified flows with Vitest and Playwright.",
       "decisions": [
         {
-          "title": "Design system from Figma to the interface",
-          "body": "Created reusable visual patterns for the storefront and administration screens, then implemented them as working interfaces. The design work covered both customer shopping and the denser order and catalog management workflows."
+          "title": "Monorepo architecture with shared UI tokens and OpenAPI types",
+          "body": "Both the Next.js 16 storefront and Vite/React 19 admin app consume @ganotic/ui (Tailwind v4 design tokens) and OpenAPI-generated @ganotic/types, keeping visual primitives and API contracts synchronized without duplication."
         },
         {
-          "title": "A Persian storefront and an operational workspace",
-          "body": "Built the customer experience in Next.js with right-to-left layouts and PWA installation. The React admin panel covers the operational side of the same product: managing orders, finding catalog items and integrating payment workflows."
+          "title": "SEO-focused Next.js 16 storefront with Serwist PWA and Altcha",
+          "body": "Engineered the customer storefront with Persian RTL layouts, React Compiler optimizations, Serwist service-worker PWA support and privacy-friendly Altcha proof-of-work anti-bot protection."
         },
         {
-          "title": "Order operations, catalog filtering and payment verification",
-          "body": "Built modular catalog filtering, order lifecycle tracking and payment-gateway callback verification in the React admin panel so operational workflows stay responsive and consistent."
+          "title": "Operational admin panel with 2FA, Jalali calendar and Playwright E2E",
+          "body": "Built catalog filtering, order lifecycle tracking, payment verification, QRCode-based 2FA enrollment and Persian Jalali date pickers in the admin panel, backed by Vitest, Playwright E2E and Lighthouse CI checks."
         }
       ],
-      "challenges": "The product combines customer shopping with administrative tasks. The frontend work had to support Persian RTL presentation, storefront SEO and installation, while giving staff interfaces suited to catalog and order management.",
-      "result": "Delivered the storefront and administration interfaces, supported by a reusable Figma design system. Customers can access an installable Persian shopping experience, and staff have interfaces for catalog, order and payment operations."
+      "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and end-to-end Playwright coverage.",
+      "result": "Delivered both the installable PWA storefront and operational admin panel on a unified monorepo foundation verified by Vitest, Playwright E2E and Lighthouse CI."
     },
     "highlights": [
-      "Developed a Persian RTL Next.js PWA storefront and React admin panel for orders, catalog filtering and payments.",
-      "Designed the UI/UX and reusable design system in Figma."
+      "Architected a Yarn 4 monorepo pairing a Next.js 16 RTL/PWA storefront (Serwist, Altcha) with a React 19 admin panel on shared UI tokens and OpenAPI types.",
+      "Designed the Figma design system, implemented QRCode 2FA and Jalali workflows in admin, and verified end-to-end flows with Vitest and Playwright."
     ]
   },
   "sepehr-pharmacy": {
@@ -261,11 +261,11 @@
     "title": "Consultation Admin",
     "subtitle": "Telemedicine Operations Panel",
     "category": "Telemedicine administration",
-    "summary": "Developed filtered, paginated views for consultation orders, cancellations and meeting-link failures. Integrated meeting-link retry actions with cache invalidation and provider-category management.",
+    "summary": "Operations panel tracking consultation orders with a custom-built FormContext/FormList engine, reporting charts, meeting-link retries and targeted cache invalidation.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed filtered, paginated views for consultation orders, cancellations and meeting-link failures.",
-      "Integrated meeting-link retry actions with cache invalidation and provider-category management."
+      "Built filtered, paginated tables, pie reporting charts and a custom FormContext/FormList engine for consultation orders and cancellations.",
+      "Integrated meeting-link retry actions with targeted TanStack Query cache invalidation and specialist-category management."
     ]
   },
   "document-management": {
@@ -283,22 +283,22 @@
     "title": "Hub Panel",
     "subtitle": "Service Management & Reporting Portal",
     "category": "Enterprise services",
-    "summary": "Developed role-specific workspaces for service catalogs, client assignments and service requests. Integrated API-driven operational charts, reports and downloadable service documentation.",
+    "summary": "Role-based enterprise service portal featuring TinyMCE rich-text service editors, ECharts operational gauges/nested bars and JSZip bulk documentation downloads.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed role-specific workspaces for service catalogs, client assignments and service requests.",
-      "Integrated API-driven operational charts, reports and downloadable service documentation."
+      "Developed role-specific workspaces for service catalogs, client assignments and TinyMCE rich-text service descriptions.",
+      "Integrated ECharts operational dashboards (gauges and nested bar charts) alongside JSZip packaged documentation downloads."
     ]
   },
   "laboratory": {
     "title": "Laboratory Management",
     "subtitle": "Laboratory Prescriptions & Results",
     "category": "Healthcare · Laboratory",
-    "summary": "Implemented electronic and paper prescription workflows across insurance providers. Developed laboratory-result upload, review and patient-facing retrieval interfaces.",
+    "summary": "Electronic and paper lab-prescription workflows across insurers with Jalali date filters, ECharts diagnostic analytics and lab-result upload/retrieval screens.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented electronic and paper prescription workflows across insurance providers.",
-      "Developed laboratory-result upload, review and patient-facing retrieval interfaces."
+      "Implemented electronic and paper prescription workflows across insurance providers with Jalali date filtering.",
+      "Developed laboratory-result upload/retrieval interfaces and ECharts diagnostic analytics for clinics and patients."
     ]
   },
   "paraclinic": {
@@ -327,33 +327,33 @@
     "title": "Pardazeshgaran Sepehr Website",
     "subtitle": "Corporate Website & Article Publishing",
     "category": "Corporate website",
-    "summary": "Developed article-publishing interfaces with rich-text editing and media uploads. Implemented localized route metadata and responsive product, article and company-information pages.",
+    "summary": "Corporate and product showcase with rich-text article publishing, infinite-scroll feeds, interactive Leaflet location maps and localized per-route SEO metadata.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed article-publishing interfaces with rich-text editing and media uploads.",
-      "Implemented localized route metadata and responsive product, article and company-information pages."
+      "Developed article-publishing interfaces with rich-text editing, infinite-scroll article feeds and interactive Leaflet maps.",
+      "Implemented localized per-route SEO metadata and responsive product, article and company-information pages."
     ]
   },
   "registration-portal": {
     "title": "Registration Portal",
     "subtitle": "Applicant Registration & Monitoring",
     "category": "Registration · Administration",
-    "summary": "Implemented applicant profiles, family-information forms and supporting-document submission workflows. Developed administrator monitoring with chart drill-downs, filtered user lists and account controls.",
+    "summary": "Multi-step applicant, family and claims registration portal with OTP/CAPTCHA login and an admin monitoring dashboard with ECharts drill-downs.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented applicant profiles, family-information forms and supporting-document submission workflows.",
-      "Developed administrator monitoring with chart drill-downs, filtered user lists and account controls."
+      "Implemented OTP/CAPTCHA sign-in, applicant profiles, family-information forms and supporting-document workflows.",
+      "Developed administrator monitoring dashboards with ECharts drill-downs, filtered user lists and account controls."
     ]
   },
   "training-management": {
     "title": "Training Management",
     "subtitle": "Organizational Training Planning & Delivery",
     "category": "Enterprise training",
-    "summary": "Developed course, training-run and contract-management interfaces within organization-specific workspaces. Integrated Zod-validated APIs, CSRF-token handling and recovery from active-assignment changes.",
+    "summary": "Organization-scoped course and contract management built with a CVA component system, dark/light theme controls, Highcharts analytics, Zod API validation and CSRF protection.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed course, training-run and contract-management interfaces within organization-specific workspaces.",
-      "Integrated Zod-validated APIs, CSRF-token handling and recovery from active-assignment changes."
+      "Developed course, training-run and contract interfaces with a CVA UI system, dark/light controls, Highcharts analytics and guided product tours.",
+      "Integrated Zod-validated APIs, CSRF-token handling and state recovery after active-role switches."
     ]
   },
   "cancermed": {

@@ -94,8 +94,10 @@ export const skillGroups = [
 export const familiarSkills = [
   { name: "Zustand" },
   { name: "React Testing Library", icon: SiTestinglibrary },
+  { name: "MSW" },
   { name: "Jest" },
   { name: "Cypress" },
+  { name: "Playwright" },
   { name: "Material UI" },
   { name: "Nx" },
 ] as const satisfies readonly Skill[];
