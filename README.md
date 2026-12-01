@@ -73,6 +73,7 @@ The editable resume source is `docs/resume-draft.html`, synchronized with the su
 and the author's employment updates. Run `yarn resume:build` after editing it
 (set `CHROME_PATH` if Chrome is installed elsewhere), then verify that the PDF remains two
 pages with selectable text and no clipped content. The HTML uses the repository's local Inter font.
+Download links include a revision derived from the PDF contents so a replacement bypasses stale CDN responses.
 
 ## Deployment
 

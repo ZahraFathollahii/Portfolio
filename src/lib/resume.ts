@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { profile } from "@/content/profile";
@@ -12,7 +13,18 @@ export function getResume(
   const fileLocale = [locale, defaultLocale].find((candidate) =>
     existsSync(join(process.cwd(), "public", profile.resume[candidate])),
   );
-  return fileLocale
-    ? { href: assetPath(profile.resume[fileLocale]), locale: fileLocale }
-    : null;
+  if (!fileLocale) return null;
+
+  // A changed PDF needs a new URL even while a CDN retains its previous response.
+  const revision = createHash("sha256")
+    .update(
+      readFileSync(join(process.cwd(), "public", profile.resume[fileLocale])),
+    )
+    .digest("hex")
+    .slice(0, 12);
+
+  return {
+    href: `${assetPath(profile.resume[fileLocale])}?v=${revision}`,
+    locale: fileLocale,
+  };
 }
