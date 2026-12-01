@@ -123,6 +123,66 @@
     color: var(--accent-contrast);
   }
 
+  /* Style desktop scrollbars while preserving native scrolling and touch UI. */
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    :root {
+      scrollbar-color: var(--accent) var(--bg);
+    }
+
+    @supports selector(::-webkit-scrollbar) {
+      /* Chromium's standard scrollbar-color overrides its custom pseudo parts. */
+      :root {
+        scrollbar-color: auto;
+      }
+
+      ::-webkit-scrollbar {
+        width: 14px;
+        height: 14px;
+        background: var(--bg);
+      }
+
+      ::-webkit-scrollbar-track {
+        margin: 8px;
+        border-radius: 999px;
+        background: linear-gradient(var(--border), var(--border)) center / 2px
+          100% no-repeat;
+      }
+
+      ::-webkit-scrollbar-track:horizontal {
+        background-size: 100% 2px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        min-width: 48px;
+        min-height: 48px;
+        border: 4px solid var(--bg);
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          var(--accent),
+          color-mix(in oklab, var(--accent) 72%, var(--muted))
+        );
+        background-clip: padding-box;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        border-width: 3px;
+      }
+
+      ::-webkit-scrollbar-thumb:active {
+        background-image: linear-gradient(var(--accent), var(--accent));
+      }
+
+      ::-webkit-scrollbar-button {
+        display: none;
+      }
+
+      ::-webkit-scrollbar-corner {
+        background: var(--bg);
+      }
+    }
+  }
+
   /* Lock page scroll while a modal dialog (mobile menu) is open. */
   html:has(dialog[open]) {
     overflow: hidden;
