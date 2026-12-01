@@ -14,6 +14,7 @@
     "i18n:check": "node scripts/i18n-check.mts",
     "launch:check": "node scripts/launch-check.mts",
     "photo:build": "node scripts/photo-build.mts",
+    "resume:build": "node scripts/resume-build.mts",
     "og:build": "node scripts/og-build.mts"
   },
   "dependencies": {

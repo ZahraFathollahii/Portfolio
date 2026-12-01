@@ -41,6 +41,7 @@ yarn dev        # http://localhost:3000/en/
 | `yarn i18n:check`              | FA/EN translation keys match, nothing empty or unused; lists `TODO` values                                   |
 | `yarn launch:check [--built]`  | Checks launch content; `--built` also checks exported metadata, headings, schemas and required public assets |
 | `yarn photo:build`             | Profile photo → stripped, square WebP/JPEG in `public/images/profile/`                                       |
+| `yarn resume:build`            | Render the editable resume HTML to the downloadable PDF using local Chrome                                   |
 | `yarn og:build`                | Regenerates the per-locale Open Graph images in `public/og/` (needs Chrome)                                  |
 
 ## Project layout
@@ -58,7 +59,7 @@ scripts/        i18n, launch, photo and OG tooling (Node 24 type stripping)
 
 Hosting paths are defined once in `src/config/site.ts`.
 
-The supplied English resume lives at `public/resume/zahra-fathollahi-en.pdf`.
+The English resume lives at `public/resume/zahra-fathollahi-en.pdf`.
 Persian pages use this PDF until a Persian version is added. Profile, experience, education and
 the original project summaries follow that resume. Additional frontend projects have two concise
 contribution bullets per card, based on source inspection and the author’s contribution notes.
@@ -67,8 +68,11 @@ implementation constraints and delivered functionality using the résumé and in
 They do not claim measured business outcomes. Screenshots are optional and are included only
 when verified assets are available.
 Copy decks are in `docs/project-descriptions-en.md` and `docs/project-descriptions-fa.md`;
-source evidence and scope limitations are recorded in `docs/project-evidence.md`. The older HTML resume source is kept in
-`docs/resume-draft.html` as a draft; the PDF is the current source of truth.
+source evidence and scope limitations are recorded in `docs/project-evidence.md`.
+The editable resume source is `docs/resume-draft.html`, synchronized with the supplied PDF
+and the author's employment updates. Run `yarn resume:build` after editing it
+(set `CHROME_PATH` if Chrome is installed elsewhere), then verify that the PDF remains two
+pages with selectable text and no clipped content. The HTML uses the repository's local Inter font.
 
 ## Deployment
 

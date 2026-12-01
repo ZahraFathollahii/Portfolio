@@ -1,7 +1,7 @@
 # Zahra Fathollahi — Front-End Developer
 
 ## Profile
-- 3+ years of experience building web applications and installable PWAs with React, Next.js and TypeScript.
+- 4+ years of experience building web applications and installable PWAs with React, Next.js and TypeScript.
 - Domains: healthcare, cybersecurity, pet-care and e-commerce.
 - Location: Tehran, Iran.
 - Portfolio: https://zahrafathollahi.ir

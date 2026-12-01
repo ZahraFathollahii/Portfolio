@@ -1,7 +1,7 @@
 {
   "hero": {
     "role": "Front-End Developer",
-    "intro": "Front-End Developer with 3+ years building React, Next.js and TypeScript applications and installable PWAs. I turn complex workflows into clear interfaces across healthcare, cybersecurity, pet-care and e-commerce.",
+    "intro": "Front-End Developer with 4+ years of experience building React, Next.js and TypeScript applications and installable PWAs. I turn complex workflows into clear interfaces across healthcare, cybersecurity, pet-care and e-commerce.",
     "location": "Tehran, Iran",
     "workMode": "Open to on-site, hybrid & remote roles",
     "available": "Available for opportunities",
@@ -23,7 +23,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "I have worked as a Front-End Developer at Pardazeshgaran Sepehr in Tehran since July 2023, engineering production web applications across 15+ healthcare, pharmacy, insurance and cybersecurity products—including Iran’s Ministry of Health national telemedicine platform.",
+    "p1": "I started freelance front-end work in January 2023 and joined Pardazeshgaran Sepehr in Tehran in July 2023. At Sepehr, I have worked on 15+ production healthcare, pharmacy, insurance and cybersecurity products—including Iran’s Ministry of Health national telemedicine platform.",
     "p2": "My engineering approach centers on SOLID design principles, Clean Code, reusable design systems, web performance optimization and predictable state management within Agile (Scrum/Kanban) workflows—taking products from Figma wireframes to accessible, installable PWAs.",
     "p3": "I hold a master’s degree in Computer Software Engineering; my thesis evaluated a smart-school agent-based architecture using ATAM and formally verified system behavior with CSP in PAT."
   },
@@ -66,13 +66,21 @@
     "focusDesc": "Modular React & TypeScript architecture (SOLID/Clean Code), strict RBAC workflows, real-time SSE & WebSocket data flows, self-hosted vector maps and automated Vitest testing.",
     "present": "Present",
     "locations": {
-      "tehran": "Tehran"
+      "tehran": "Tehran",
+      "tehranRemote": "Tehran · Remote"
     },
     "sepehr": {
       "company": "Pardazeshgaran Sepehr",
       "frontend": {
         "title": "Front-End Developer",
         "description": "Owned front-end architecture and feature delivery across 15+ production healthcare, pharmacy, insurance and security systems. Consolidated legacy screens into shared component libraries, engineered RBAC workspaces for 6+ clinical and operational roles, shipped real-time SSE/Socket.IO updates, integrated MapLibre/PMTiles self-hosted vector maps and wrote Vitest regression suites."
+      }
+    },
+    "freelance": {
+      "company": "Self-employed",
+      "frontend": {
+        "title": "Freelance Front-End Developer",
+        "description": "Worked remotely as a freelance front-end developer for client projects."
       }
     },
     "sigma": {

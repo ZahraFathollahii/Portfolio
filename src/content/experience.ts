@@ -1,6 +1,6 @@
 import type { ExperienceEntry } from "@/features/home/types";
 
-// Dates: Resume has month + year only → day 01 by convention.
+// Experience sources provide month + year only → day 01 by convention.
 export const experience = [
   {
     id: "pardazeshgaran-sepehr",
@@ -25,6 +25,21 @@ export const experience = [
           "Vitest",
           "Figma",
         ],
+      },
+    ],
+  },
+  {
+    id: "freelance",
+    companyKey: "experience.freelance.company",
+    locationKey: "experience.locations.tehranRemote",
+    roles: [
+      {
+        id: "frontend",
+        titleKey: "experience.freelance.frontend.title",
+        descriptionKey: "experience.freelance.frontend.description",
+        start: "2023-01-01",
+        end: "2023-06-01",
+        techs: [],
       },
     ],
   },
