@@ -61,14 +61,26 @@ jobs:
       - name: Check launch content and exported pages
         run: yarn launch:check --built
 
-      - name: Sync out directory to ArvanCloud Object Storage
+      - name: Upload static site to ArvanCloud Object Storage
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.ARVAN_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ARVAN_SECRET_KEY }}
           AWS_DEFAULT_REGION: ir-central1
           AWS_EC2_METADATA_DISABLED: "true"
         run: |
+          # Publish bundles before documents and retain older hashes for open tabs.
+          # cp also applies cache metadata to bundles that already exist in the bucket.
+          aws s3 cp ./out/_next/static s3://zahrafathollahi-ir/_next/static \
+            --recursive \
+            --cache-control "public,max-age=31536000,immutable" \
+            --acl public-read \
+            --endpoint-url https://s3.ir-central1.arvanstorage.ir
+
+          # Excluded bundles are also excluded from deletion. Documents, route
+          # payloads and stable asset URLs must revalidate after a release.
           aws s3 sync ./out s3://zahrafathollahi-ir \
+            --exclude "_next/static/*" \
             --delete \
+            --cache-control "public,max-age=0,must-revalidate" \
             --acl public-read \
             --endpoint-url https://s3.ir-central1.arvanstorage.ir

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { FiChevronDown, FiChevronUp, FiLayers } from "react-icons/fi";
 
 import { cn } from "@/lib/cn";
@@ -45,6 +45,25 @@ export function ProjectArchive({
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [highlightedSlug, setHighlightedSlug] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!expanded || !highlightedSlug) return;
+
+    const timer = window.setTimeout(() => {
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      document
+        .getElementById(`project-${highlightedSlug}-title`)
+        ?.closest("li")
+        ?.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          block: "center",
+        });
+    }, 120);
+
+    return () => window.clearTimeout(timer);
+  }, [expanded, highlightedSlug]);
+
   const filterKeys: FilterKey[] = [
     "all",
     "healthcare",
@@ -62,15 +81,6 @@ export function ProjectArchive({
     setExpanded(true);
     setActiveFilter("all");
     setHighlightedSlug(slug);
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        const el = document.getElementById(`project-${slug}-title`);
-        el?.closest("li")?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-      }, 120);
-    });
   }
 
   return (
@@ -146,7 +156,7 @@ export function ProjectArchive({
           </ul>
         ) : (
           <div
-            role="tablist"
+            role="group"
             aria-label={title}
             className="mt-5 flex flex-wrap gap-2 border-t border-border/60 pt-4"
           >
@@ -156,8 +166,7 @@ export function ProjectArchive({
                 <button
                   key={key}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => {
                     setActiveFilter(key);
                     setHighlightedSlug(null);
@@ -170,7 +179,7 @@ export function ProjectArchive({
                   )}
                 >
                   <span>{filterLabels[key]}</span>
-                  <span className="font-mono text-[11px] opacity-80">
+                  <span className="font-mono text-[11px]">
                     ({formatNumber(domainCounts[key], locale)})
                   </span>
                 </button>

@@ -7,6 +7,8 @@
  * rendered "TODO" text — the only way to prove no placeholder reaches a visitor.
  * Every project card must also be present in each locale's initial home-page HTML,
  * and every case study must export its required sections in both languages.
+ * Indexable pages must have unique titles, descriptions, one H1, canonical URLs,
+ * reciprocal language alternates and the expected structured data.
  *
  * The profile photo is optional: its absence is reported as a note, never a failure.
  *
@@ -29,6 +31,8 @@ const { projects, caseStudyProjects } = await importApp<
 >("features/projects/projects.data.ts");
 const { getProfilePhoto } =
   await importApp<typeof import("../src/lib/photo.ts")>("lib/photo.ts");
+const { SITE_URL } =
+  await importApp<typeof import("../src/config/site.ts")>("config/site.ts");
 // i18n/settings.ts isn't imported: it pulls in next/navigation, which only loads inside Next.
 // profile.resume `satisfies Record<Locale, …>`, so its keys are exactly the locales.
 type Locale = keyof typeof profile.resume;
@@ -120,6 +124,104 @@ function listHtml(dir: string): string[] {
   });
 }
 
+// Next's exported tags use double-quoted attributes. Read metadata without
+// executing hydration scripts or adding an HTML-parser dependency to this check.
+function attributesFor(
+  html: string,
+  tag: "link" | "meta",
+): Record<string, string>[] {
+  return (html.match(new RegExp(`<${tag}\\b[^>]*>`, "g")) ?? []).map(
+    (element) =>
+      Object.fromEntries(
+        Array.from(element.matchAll(/([\w-]+)="([^"]*)"/g), (match) => [
+          match[1]?.toLowerCase() ?? "",
+          match[2] ?? "",
+        ]),
+      ),
+  );
+}
+
+const pageTitles = new Set<string>();
+
+function checkPageSeo(
+  html: string,
+  locale: Locale,
+  path: string,
+  schemaType: "Person" | "BreadcrumbList",
+) {
+  const label = `${locale}/${path}`;
+  const fail = (detail: string) => missing.push(`SEO (${label}): ${detail}.`);
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
+  if (!title || pageTitles.has(title)) fail("title is missing or duplicated");
+  if (title) pageTitles.add(title);
+
+  const meta = attributesFor(html, "meta");
+  const descriptions = meta.filter((tag) => tag.name === "description");
+  if (descriptions.length !== 1 || !descriptions[0]?.content?.trim()) {
+    fail("expected one nonempty meta description");
+  }
+  if (
+    meta.some(
+      (tag) => tag.name === "robots" && /noindex/i.test(tag.content ?? ""),
+    )
+  ) {
+    fail("public content is marked noindex");
+  }
+  if ((html.match(/<h1\b/g) ?? []).length !== 1) fail("expected one H1");
+
+  const links = attributesFor(html, "link");
+  const canonicals = links.filter((tag) => tag.rel === "canonical");
+  if (
+    canonicals.length !== 1 ||
+    canonicals[0]?.href !== `${SITE_URL}/${locale}/${path}`
+  ) {
+    fail("canonical does not match the production route");
+  }
+  for (const language of [...locales, "x-default"]) {
+    const target = language === "x-default" ? defaultLocale : language;
+    if (
+      !links.some(
+        (tag) =>
+          tag.rel === "alternate" &&
+          tag.hreflang === language &&
+          tag.href === `${SITE_URL}/${target}/${path}`,
+      )
+    ) {
+      fail(`missing ${language} language alternate`);
+    }
+  }
+
+  const schemas = Array.from(
+    html.matchAll(
+      /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+    ),
+    (match) => {
+      try {
+        const value: unknown = JSON.parse(match[1] ?? "");
+        if (
+          typeof value !== "object" ||
+          value === null ||
+          Array.isArray(value)
+        ) {
+          fail("JSON-LD must be an object");
+          return {};
+        }
+        return value;
+      } catch {
+        fail("invalid JSON-LD");
+        return {};
+      }
+    },
+  );
+  if (
+    !schemas.some(
+      (schema) => "@type" in schema && schema["@type"] === schemaType,
+    )
+  ) {
+    fail(`missing ${schemaType} structured data`);
+  }
+}
+
 if (checkBuilt) {
   const outDir = join(root, "out");
   if (!existsSync(outDir)) {
@@ -132,6 +234,7 @@ if (checkBuilt) {
         continue;
       }
       const homeHtml = readFileSync(homePath, "utf8");
+      checkPageSeo(homeHtml, locale, "", "Person");
       for (const project of projects) {
         if (!homeHtml.includes(`id="project-${project.slug}-title"`)) {
           missing.push(
@@ -154,6 +257,12 @@ if (checkBuilt) {
           continue;
         }
         const detailHtml = readFileSync(detailPath, "utf8");
+        checkPageSeo(
+          detailHtml,
+          locale,
+          `projects/${project.slug}/`,
+          "BreadcrumbList",
+        );
         for (const section of [...requiredSections, "decisions"]) {
           if (!detailHtml.includes(`id="${section}"`)) {
             missing.push(
@@ -161,6 +270,16 @@ if (checkBuilt) {
             );
           }
         }
+      }
+    }
+    for (const asset of [
+      "robots.txt",
+      "sitemap.xml",
+      "favicon.ico",
+      "404.html",
+    ]) {
+      if (!existsSync(join(outDir, asset))) {
+        missing.push(`Public asset: ${asset} is missing from out/.`);
       }
     }
     for (const file of listHtml(outDir)) {

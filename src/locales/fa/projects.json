@@ -3,6 +3,7 @@
     "ganoticLaunch": "از ۱۴۰۵"
   },
   "labels": {
+    "breadcrumbs": "مسیر صفحه",
     "role": "نقش من",
     "status": "وضعیت",
     "stack": "فناوری‌ها",

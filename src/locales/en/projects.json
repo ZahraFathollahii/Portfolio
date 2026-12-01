@@ -3,6 +3,7 @@
     "ganoticLaunch": "Since 2026"
   },
   "labels": {
+    "breadcrumbs": "Breadcrumbs",
     "role": "My role",
     "status": "Status",
     "stack": "Tech stack",
