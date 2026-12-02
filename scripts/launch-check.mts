@@ -90,20 +90,22 @@ for (const locale of locales) {
           (section) => `${project.slug}.caseStudy.${section}`,
         ),
       );
-      const decisionsKey = `${project.slug}.caseStudy.decisions`;
-      const decisions = lookup(copy, decisionsKey);
-      if (
-        !Array.isArray(decisions) ||
-        decisions.length === 0 ||
-        decisions.some(
-          (decision: unknown) =>
-            !isWritten(lookup(decision, "title")) ||
-            !isWritten(lookup(decision, "body")),
-        )
-      ) {
-        missing.push(
-          `Project copy (${locale}): projects:${decisionsKey} is incomplete.`,
-        );
+      for (const section of ["decisions", "outcomes"]) {
+        const sectionKey = `${project.slug}.caseStudy.${section}`;
+        const entries = lookup(copy, sectionKey);
+        if (
+          !Array.isArray(entries) ||
+          entries.length === 0 ||
+          entries.some(
+            (entry: unknown) =>
+              !isWritten(lookup(entry, "title")) ||
+              !isWritten(lookup(entry, "body")),
+          )
+        ) {
+          missing.push(
+            `Project copy (${locale}): projects:${sectionKey} is incomplete.`,
+          );
+        }
       }
     }
     for (const key of keys) {

@@ -118,7 +118,12 @@ contributions, including projects beyond the shorter résumé. `yarn launch:chec
 verifies that every project card is present in both home pages. The hero separately displays the
 author-confirmed 15+ project experience.
 
-Shared primitives own spacing, card padding, buttons and typography. Persian uses Vazirmatn,
+Shared primitives own spacing, card padding, buttons and typography. Persian uses IRANSans,
 including monospace-styled labels; English uses Inter. Both locales, light/dark themes, keyboard
 navigation and reduced-motion preferences are supported. Project cards retain their contribution
 descriptions, technology lists and links. No UI library or animation dependency was added.
+
+Project cards use two short contribution bullets and show four technology tags initially; a native
+disclosure reveals the remaining technologies without leaving the card. Case-study result sections
+pair a short summary with concrete, source-supported outcomes. These describe delivered workflows
+and engineering behavior, without claiming measured business or performance improvements.

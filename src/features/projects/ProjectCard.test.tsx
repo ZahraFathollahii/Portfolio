@@ -26,9 +26,10 @@ describe("ProjectCard", () => {
     expect(
       within(card).getByText("Front-End Developer · UI/UX Designer"),
     ).toBeInTheDocument();
-    expect(
-      within(card).getByRole("list", { name: "Tech stack" }),
-    ).toHaveTextContent("Recharts");
+    const stack = within(card).getByRole("list", { name: "Tech stack" });
+    expect(stack).toHaveTextContent("TanStack Query");
+    expect(within(stack).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(card).getByText("Recharts")).toBeInTheDocument();
   });
 
   it("opens the live site in a new tab, described by the project title", async () => {

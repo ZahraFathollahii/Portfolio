@@ -9,14 +9,16 @@
     "stack": "Tech stack",
     "privateSource": "Source code is private",
     "projectNavigation": "Project navigation",
-    "contributions": "Technical contributions"
+    "contributions": "Technical contributions",
+    "moreTechs": "{{count}} more technologies",
+    "additionalTechs": "Additional technologies"
   },
   "caseStudy": {
     "context": "Context",
     "scope": "My scope",
     "decisions": "Engineering approach",
     "challenges": "Implementation constraints",
-    "result": "Delivered functionality",
+    "result": "What the work enables",
     "gallery": "Screenshots"
   },
   "mssp": {
@@ -43,11 +45,21 @@
         }
       ],
       "challenges": "Building a cohesive component system without external UI libraries, preventing cross-role route or cache leaks across three security tiers, and maintaining reliable test coverage for authentication and API adapters.",
-      "result": "Delivered three role-isolated security workspaces with interactive Recharts dashboards, report exports, PWA support and Vitest regression coverage."
+      "result": "Role-specific security workspaces built on a reusable interface system.",
+      "outcomes": [
+        {
+          "title": "A clear workspace for each role",
+          "body": "Administrators, customers and SOC analysts have their own navigation and route checks. Logout clears cached query data before another session."
+        },
+        {
+          "title": "Shared components and tested data handling",
+          "body": "Forms, tables and modals use shared UI components. Customer API adapters and authentication routing have automated regression tests."
+        }
+      ]
     },
     "highlights": [
-      "Designed UI/UX in Figma and built three RBAC-isolated workspaces (admin, customer, SOC) with a custom Tailwind UI library and Recharts dashboards.",
-      "Normalized inconsistent REST contracts in TanStack Query and wrote automated tests with Vitest and React Testing Library."
+      "Built admin, customer and SOC workspaces with a shared Tailwind component system.",
+      "Normalized API responses and tested authentication flows with Vitest."
     ]
   },
   "payesh": {
@@ -74,11 +86,21 @@
         }
       ],
       "challenges": "Preventing state drift across dozens of specialized clinical forms, enforcing granular per-module privilege checks and handling challenge-bound two-factor authentication cleanly.",
-      "result": "Delivered modular clinical examination workflows, synchronized personal-record editing and two-step TOTP authentication across enterprise organization and clinic portals."
+      "result": "Clinical examination and sign-in workflows connected across organization and clinic interfaces.",
+      "outcomes": [
+        {
+          "title": "Connected record editing",
+          "body": "Personal and occupational forms use shared Redux state, keeping those fields available across the record’s sections."
+        },
+        {
+          "title": "Explicit access and verification steps",
+          "body": "Examination modules reflect the user’s permissions. Sign-in separates credentials from challenge-bound TOTP verification, with pending and error feedback."
+        }
+      ]
     },
     "highlights": [
-      "Engineered 30+ permission-gated clinical examination modules (dentistry, optometry, audiometry, spirometry) with dynamic privilege resolution.",
-      "Synchronized multi-section form state in Redux and implemented challenge-bound two-step TOTP authentication."
+      "Built permission-aware clinical forms with shared personal and occupational record state.",
+      "Implemented challenge-bound TOTP sign-in for organization and clinic workflows."
     ]
   },
   "picopet": {
@@ -105,11 +127,21 @@
         }
       ],
       "challenges": "Coordinating three distinct role panels with Zod-validated clinical schemas, minimizing race conditions on live appointment slots and isolating cache and calendar state across RTL Persian and LTR English.",
-      "result": "Shipped a cohesive bilingual veterinary platform spanning clinic discovery, slot booking, prescriptions and vaccination records with full RTL/LTR parity."
+      "result": "A bilingual journey from finding a clinic to managing a pet’s care records.",
+      "outcomes": [
+        {
+          "title": "Booking availability stays current",
+          "body": "Appointment slots refresh periodically and after booking or cancellation. Queries are scoped to the selected clinic and language."
+        },
+        {
+          "title": "Care workflows in both languages",
+          "body": "Booking, prescription and vaccination workflows support owners, veterinarians and clinic administrators in Persian and English, with matching layout direction and date formatting."
+        }
+      ]
     },
     "highlights": [
-      "Built pet-owner, veterinarian and clinic-admin dashboards for booking, prescriptions and vaccination tracking using React Hook Form, Zod and jalaali-js.",
-      "Delivered full Persian/English RTL/LTR parity with locale-scoped TanStack Query cache keys to prevent cross-language data leaks."
+      "Built booking, prescriptions and vaccination records for owners, vets and clinic admins.",
+      "Delivered Persian/English layouts with locale-scoped caching and Jalali date handling."
     ]
   },
   "salam-operator": {
@@ -136,11 +168,21 @@
         }
       ],
       "challenges": "The directory pagination code handles count values that may represent the current page rather than the total. It distinguishes failed requests from the end of a list. Browser alerts also depend on permission and an active event stream, with support, permission and connection errors handled during notification setup.",
-      "result": "Delivered connected discovery, booking and consultation interfaces with incremental specialist loading and live browser alerts while the SSE connection is active. Notification clicks return users to the application."
+      "result": "Connected specialist discovery, appointment booking and remote-consultation interfaces.",
+      "outcomes": [
+        {
+          "title": "From search to consultation",
+          "body": "Users can find specialists, choose Jalali appointments and access text consultations with attachments. Meeting and payment APIs support the consultation journey."
+        },
+        {
+          "title": "Live alerts with a route back",
+          "body": "With browser permission and an active SSE connection, incoming events appear as browser notifications. Selecting an alert returns the user to the application."
+        }
+      ]
     },
     "highlights": [
-      "Developed Jalali booking and filterable specialist directories with infinite loading and map-based discovery.",
-      "Integrated text consultations, meeting/payment APIs and SSE browser alerts through Service Workers."
+      "Built specialist discovery, map search and Jalali appointment booking.",
+      "Connected consultations, meeting/payment APIs and live SSE browser alerts."
     ]
   },
   "ganotic": {
@@ -167,11 +209,21 @@
         }
       ],
       "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and end-to-end Playwright coverage.",
-      "result": "Delivered both the installable PWA storefront and operational admin panel on a unified monorepo foundation verified by Vitest, Playwright E2E and Lighthouse CI."
+      "result": "A Persian shopping interface and an administration panel supported by a reusable Figma design system.",
+      "outcomes": [
+        {
+          "title": "An installable storefront",
+          "body": "Customers can access the Persian RTL storefront as a PWA, with catalog, order and payment interfaces."
+        },
+        {
+          "title": "Tools for commerce operations",
+          "body": "The React administration panel supports catalog filtering, order tracking and payment workflows, using the reusable interface system designed in Figma."
+        }
+      ]
     },
     "highlights": [
-      "Architected a Yarn 4 monorepo pairing a Next.js 16 RTL/PWA storefront (Serwist, Altcha) with a React 19 admin panel on shared UI tokens and OpenAPI types.",
-      "Designed the Figma design system, implemented QRCode 2FA and Jalali workflows in admin, and verified end-to-end flows with Vitest and Playwright."
+      "Built a Persian RTL PWA storefront and React admin panel for commerce workflows.",
+      "Designed a reusable Figma system for catalog, order and payment interfaces."
     ]
   },
   "sepehr-pharmacy": {
@@ -181,8 +233,8 @@
     "summary": "Product and prescription checkout with cart, shipping, payments and invoices; real-time prescription updates, inventory search and filtering, Excel product uploads, and PWA installation and update flows.",
     "role": "Front-End Developer",
     "highlights": [
-      "Developed product/prescription checkout with cart, shipping, payments and invoice generation.",
-      "Implemented real-time prescription updates, inventory tools, Excel uploads and PWA installation/update flows."
+      "Unified product and prescription checkout across cart, shipping, payments and invoices.",
+      "Built live prescription updates, inventory uploads and user-controlled PWA updates."
     ],
     "caseStudy": {
       "context": "An online pharmacy combining product purchases, prescription fulfillment and operational tools for pharmacy staff.",
@@ -202,7 +254,17 @@
         }
       ],
       "challenges": "A product basket and a prescription order cannot share raw API assumptions. Expired cart identifiers also need to be reconciled with the visible basket. The checkout adapter and expiry synchronization handle those differences before the shared interface renders them.",
-      "result": "Delivered product and prescription checkout, pharmacy inventory tools, live prescription updates and install/update interfaces for the PWA. Checkout screens share a consistent frontend model across the two order types."
+      "result": "A shared checkout experience for product purchases and prescription orders, alongside pharmacy operations tools.",
+      "outcomes": [
+        {
+          "title": "Two order types, one checkout model",
+          "body": "A frontend adapter gives product baskets and prescription orders a consistent model for items and totals, while expiry checks reconcile the visible basket."
+        },
+        {
+          "title": "Live work and explicit updates",
+          "body": "Staff receive prescription events while the workspace is active and can upload inventory spreadsheets. Users choose when to apply an available PWA update."
+        }
+      ]
     }
   },
   "sepehr-salamat": {
@@ -212,8 +274,8 @@
     "summary": "Doctor, receptionist and patient panels with multi-insurer e-prescription forms, appointments, self-hosted vector maps (MapLibre GL / PMTiles) and React Flow cancer treatment pathways with version-conflict handling.",
     "role": "Front-End Developer",
     "highlights": [
-      "Developed doctor, receptionist and patient panels with multi-insurer e-prescriptions, appointments and self-hosted MapLibre/PMTiles clinic discovery.",
-      "Implemented React Flow cancer pathways with version-conflict handling, idempotent request retries and unsaved-change warnings."
+      "Built multi-insurer prescription, appointment and map-based clinic interfaces.",
+      "Added pathway editing with save feedback, request retries and version-conflict handling."
     ],
     "caseStudy": {
       "context": "A medical-center platform with doctor, receptionist and patient panels, multi-insurer electronic prescriptions, self-hosted vector maps and interactive cancer treatment pathways.",
@@ -233,7 +295,17 @@
         }
       ],
       "challenges": "A timeout does not establish whether the server stored a clinical record, and another user may have saved a newer version. The frontend retains the original request for uncertain retries and treats a version conflict as a separate state requiring reconciliation.",
-      "result": "Delivered interactive pathway and patient-record interfaces with visible save states, retries that retain their original request identity, conflict feedback and unsaved-change warnings alongside the platform’s prescription and appointment workflows."
+      "result": "Pathway and patient-record editing with visible save, retry and conflict states.",
+      "outcomes": [
+        {
+          "title": "Save status users can act on",
+          "body": "The editor distinguishes pending edits, saves in progress and uncertain responses. Retrying an unconfirmed save retains its document snapshot and original request identifier."
+        },
+        {
+          "title": "Conflicts need an explicit resolution",
+          "body": "A version conflict stops finalization and prompts reconciliation with the latest record. Leaving with pending changes or an unconfirmed save triggers a warning."
+        }
+      ]
     }
   },
   "4040": {
@@ -243,8 +315,8 @@
     "summary": "Guarded patient portal integrating SSO callbacks with validated post-login redirects, paginated prescription histories and Highcharts EMR vitals visualizations.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Integrated SSO callbacks on guarded patient routes with validated post-login redirect destinations.",
-      "Built paginated prescription histories and Highcharts clinical vitals charts (blood pressure, BMI, glucose) backed by EMR APIs."
+      "Integrated SSO sign-in with guarded routes and validated return destinations.",
+      "Built prescription histories and clinical charts connected to patient-record APIs."
     ]
   },
   "helsan-admin": {
@@ -254,8 +326,8 @@
     "summary": "Implemented provider verification, role-upgrade and account-restriction interfaces. Developed support-ticket conversations and application-log inspection with typed API integration.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented provider verification, role-upgrade and account-restriction interfaces.",
-      "Developed support-ticket conversations and application-log inspection with typed API integration."
+      "Built provider verification, role changes and account-restriction interfaces.",
+      "Connected support-ticket conversations and log inspection to typed APIs."
     ]
   },
   "consultation-admin": {
@@ -265,8 +337,8 @@
     "summary": "Operations panel tracking consultation orders with a custom-built FormContext/FormList engine, reporting charts, meeting-link retries and targeted cache invalidation.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Built filtered, paginated tables, pie reporting charts and a custom FormContext/FormList engine for consultation orders and cancellations.",
-      "Integrated meeting-link retry actions with targeted TanStack Query cache invalidation and specialist-category management."
+      "Built filtered order and cancellation tables with reusable forms and reporting charts.",
+      "Connected meeting-link retries, query refreshes and specialist-category management."
     ]
   },
   "document-management": {
@@ -276,8 +348,8 @@
     "summary": "Implemented versioned document/media uploads, categorized search and per-user access-management interfaces. Integrated attachment handling and ZIP downloads through document-management APIs.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented versioned document/media uploads, categorized search and per-user access-management interfaces.",
-      "Integrated attachment handling and ZIP downloads through document-management APIs."
+      "Built versioned document/media uploads, categorized search and access-management interfaces.",
+      "Connected attachments and bulk ZIP downloads to document-management APIs."
     ]
   },
   "hub-panel": {
@@ -287,8 +359,8 @@
     "summary": "Role-based enterprise service portal featuring TinyMCE rich-text service editors, ECharts operational gauges/nested bars and JSZip bulk documentation downloads.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed role-specific workspaces for service catalogs, client assignments and TinyMCE rich-text service descriptions.",
-      "Integrated ECharts operational dashboards (gauges and nested bar charts) alongside JSZip packaged documentation downloads."
+      "Built role-specific service catalogs, client assignments and rich-text service editing.",
+      "Added ECharts operational dashboards and downloadable documentation bundles."
     ]
   },
   "laboratory": {
@@ -298,8 +370,8 @@
     "summary": "Electronic and paper lab-prescription workflows across insurers with Jalali date filters, ECharts diagnostic analytics and lab-result upload/retrieval screens.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented electronic and paper prescription workflows across insurance providers with Jalali date filtering.",
-      "Developed laboratory-result upload/retrieval interfaces and ECharts diagnostic analytics for clinics and patients."
+      "Built electronic and paper prescription workflows with insurer and Jalali date filters.",
+      "Added result uploads, patient-facing retrieval and ECharts analytics."
     ]
   },
   "paraclinic": {
@@ -309,8 +381,8 @@
     "summary": "Real-time multi-insurer paraclinic prescription inquiry and admission workflows (Sakhad & Tamin) with tariff search, attachment uploads and TanStack Query caching.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed multi-insurer prescription inquiry, service matching and admission workflows across Sakhad and Tamin rules.",
-      "Integrated insurer-specific tariff search, patient document uploads and cached API queries with TanStack Query."
+      "Built multi-insurer prescription inquiry, service matching and admission workflows.",
+      "Connected tariff search, patient document uploads and cached API queries."
     ]
   },
   "pharmacy-aggregator": {
@@ -320,8 +392,8 @@
     "summary": "Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels, paired with a self-hosted MapLibre GL / PMTiles vector map for pharmacy discovery.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels.",
-      "Built pharmacy discovery on a custom self-hosted MapLibre GL / PMTiles vector map with paginated loading and normalized API responses."
+      "Built prescription reservations and order tracking for patients, operators and pharmacy supervisors.",
+      "Added pharmacy discovery on a self-hosted MapLibre/PMTiles vector map."
     ]
   },
   "sepehr-website": {
@@ -331,8 +403,8 @@
     "summary": "Corporate and product showcase with rich-text article publishing, infinite-scroll feeds, interactive Leaflet location maps and localized per-route SEO metadata.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed article-publishing interfaces with rich-text editing, infinite-scroll article feeds and interactive Leaflet maps.",
-      "Implemented localized per-route SEO metadata and responsive product, article and company-information pages."
+      "Built rich-text article publishing, infinite-scroll feeds and interactive maps.",
+      "Added localized SEO metadata and responsive product and company pages."
     ]
   },
   "registration-portal": {
@@ -342,8 +414,8 @@
     "summary": "Multi-step applicant, family and claims registration portal with OTP/CAPTCHA login and an admin monitoring dashboard with ECharts drill-downs.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Implemented OTP/CAPTCHA sign-in, applicant profiles, family-information forms and supporting-document workflows.",
-      "Developed administrator monitoring dashboards with ECharts drill-downs, filtered user lists and account controls."
+      "Built OTP/CAPTCHA sign-in, applicant profiles and supporting-document submission.",
+      "Added ECharts monitoring dashboards, filtered user lists and account controls."
     ]
   },
   "training-management": {
@@ -353,8 +425,8 @@
     "summary": "Organization-scoped course and contract management built with a CVA component system, dark/light theme controls, Highcharts analytics, Zod API validation and CSRF protection.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Developed course, training-run and contract interfaces with a CVA UI system, dark/light controls, Highcharts analytics and guided product tours.",
-      "Integrated Zod-validated APIs, CSRF-token handling and state recovery after active-role switches."
+      "Built course and contract interfaces with shared UI components and guided tours.",
+      "Integrated Zod-validated APIs, CSRF tokens and recovery after role switches."
     ]
   },
   "cancermed": {
@@ -364,8 +436,8 @@
     "summary": "Contributed to doctor-profile and appointment-booking interfaces for a precision-oncology platform. Implemented the PWA installation flow for access from users’ home screens.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Contributed to doctor-profile and appointment-booking interfaces for a precision-oncology platform.",
-      "Implemented the PWA installation flow for access from users’ home screens."
+      "Contributed doctor-profile and appointment-booking interfaces for a precision-oncology platform.",
+      "Implemented PWA installation for access from users’ home screens."
     ]
   }
 }

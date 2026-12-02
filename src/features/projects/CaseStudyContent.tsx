@@ -37,6 +37,10 @@ export async function CaseStudyContent({
   const decisions = t(`${slug}.caseStudy.decisions`, {
     returnObjects: true,
   }).filter((decision) => !isTodo(decision.title));
+  const result = t(`${slug}.caseStudy.result`);
+  const outcomes = t(`${slug}.caseStudy.outcomes`, {
+    returnObjects: true,
+  }).filter((outcome) => !isTodo(outcome.title) && !isTodo(outcome.body));
   const gallery = screenshots[slug] ?? [];
 
   const blocks = [
@@ -63,7 +67,28 @@ export async function CaseStudyContent({
       t("caseStudy.challenges"),
       t(`${slug}.caseStudy.challenges`),
     ),
-    prose("result", t("caseStudy.result"), t(`${slug}.caseStudy.result`)),
+    !isTodo(result) && {
+      id: "result",
+      title: t("caseStudy.result"),
+      content: (
+        <div>
+          <p className="text-lead text-pretty text-text">{result}</p>
+          <ul className="mt-6 space-y-5">
+            {outcomes.map((outcome) => (
+              <li
+                key={outcome.title}
+                className="border-s-2 border-accent/40 ps-5"
+              >
+                <Heading level={3} className="text-base">
+                  {outcome.title}
+                </Heading>
+                <p className="mt-2 text-pretty text-muted">{outcome.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    },
     gallery.length > 0 && {
       id: "gallery",
       title: t("caseStudy.gallery"),

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 
 import {
   ButtonLink,
@@ -12,6 +12,7 @@ import {
 import { projects } from "@/features/projects/projects.data";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
+import { formatNumber } from "@/lib/format";
 import { isTodo } from "@/lib/todo";
 
 type ProjectCardProps = {
@@ -32,6 +33,8 @@ export async function ProjectCard({
   const role = t(`${slug}.role`);
   const highlights = t(`${slug}.highlights`, { returnObjects: true });
   const titleId = `project-${slug}-title`;
+  const visibleTechs = project.techs.slice(0, 4);
+  const remainingTechs = project.techs.slice(4);
 
   return (
     <Card
@@ -65,7 +68,7 @@ export async function ProjectCard({
         <p className="mt-1 text-sm text-muted">{t(`${slug}.subtitle`)}</p>
         <ul
           aria-label={t("labels.contributions")}
-          className="mt-3 list-disc space-y-1.5 ps-4 text-sm leading-relaxed text-pretty marker:text-accent"
+          className="mt-4 list-disc space-y-2 ps-4 text-sm leading-relaxed text-pretty marker:text-accent"
         >
           {highlights.map((highlight) => (
             <li key={highlight}>{highlight}</li>
@@ -77,11 +80,30 @@ export async function ProjectCard({
             <dd className="font-medium">{role}</dd>
           </dl>
         )}
-        <ChipList
-          items={project.techs}
-          label={t("labels.stack")}
-          className="mt-3"
-        />
+        <div className="mt-4">
+          <ChipList items={visibleTechs} label={t("labels.stack")} />
+          {remainingTechs.length > 0 && (
+            <details className="group/stack relative z-10 mt-1">
+              <summary
+                aria-describedby={titleId}
+                className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-control py-1 text-xs font-medium text-muted transition-colors hover:text-accent [&::-webkit-details-marker]:hidden"
+              >
+                {t("labels.moreTechs", {
+                  count: formatNumber(remainingTechs.length, locale),
+                })}
+                <FiChevronDown
+                  aria-hidden
+                  className="size-3.5 transition-transform group-open/stack:rotate-180 motion-reduce:transition-none"
+                />
+              </summary>
+              <ChipList
+                items={remainingTechs}
+                label={t("labels.additionalTechs")}
+                className="mt-1"
+              />
+            </details>
+          )}
+        </div>
         {(project.hasCaseStudy || project.url) && (
           <div className="mt-auto pt-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-2">
