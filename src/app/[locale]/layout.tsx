@@ -7,7 +7,7 @@ import { I18nProvider } from "@/i18n/I18nProvider";
 import { getClientResources } from "@/i18n/resources";
 import { assertLocale, localeDir, locales } from "@/i18n/settings";
 import { cn } from "@/lib/cn";
-import { inter, vazirmatn } from "@/lib/fonts";
+import { inter, iransans } from "@/lib/fonts";
 
 export const dynamicParams = false;
 
@@ -41,7 +41,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={localeDir[locale]}
-      className={cn(inter.variable, vazirmatn.variable)}
+      className={cn(inter.variable, iransans.variable)}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

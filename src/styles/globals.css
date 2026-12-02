@@ -26,10 +26,10 @@
   --shadow-card-hover: var(--shadow-card-hover-value);
 
   /* Type scale — leading/tracking switch per script (see :lang(fa) below). */
-  --text-display: clamp(2.75rem, 1.5rem + 5.5vw, 5.75rem);
+  --text-display: var(--size-display);
   --text-display--line-height: var(--leading-display);
   --text-display--letter-spacing: var(--tracking-display);
-  --text-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-h2: var(--size-h2);
   --text-h2--line-height: var(--leading-heading);
   --text-h2--letter-spacing: var(--tracking-heading);
   --text-h3: 1.25rem;
@@ -81,6 +81,8 @@
 /* Script-specific typography. Persian: no letter-spacing at all (breaks joining), taller leading. */
 :root {
   --font-stack: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --size-display: clamp(2.75rem, 1.5rem + 5.5vw, 5.75rem);
+  --size-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
   --leading-body: 1.65;
   --leading-heading: 1.2;
   --leading-display: 1.02;
@@ -91,9 +93,11 @@
 }
 
 :lang(fa) {
-  /* Vazirmatn (Arabic-script subset) first; Latin glyphs fall through to Inter. */
+  /* IRANSans is restricted to Arabic script; Latin glyphs fall through to Inter. */
   --font-stack:
-    var(--font-vazirmatn), var(--font-inter), Tahoma, system-ui, sans-serif;
+    var(--font-iransans), var(--font-inter), Tahoma, system-ui, sans-serif;
+  --size-display: clamp(2.5rem, 1.5rem + 4.8vw, 5rem);
+  --size-h2: clamp(1.75rem, 1.375rem + 1.4vw, 2.5rem);
   --leading-body: 1.9;
   --leading-heading: 1.45;
   --leading-display: 1.25;
@@ -243,11 +247,10 @@
   }
 }
 
-/* Persian labels must not fall back to the OS monospace font. The local Arabic
- * subset supplies Persian glyphs; Latin code and identifiers stay monospace. */
+/* Persian labels use IRANSans; Latin code and identifiers stay monospace. */
 @utility font-mono {
   &:lang(fa) {
-    font-family: var(--font-vazirmatn), var(--font-mono);
+    font-family: var(--font-iransans), var(--font-mono);
   }
 }
 

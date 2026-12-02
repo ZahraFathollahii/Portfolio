@@ -6,7 +6,7 @@ import { getT } from "@/i18n/getT";
 import { getClientResources } from "@/i18n/resources";
 import { defaultLocale, type Locale } from "@/i18n/settings";
 import { cn } from "@/lib/cn";
-import { inter, vazirmatn } from "@/lib/fonts";
+import { inter, iransans } from "@/lib/fonts";
 
 import { NotFoundContent } from "./not-found-content";
 
@@ -43,7 +43,7 @@ export default async function NotFound() {
     <html
       lang={defaultLocale}
       dir="ltr"
-      className={cn(inter.variable, vazirmatn.variable)}
+      className={cn(inter.variable, iransans.variable)}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

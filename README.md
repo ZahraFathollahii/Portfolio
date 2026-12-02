@@ -15,7 +15,7 @@ Live at **https://zahrafathollahi.ir**.
 - [Next.js](https://nextjs.org) (App Router, static export) · React · TypeScript (strict)
 - Tailwind CSS v4 with CSS-first design tokens
 - i18next + react-i18next (`en`, `fa`)
-- react-icons · self-hosted Inter + Vazirmatn
+- react-icons · self-hosted Inter + IRANSans (the Persian font files used by Salam)
 - Vitest + React Testing Library
 
 No UI, state-management or animation libraries.

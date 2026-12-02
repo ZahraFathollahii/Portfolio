@@ -6,7 +6,7 @@ import { BASE_PATH } from "@/config/site";
 import { getT } from "@/i18n/getT";
 import { defaultLocale, locales } from "@/i18n/settings";
 import { cn } from "@/lib/cn";
-import { inter, vazirmatn } from "@/lib/fonts";
+import { inter, iransans } from "@/lib/fonts";
 import { languageAlternates } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,7 +35,7 @@ export default async function RootPage() {
   return (
     <html
       lang={defaultLocale}
-      className={cn(inter.variable, vazirmatn.variable)}
+      className={cn(inter.variable, iransans.variable)}
       suppressHydrationWarning
     >
       <head>

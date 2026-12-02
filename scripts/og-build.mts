@@ -70,13 +70,15 @@ function template(locale: string): string {
   return `<!doctype html>
 <html lang="${locale}" dir="${isFa ? "rtl" : "ltr"}"><head><meta charset="utf-8"><style>
 @font-face { font-family: Inter; src: url("${fontUrl("inter-latin-wght-normal.woff2")}") format("woff2"); font-weight: 100 900; }
-@font-face { font-family: Vazirmatn; src: url("${fontUrl("vazirmatn-arabic-wght-normal.woff2")}") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: IRANSans; src: url("${fontUrl("IRANSansWeb.woff2")}") format("woff2"); font-weight: 400; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: IRANSans; src: url("${fontUrl("IRANSansWeb_Medium.woff2")}") format("woff2"); font-weight: 500; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: IRANSans; src: url("${fontUrl("IRANSansWeb_Bold.woff2")}") format("woff2"); font-weight: 700; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF; }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; overflow: hidden; background: ${colors.bg}; color: ${colors.text};
-  font-family: ${isFa ? "Vazirmatn, Inter" : "Inter"}, sans-serif;
+  font-family: ${isFa ? "IRANSans, Inter" : "Inter"}, sans-serif;
   background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px); background-size: 22px 22px; }
 main { height: 100%; padding: 88px 96px; display: flex; flex-direction: column; justify-content: space-between; }
-h1 { font-size: 112px; font-weight: 800; line-height: ${isFa ? 1.3 : 1.05}; letter-spacing: ${isFa ? 0 : "-0.04em"}; }
+h1 { font-size: 112px; font-weight: ${isFa ? 700 : 800}; line-height: ${isFa ? 1.3 : 1.05}; letter-spacing: ${isFa ? 0 : "-0.04em"}; }
 .dot { color: ${colors.accent}; }
 .line { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 32px; font-weight: 500; }
 .sep { color: ${colors.accent}; }

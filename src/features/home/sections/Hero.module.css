@@ -35,7 +35,7 @@
 }
 
 .title:lang(fa) {
-  font-size: clamp(2.25rem, 4.6vw, 4.2rem);
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
   line-height: 1.45;
   letter-spacing: 0;
 }
