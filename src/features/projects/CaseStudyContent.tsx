@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Container, Heading } from "@/components/ui";
 import { CaseStudyBlock } from "@/features/projects/CaseStudyBlock";
+import { GalleryPrivacyNote } from "@/features/projects/GalleryPrivacyNote";
 import { getScreenshotGallery } from "@/features/projects/getScreenshotGallery";
 import type { caseStudyProjects } from "@/features/projects/projects.data";
 import { ScreenshotGallery } from "@/features/projects/ScreenshotGallery";
@@ -49,7 +50,7 @@ export async function CaseStudyContent({
       title: t("caseStudy.gallery"),
       content: (
         <div>
-          <p className="mb-6 text-sm text-muted">{t("screenshots.scope")}</p>
+          <GalleryPrivacyNote locale={locale} />
           <ScreenshotGallery {...gallery} />
         </div>
       ),

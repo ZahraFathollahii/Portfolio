@@ -551,7 +551,12 @@
     "close": "Close screenshots",
     "previous": "Previous screenshot",
     "next": "Next screenshot",
-    "scope": "Selected public pages. Authenticated workspaces are kept private.",
+    "privacy": {
+      "title": "A glimpse of the bigger picture",
+      "body": "These images show the project's public pages. Internal workspaces and user workflows remain private to respect company confidentiality.",
+      "publicLabel": "Public pages",
+      "privateLabel": "Internal panels · private"
+    },
     "sources": {
       "live": "Public website",
       "local": "Local public page"

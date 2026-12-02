@@ -5,6 +5,7 @@ import { Container } from "@/components/ui";
 import { CaseStudyBlock } from "@/features/projects/CaseStudyBlock";
 import { CaseStudyContent } from "@/features/projects/CaseStudyContent";
 import { CaseStudyHeader } from "@/features/projects/CaseStudyHeader";
+import { GalleryPrivacyNote } from "@/features/projects/GalleryPrivacyNote";
 import { ProjectPager } from "@/features/projects/ProjectPager";
 import { detailProjects } from "@/features/projects/projects.data";
 import { getScreenshotGallery } from "@/features/projects/getScreenshotGallery";
@@ -67,9 +68,7 @@ export default async function ProjectDetailsPage({
               title={t("caseStudy.gallery")}
               number={formatNumber(1, locale, { minimumIntegerDigits: 2 })}
             >
-              <p className="mb-6 text-sm text-muted">
-                {t("screenshots.scope")}
-              </p>
+              <GalleryPrivacyNote locale={locale} />
               <ScreenshotGallery {...gallery} />
             </CaseStudyBlock>
           </Container>
