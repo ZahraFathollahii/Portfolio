@@ -66,8 +66,9 @@
     "focusDesc": "Modular React & TypeScript architecture (SOLID/Clean Code), strict RBAC workflows, real-time SSE & WebSocket data flows, self-hosted vector maps and automated Vitest testing.",
     "present": "Present",
     "locations": {
-      "tehran": "Tehran",
-      "tehranRemote": "Tehran · Remote"
+      "tehranRemote": "Tehran · Remote",
+      "tehranOnsite": "Tehran · On-site",
+      "tehranHybrid": "Tehran · Hybrid (online & on-site)"
     },
     "sepehr": {
       "company": "Pardazeshgaran Sepehr",

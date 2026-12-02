@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
 
-import { caseStudyProjects } from "@/features/projects/projects.data";
+import { detailProjects } from "@/features/projects/projects.data";
 import { locales } from "@/i18n/settings";
 import { languageAlternates, localeUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-/** Every localized page, each with its hreflang alternates. Hidden projects aren't in caseStudyProjects. */
+/** Every localized page with its hreflang alternates, excluding hidden projects. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
-    ...caseStudyProjects.map((project) => `projects/${project.slug}/`),
+    ...detailProjects.map((project) => `projects/${project.slug}/`),
   ];
 
   return paths.flatMap((path) =>

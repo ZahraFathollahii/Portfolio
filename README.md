@@ -65,8 +65,12 @@ the original project summaries follow that resume. Additional frontend projects 
 contribution bullets per card, based on source inspection and the author’s contribution notes.
 Unconfirmed public URLs are omitted. Seven project write-ups explain engineering approaches,
 implementation constraints and delivered functionality using the résumé and inspected source.
-They do not claim measured business outcomes. Screenshots are optional and are included only
-when verified assets are available.
+They do not claim measured business outcomes. Eight projects have selected public-page screenshots
+on their detail pages, with lightweight previews, an accessible image viewer and translated captions.
+The home page and project archive keep text-only cards. Local captures are
+labeled separately from live websites; authenticated company workspaces are excluded. Capture
+provenance and selection findings are in `docs/public-ui-review-2026-12-02.md` and
+`docs/project-screenshots.json`.
 Copy decks are in `docs/project-descriptions-en.md` and `docs/project-descriptions-fa.md`;
 source evidence and scope limitations are recorded in `docs/project-evidence.md`.
 The editable resume source is `docs/resume-draft.html`, synchronized with the supplied PDF
@@ -86,7 +90,9 @@ route payloads (`.txt`). Cache versioned `/_next/static/` assets as immutable; r
 and route payloads when deploying. A bare local static server has no compression and is not
 representative of production transfer sizes. Earlier browser and Lighthouse results are recorded in
 `docs/browser-audit-2026-11-29.md` and `docs/browser-audit-2026-11-24.md`.
-The current frontend readiness findings and outstanding hosting settings are recorded in
+The refreshed release performance checks are in `docs/release-performance-2026-12-02.md`.
+The latest browser and hosting findings are recorded in
+`docs/portfolio-review-2026-12-02.md`; the earlier readiness review is in
 `docs/production-readiness-2026-12-01.md`.
 
 ### Hosting configuration

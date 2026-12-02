@@ -23,6 +23,8 @@ describe("ProjectCard", () => {
       "/en/projects/mssp/",
     );
     expect(within(card).getByText("Cybersecurity")).toBeInTheDocument();
+    expect(card.querySelector("img")).toBeNull();
+    expect(card.querySelector("dialog")).toBeNull();
     expect(
       within(card).getByText("Front-End Developer · UI/UX Designer"),
     ).toBeInTheDocument();
@@ -103,7 +105,7 @@ describe("ProjectCard", () => {
     expect(card).not.toHaveTextContent("NestJS");
   });
 
-  it("renders Persian non-featured project cards without a live link when no public URL is confirmed", async () => {
+  it("links a gallery-only project to its details without inventing a public URL", async () => {
     const card = await renderCard("training-management", "fa");
 
     expect(within(card).getByText("آموزش سازمانی")).toBeInTheDocument();
@@ -112,6 +114,9 @@ describe("ProjectCard", () => {
     });
     expect(within(contributions).getAllByRole("listitem")).toHaveLength(2);
     expect(contributions).toHaveTextContent("اعتبارسنجی Zod");
-    expect(within(card).queryAllByRole("link")).toHaveLength(0);
+    expect(
+      within(card).getByRole("link", { name: "سامانه‌ی مدیریت آموزش" }),
+    ).toHaveAttribute("href", "/fa/projects/training-management/");
+    expect(within(card).queryAllByRole("link")).toHaveLength(1);
   });
 });

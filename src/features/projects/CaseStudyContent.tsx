@@ -1,10 +1,10 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { Container, Heading } from "@/components/ui";
 import { CaseStudyBlock } from "@/features/projects/CaseStudyBlock";
+import { getScreenshotGallery } from "@/features/projects/getScreenshotGallery";
 import type { caseStudyProjects } from "@/features/projects/projects.data";
-import { screenshots } from "@/features/projects/screenshots.data";
+import { ScreenshotGallery } from "@/features/projects/ScreenshotGallery";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { formatNumber } from "@/lib/format";
@@ -41,9 +41,19 @@ export async function CaseStudyContent({
   const outcomes = t(`${slug}.caseStudy.outcomes`, {
     returnObjects: true,
   }).filter((outcome) => !isTodo(outcome.title) && !isTodo(outcome.body));
-  const gallery = screenshots[slug] ?? [];
+  const gallery = await getScreenshotGallery(slug, locale);
 
   const blocks = [
+    gallery && {
+      id: "gallery",
+      title: t("caseStudy.gallery"),
+      content: (
+        <div>
+          <p className="mb-6 text-sm text-muted">{t("screenshots.scope")}</p>
+          <ScreenshotGallery {...gallery} />
+        </div>
+      ),
+    },
     prose("context", t("caseStudy.context"), t(`${slug}.caseStudy.context`)),
     prose("scope", t("caseStudy.scope"), t(`${slug}.caseStudy.scope`)),
     decisions.length > 0 && {
@@ -87,24 +97,6 @@ export async function CaseStudyContent({
             ))}
           </ul>
         </div>
-      ),
-    },
-    gallery.length > 0 && {
-      id: "gallery",
-      title: t("caseStudy.gallery"),
-      content: (
-        <ul className="grid gap-6">
-          {gallery.map((screenshot) => (
-            <li key={screenshot.image.src}>
-              <Image
-                src={screenshot.image}
-                alt={t(screenshot.altKey)}
-                sizes="(min-width: 1024px) 48rem, 100vw"
-                className="h-auto w-full rounded-card border border-border"
-              />
-            </li>
-          ))}
-        </ul>
       ),
     },
   ].filter((block): block is Block => Boolean(block));

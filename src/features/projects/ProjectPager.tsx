@@ -3,32 +3,32 @@ import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
 import { Container } from "@/components/ui";
 import {
-  caseStudyProjects,
-  type CaseStudySlug,
+  detailProjects,
+  type ProjectSlug,
 } from "@/features/projects/projects.data";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { cn } from "@/lib/cn";
 
 type ProjectPagerProps = {
-  slug: CaseStudySlug;
+  slug: ProjectSlug;
   locale: Locale;
 };
 
-/** Previous/next case study in display order; no wrap-around. */
+/** Previous/next project detail page in display order; no wrap-around. */
 export async function ProjectPager({ slug, locale }: ProjectPagerProps) {
   const t = await getT(locale, "projects");
   const tActions = await getT(locale, "actions");
-  const index = caseStudyProjects.findIndex((project) => project.slug === slug);
+  const index = detailProjects.findIndex((project) => project.slug === slug);
   const links = [
     {
-      project: caseStudyProjects[index - 1],
+      project: detailProjects[index - 1],
       label: tActions("previousProject"),
       Icon: FiArrowLeft,
       end: false,
     },
     {
-      project: caseStudyProjects[index + 1],
+      project: detailProjects[index + 1],
       label: tActions("nextProject"),
       Icon: FiArrowRight,
       end: true,

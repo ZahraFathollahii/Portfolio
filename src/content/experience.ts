@@ -5,7 +5,7 @@ export const experience = [
   {
     id: "pardazeshgaran-sepehr",
     companyKey: "experience.sepehr.company",
-    locationKey: "experience.locations.tehran",
+    locationKey: "experience.locations.tehranOnsite",
     roles: [
       {
         id: "frontend",
@@ -46,7 +46,7 @@ export const experience = [
   {
     id: "sigma",
     companyKey: "experience.sigma.company",
-    locationKey: "experience.locations.tehran",
+    locationKey: "experience.locations.tehranHybrid",
     roles: [
       {
         id: "instructor",

@@ -66,8 +66,9 @@
     "focusDesc": "معماری ماژولار React و TypeScript (اصول SOLID و Clean Code)، کنترل دسترسی نقش‌محور (RBAC)، جریان‌های داده‌ی بلادرنگ (SSE / Socket.IO)، نقشه‌های برداری خودمیزبان و تست خودکار با Vitest.",
     "present": "اکنون",
     "locations": {
-      "tehran": "تهران",
-      "tehranRemote": "تهران · دورکاری"
+      "tehranRemote": "تهران · دورکاری",
+      "tehranOnsite": "تهران · حضوری",
+      "tehranHybrid": "تهران · ترکیبی (آنلاین و حضوری)"
     },
     "sepehr": {
       "company": "پردازشگران سپهر",

@@ -17,10 +17,16 @@ export type Project = {
   /** Original selection metadata; every project is visible in the same compact grid. */
   featured: boolean;
   hasCaseStudy: boolean;
+  /** A public screenshot detail page without an engineering write-up. */
+  hasGallery?: boolean;
 };
 
 /** Statically imported (gets the base path and intrinsic size from next/image). */
 export type Screenshot = {
   image: StaticImageData;
+  preview: StaticImageData;
   altKey: ParseKeys<"projects">;
+  captionKey: ParseKeys<"projects">;
+  source: "live" | "local";
+  device: "desktop" | "mobile";
 };

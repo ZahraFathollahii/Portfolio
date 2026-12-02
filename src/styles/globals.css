@@ -187,7 +187,7 @@
     }
   }
 
-  /* Lock page scroll while a modal dialog (mobile menu) is open. */
+  /* Lock page scroll while a modal menu or screenshot viewer is open. */
   html:has(dialog[open]) {
     overflow: hidden;
   }

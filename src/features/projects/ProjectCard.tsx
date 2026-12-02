@@ -9,7 +9,7 @@ import {
   Eyebrow,
   Heading,
 } from "@/components/ui";
-import { projects } from "@/features/projects/projects.data";
+import { hasProjectDetails, projects } from "@/features/projects/projects.data";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { formatNumber } from "@/lib/format";
@@ -30,6 +30,7 @@ export async function ProjectCard({
   const t = await getT(locale, "projects");
   const tActions = await getT(locale, "actions");
   const { slug } = project;
+  const hasDetails = hasProjectDetails(project);
   const role = t(`${slug}.role`);
   const highlights = t(`${slug}.highlights`, { returnObjects: true });
   const titleId = `project-${slug}-title`;
@@ -37,12 +38,7 @@ export async function ProjectCard({
   const remainingTechs = project.techs.slice(4);
 
   return (
-    <Card
-      as={as}
-      interactive={project.hasCaseStudy}
-      padding="none"
-      className="min-w-0"
-    >
+    <Card as={as} interactive={hasDetails} padding="none" className="min-w-0">
       <article
         aria-labelledby={titleId}
         className="flex h-full min-w-0 flex-col p-5 sm:p-6"
@@ -54,7 +50,7 @@ export async function ProjectCard({
           )}
         </div>
         <Heading level={3} id={titleId} className="mt-2">
-          {project.hasCaseStudy ? (
+          {hasDetails ? (
             <Link
               href={`/${locale}/projects/${slug}/`}
               className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
@@ -104,10 +100,10 @@ export async function ProjectCard({
             </details>
           )}
         </div>
-        {(project.hasCaseStudy || project.url) && (
+        {(hasDetails || project.url) && (
           <div className="mt-auto pt-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-2">
-              {project.hasCaseStudy && (
+              {hasDetails && (
                 <span
                   aria-hidden
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent"

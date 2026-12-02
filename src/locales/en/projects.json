@@ -1,4 +1,15 @@
 {
+  "4040": {
+    "title": "4040",
+    "subtitle": "Health Services & Patient Portal",
+    "category": "Healthcare",
+    "summary": "Guarded patient portal integrating SSO callbacks with validated post-login redirects, paginated prescription histories and Highcharts EMR vitals visualizations.",
+    "role": "Front-End Contributor",
+    "highlights": [
+      "Integrated SSO sign-in with guarded routes and validated return destinations.",
+      "Built prescription histories and clinical charts connected to patient-record APIs."
+    ]
+  },
   "status": {
     "ganoticLaunch": "Since 2026"
   },
@@ -19,7 +30,7 @@
     "decisions": "Engineering approach",
     "challenges": "Implementation constraints",
     "result": "What the work enables",
-    "gallery": "Screenshots"
+    "gallery": "Public interface"
   },
   "mssp": {
     "title": "MSSP",
@@ -60,20 +71,34 @@
     "highlights": [
       "Built admin, customer and SOC workspaces with a shared Tailwind component system.",
       "Normalized API responses and tested authentication flows with Vitest."
-    ]
+    ],
+    "screenshots": {
+      "home": {
+        "alt": "MSSP public landing with a blue service introduction and four summary cards.",
+        "caption": "Public service introduction. Figures belong to the site's promotional copy."
+      },
+      "charts": {
+        "alt": "Three circular charts on the MSSP public landing for vulnerabilities, threats and incidents.",
+        "caption": "Illustrative charts on the public landing, using demo data."
+      },
+      "mobile": {
+        "alt": "MSSP public service introduction arranged in a mobile viewport.",
+        "caption": "Service introduction on mobile."
+      }
+    }
   },
   "payesh": {
     "title": "Payesh",
     "subtitle": "Occupational Health Monitoring System",
     "category": "Occupational health · Enterprise",
-    "summary": "Enterprise occupational health platform with 30+ permission-gated clinical examination modules, two-step TOTP authentication and organization/clinic workflows.",
+    "summary": "Enterprise occupational health platform with permission-aware clinical examination forms, two-step TOTP sign-in and organization/clinic workflows.",
     "role": "Front-End Developer",
     "caseStudy": {
       "context": "An enterprise occupational health platform connecting organization records, medical clinics and clinical examination workflows through strict role-specific interfaces.",
-      "scope": "Implemented 30+ clinical examination modules gated dynamically by user permissions, synchronized cross-section Redux state for personal and occupational records, and engineered a two-step TOTP authentication flow alongside cached organization and clinic APIs.",
+      "scope": "Implemented clinical examination forms gated by user permissions, synchronized shared personal and occupational fields in Redux, and built a two-step TOTP sign-in flow alongside cached organization and clinic APIs.",
       "decisions": [
         {
-          "title": "Permission-driven modular hub for 30+ clinical forms",
+          "title": "Permission-driven modular hub for clinical forms",
           "body": "A central examination hub unifies independent dentistry, optometry, audiometry, spirometry and lab-result modules, dynamically gating available actions by resolved user privileges with explicit loading states."
         },
         {
@@ -101,7 +126,13 @@
     "highlights": [
       "Built permission-aware clinical forms with shared personal and occupational record state.",
       "Implemented challenge-bound TOTP sign-in for organization and clinic workflows."
-    ]
+    ],
+    "screenshots": {
+      "signin": {
+        "alt": "Payesh public sign-in form beside organization and clinic membership links, with empty inputs.",
+        "caption": "Public sign-in and membership entry points; no credentials entered."
+      }
+    }
   },
   "picopet": {
     "title": "PicoPet",
@@ -183,7 +214,29 @@
     "highlights": [
       "Built specialist discovery, map search and Jalali appointment booking.",
       "Connected consultations, meeting/payment APIs and live SSE browser alerts."
-    ]
+    ],
+    "screenshots": {
+      "doctors": {
+        "alt": "Salam's public doctor directory with specialty categories, search filters and consultation cards.",
+        "caption": "Public doctor directory with specialty and consultation filters."
+      },
+      "home": {
+        "alt": "Salam public homepage with an online consultation banner and healthcare service shortcuts.",
+        "caption": "Public healthcare service navigation."
+      },
+      "map": {
+        "alt": "Salam public medical-center map with fully rendered street tiles and facility markers.",
+        "caption": "Public medical-center map; no personal location supplied."
+      },
+      "doctorsMobile": {
+        "alt": "Salam public doctor directory on mobile with collapsible filters and consultation options.",
+        "caption": "Doctor discovery on mobile."
+      },
+      "homeMobile": {
+        "alt": "Salam public homepage on mobile with consultation and healthcare service shortcuts.",
+        "caption": "Healthcare service navigation on mobile."
+      }
+    }
   },
   "ganotic": {
     "title": "Ganotic",
@@ -265,6 +318,20 @@
           "body": "Staff receive prescription events while the workspace is active and can upload inventory spreadsheets. Users choose when to apply an available PWA update."
         }
       ]
+    },
+    "screenshots": {
+      "catalog": {
+        "alt": "Sepehr Pharmacy public product catalog with a product grid, sorting, stock and price filters.",
+        "caption": "Public product catalog and search filters."
+      },
+      "entry": {
+        "alt": "Sepehr Pharmacy public prescription lookup entry with empty inputs above the product catalog.",
+        "caption": "Public prescription lookup entry; no patient details entered."
+      },
+      "mobile": {
+        "alt": "Sepehr Pharmacy public product catalog on mobile with two-column cards and a filter control.",
+        "caption": "Product browsing and filter access on mobile."
+      }
     }
   },
   "sepehr-salamat": {
@@ -306,18 +373,21 @@
           "body": "A version conflict stops finalization and prompts reconciliation with the latest record. Leaving with pending changes or an unconfirmed save triggers a warning."
         }
       ]
+    },
+    "screenshots": {
+      "home": {
+        "alt": "Sepehr Salamat public homepage with online appointment introduction and medical-service category cards.",
+        "caption": "Public appointment and medical-service navigation."
+      },
+      "map": {
+        "alt": "Sepehr Salamat public map with medical facility markers and map controls.",
+        "caption": "Public medical-center map; no personal location supplied."
+      },
+      "mobile": {
+        "alt": "Sepehr Salamat public homepage on mobile with medical-service category cards.",
+        "caption": "Medical-service navigation on mobile."
+      }
     }
-  },
-  "4040": {
-    "title": "4040",
-    "subtitle": "Health Services & Patient Portal",
-    "category": "Healthcare",
-    "summary": "Guarded patient portal integrating SSO callbacks with validated post-login redirects, paginated prescription histories and Highcharts EMR vitals visualizations.",
-    "role": "Front-End Contributor",
-    "highlights": [
-      "Integrated SSO sign-in with guarded routes and validated return destinations.",
-      "Built prescription histories and clinical charts connected to patient-record APIs."
-    ]
   },
   "helsan-admin": {
     "title": "Salam Admin",
@@ -394,7 +464,21 @@
     "highlights": [
       "Built prescription reservations and order tracking for patients, operators and pharmacy supervisors.",
       "Added pharmacy discovery on a self-hosted MapLibre/PMTiles vector map."
-    ]
+    ],
+    "screenshots": {
+      "home": {
+        "alt": "Pharmacy Aggregator public landing introducing prescription delivery to a nearby pharmacy.",
+        "caption": "Public prescription-service introduction."
+      },
+      "process": {
+        "alt": "Three public explanatory cards for prescription submission, pharmacy processing and delivery.",
+        "caption": "Three-step service explanation; no prescription submitted."
+      },
+      "mobile": {
+        "alt": "Pharmacy Aggregator public landing and service explanation arranged for mobile.",
+        "caption": "Public landing on mobile."
+      }
+    }
   },
   "sepehr-website": {
     "title": "Pardazeshgaran Sepehr Website",
@@ -427,7 +511,17 @@
     "highlights": [
       "Built course and contract interfaces with shared UI components and guided tours.",
       "Integrated Zod-validated APIs, CSRF tokens and recovery after role switches."
-    ]
+    ],
+    "screenshots": {
+      "home": {
+        "alt": "Training Management public landing with a course-discovery introduction and a circular learning-process diagram.",
+        "caption": "Public training introduction and learning-process diagram."
+      },
+      "mobile": {
+        "alt": "Training Management public landing with course-discovery introduction and actions on mobile.",
+        "caption": "Public training introduction on mobile."
+      }
+    }
   },
   "cancermed": {
     "title": "Cancermed",
@@ -438,6 +532,33 @@
     "highlights": [
       "Contributed doctor-profile and appointment-booking interfaces for a precision-oncology platform.",
       "Implemented PWA installation for access from users’ home screens."
-    ]
+    ],
+    "screenshots": {
+      "home": {
+        "alt": "Cancermed public homepage with its introduction, doctor-discovery link and service categories.",
+        "caption": "Public homepage and service navigation."
+      },
+      "mobile": {
+        "alt": "Cancermed public homepage on mobile with stacked introduction, doctor link and service cards.",
+        "caption": "Public homepage on mobile."
+      }
+    }
+  },
+  "screenshots": {
+    "enlarge": "Enlarge: {{caption}}",
+    "viewerTitle": "{{project}} screenshots",
+    "count": "{{current}} of {{total}}",
+    "close": "Close screenshots",
+    "previous": "Previous screenshot",
+    "next": "Next screenshot",
+    "scope": "Selected public pages. Authenticated workspaces are kept private.",
+    "sources": {
+      "live": "Public website",
+      "local": "Local public page"
+    },
+    "devices": {
+      "desktop": "Desktop",
+      "mobile": "Mobile"
+    }
   }
 }

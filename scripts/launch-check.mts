@@ -26,7 +26,7 @@ const { profile } =
   await importApp<typeof import("../src/content/profile.ts")>(
     "content/profile.ts",
   );
-const { projects, caseStudyProjects } = await importApp<
+const { projects, detailProjects } = await importApp<
   typeof import("../src/features/projects/projects.data.ts")
 >("features/projects/projects.data.ts");
 const { getProfilePhoto } =
@@ -244,7 +244,7 @@ if (checkBuilt) {
           );
         }
       }
-      for (const project of caseStudyProjects) {
+      for (const project of detailProjects) {
         const detailPath = join(
           outDir,
           locale,
@@ -265,7 +265,9 @@ if (checkBuilt) {
           `projects/${project.slug}/`,
           "BreadcrumbList",
         );
-        for (const section of [...requiredSections, "decisions"]) {
+        for (const section of project.hasCaseStudy
+          ? [...requiredSections, "decisions"]
+          : ["gallery"]) {
           if (!detailHtml.includes(`id="${section}"`)) {
             missing.push(
               `Case study (${locale}/${project.slug}): ${section} section is missing.`,

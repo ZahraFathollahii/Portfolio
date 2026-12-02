@@ -99,6 +99,7 @@ const allProjects = [
     statusKey: null,
     featured: true,
     hasCaseStudy: false,
+    hasGallery: true,
   },
   {
     slug: "sepehr-pharmacy",
@@ -268,6 +269,7 @@ const allProjects = [
     statusKey: null,
     featured: false,
     hasCaseStudy: false,
+    hasGallery: true,
   },
   {
     slug: "sepehr-website",
@@ -319,6 +321,7 @@ const allProjects = [
     statusKey: null,
     featured: false,
     hasCaseStudy: false,
+    hasGallery: true,
   },
 ] as const satisfies readonly Project[];
 
@@ -338,3 +341,10 @@ export const projects: readonly ProjectEntry[] = allProjects.filter(
 export const caseStudyProjects: readonly CaseStudyProject[] = projects.filter(
   (project): project is CaseStudyProject => project.hasCaseStudy,
 );
+
+export function hasProjectDetails(project: Project): boolean {
+  return project.hasCaseStudy || project.hasGallery === true;
+}
+
+/** Engineering write-ups and public screenshot pages, in display order. */
+export const detailProjects = projects.filter(hasProjectDetails);

@@ -3,6 +3,7 @@ import {
   FiArrowDownRight,
   FiArrowLeft,
   FiArrowUpRight,
+  FiImage,
   FiLock,
 } from "react-icons/fi";
 
@@ -13,14 +14,15 @@ import {
   Eyebrow,
   Heading,
 } from "@/components/ui";
-import type { caseStudyProjects } from "@/features/projects/projects.data";
+import type { detailProjects } from "@/features/projects/projects.data";
+import { screenshots } from "@/features/projects/screenshots.data";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { localeUrl } from "@/lib/seo";
 import { isTodo } from "@/lib/todo";
 
 type CaseStudyHeaderProps = {
-  project: (typeof caseStudyProjects)[number];
+  project: (typeof detailProjects)[number];
   locale: Locale;
 };
 
@@ -91,6 +93,11 @@ export async function CaseStudyHeader({
         <p className="mt-4 max-w-2xl text-lead text-pretty text-muted">
           {t(`${slug}.subtitle`)}
         </p>
+        {!project.hasCaseStudy && (
+          <p className="mt-4 max-w-3xl text-pretty text-muted">
+            {t(`${slug}.summary`)}
+          </p>
+        )}
         <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
           {!isTodo(role) && (
             <div>
@@ -112,24 +119,37 @@ export async function CaseStudyHeader({
           </div>
         </dl>
         <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <ButtonLink
-            href="#decisions"
-            icon={FiArrowDownRight}
-            iconPosition="end"
-            mirrorIcon
-          >
-            {t("caseStudy.decisions")}
-          </ButtonLink>
-          <ButtonLink
-            href={project.url}
-            variant="secondary"
-            icon={FiArrowUpRight}
-            iconPosition="end"
-            mirrorIcon
-            newTabHint={tActions("newTab")}
-          >
-            {tActions("visitLiveSite")}
-          </ButtonLink>
+          {project.hasCaseStudy && (
+            <ButtonLink
+              href="#decisions"
+              icon={FiArrowDownRight}
+              iconPosition="end"
+              mirrorIcon
+            >
+              {t("caseStudy.decisions")}
+            </ButtonLink>
+          )}
+          {project.url && (
+            <ButtonLink
+              href={project.url}
+              variant="secondary"
+              icon={FiArrowUpRight}
+              iconPosition="end"
+              mirrorIcon
+              newTabHint={tActions("newTab")}
+            >
+              {tActions("visitLiveSite")}
+            </ButtonLink>
+          )}
+          {Boolean(screenshots[slug]?.length) && (
+            <ButtonLink
+              href="#gallery"
+              variant={project.hasCaseStudy ? "ghost" : "primary"}
+              icon={FiImage}
+            >
+              {t("caseStudy.gallery")}
+            </ButtonLink>
+          )}
           <p className="inline-flex items-center gap-1.5 text-sm text-muted">
             <FiLock aria-hidden className="size-4" />
             {t("labels.privateSource")}
