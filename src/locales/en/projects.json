@@ -27,7 +27,7 @@
   "caseStudy": {
     "context": "Context",
     "scope": "My scope",
-    "decisions": "Engineering approach",
+    "decisions": "Architectural Decisions",
     "challenges": "Implementation constraints",
     "result": "What the work enables",
     "gallery": "Public interface"
@@ -69,8 +69,8 @@
       ]
     },
     "highlights": [
-      "Built admin, customer and SOC workspaces with a shared Tailwind component system.",
-      "Normalized API responses and tested authentication flows with Vitest."
+      "Built admin, customer and SOC workspaces with a shared Tailwind component system and GlobalErrorBoundary.",
+      "Enforced cookie-based RBAC guards, 401 Axios interceptors and 18 Vitest + MSW regression tests in GitLab CI."
     ],
     "screenshots": {
       "home": {
@@ -138,11 +138,11 @@
     "title": "PicoPet",
     "subtitle": "Bilingual Veterinary Healthcare Platform",
     "category": "Veterinary healthcare",
-    "summary": "Bilingual Persian/English (RTL/LTR) veterinary platform for appointment booking, pet EMR records and vaccination tracking with Zod validation, Jalali conversion and locale-scoped query caches.",
+    "summary": "Bilingual Persian/English (RTL/LTR) veterinary platform for appointment booking, pet EMR records and vaccination tracking with React Hook Form, Axios request interceptors, Vite manualChunks splitting and locale-scoped query caches.",
     "role": "Front-End Developer",
     "caseStudy": {
       "context": "A bilingual veterinary platform connecting pet owners, veterinarians and clinic administrators for clinic discovery, appointment scheduling and longitudinal pet medical records.",
-      "scope": "Built appointment booking, clinical visits, prescriptions and vaccination workflows with React Hook Form and Zod; delivered full Persian (RTL + jalaali-js calendar conversion) and English (LTR) mirroring with locale-scoped TanStack Query caching.",
+      "scope": "Built appointment booking, clinical visits, prescriptions and vaccination workflows with React Hook Form; delivered full Persian (RTL + jalaali-js calendar conversion) and English (LTR) mirroring with locale-scoped TanStack Query caching, Vite manualChunks bundle splitting, GlobalErrorBoundary and cookie-authenticated Axios interceptors.",
       "decisions": [
         {
           "title": "Prevent stale slot selection during concurrent booking",
@@ -153,11 +153,11 @@
           "body": "In the veterinarian workspace, submitting a visit, prescription or vaccination record invalidates all linked patient EMR and appointment queries so clinical views reflect the latest server state immediately."
         },
         {
-          "title": "Isolate query caches and calendar formatting per locale (RTL/LTR)",
-          "body": "Switching between Persian and English updates document direction, Jalali/Gregorian date formatting (jalaali-js) and locale-prefixed TanStack Query keys so cached responses never leak across languages."
+          "title": "Isolate query caches, bundle chunks and Axios request normalization",
+          "body": "Switching between Persian and English updates document direction, jalaali-js date formatting and locale-prefixed TanStack Query keys. A centralized Axios client (withCredentials: true) injects Accept-Language and normalizes Persian/Arabic digits, while Vite manualChunks and React.lazy optimize bundle loading."
         }
       ],
-      "challenges": "Coordinating three distinct role panels with Zod-validated clinical schemas, minimizing race conditions on live appointment slots and isolating cache and calendar state across RTL Persian and LTR English.",
+      "challenges": "Coordinating three distinct role panels with complex clinical forms, minimizing race conditions on live appointment slots and isolating cache and calendar state across RTL Persian and LTR English.",
       "result": "A bilingual journey from finding a clinic to managing a pet’s care records.",
       "outcomes": [
         {
@@ -171,8 +171,8 @@
       ]
     },
     "highlights": [
-      "Built booking, prescriptions and vaccination records for owners, vets and clinic admins.",
-      "Delivered Persian/English layouts with locale-scoped caching and Jalali date handling."
+      "Built booking, prescriptions and vaccination records with React Hook Form and locale-scoped TanStack Query.",
+      "Configured Vite manualChunks, GlobalErrorBoundary and cookie-auth Axios interceptors with digit normalization."
     ]
   },
   "salam-operator": {
@@ -212,8 +212,8 @@
       ]
     },
     "highlights": [
-      "Built specialist discovery, map search and Jalali appointment booking.",
-      "Connected consultations, meeting/payment APIs and live SSE browser alerts."
+      "Built specialist discovery, map search, Jalali booking and live SSE Service Worker alerts.",
+      "Implemented Axios token-refresh interceptors, GlobalErrorBoundary and Vitest + MSW tests in GitLab CI."
     ],
     "screenshots": {
       "doctors": {
@@ -257,8 +257,8 @@
           "body": "Engineered the customer storefront with Persian RTL layouts, React Compiler optimizations, Serwist service-worker PWA support and privacy-friendly Altcha proof-of-work anti-bot protection."
         },
         {
-          "title": "Operational admin panel with 2FA, Jalali calendar and Playwright E2E",
-          "body": "Built catalog filtering, order lifecycle tracking, payment verification, QRCode-based 2FA enrollment and Persian Jalali date pickers in the admin panel, backed by Vitest, Playwright E2E and Lighthouse CI checks."
+          "title": "Security, observability and Playwright E2E in GitHub Actions CI",
+          "body": "Engineered the customer storefront and admin panel with HttpOnly session cookies, CSP and Trusted Types specs, Zod validation, QRCode 2FA and GlitchTip (Sentry-compatible) error tracking with PII redaction—verified by 145+ Vitest and Playwright E2E tests plus Lighthouse CI."
         }
       ],
       "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and end-to-end Playwright coverage.",
@@ -275,8 +275,8 @@
       ]
     },
     "highlights": [
-      "Built a Persian RTL PWA storefront and React admin panel for commerce workflows.",
-      "Designed a reusable Figma system for catalog, order and payment interfaces."
+      "Architected a Yarn 4 monorepo (@ganotic/ui, @ganotic/types) pairing a Next.js 16 PWA storefront with a React 19 admin panel.",
+      "Implemented CSP/Trusted Types, GlitchTip error tracking with PII redaction, and 145+ Vitest & Playwright E2E tests in GitHub Actions."
     ]
   },
   "sepehr-pharmacy": {
@@ -286,8 +286,8 @@
     "summary": "Product and prescription checkout with cart, shipping, payments and invoices; real-time prescription updates, inventory search and filtering, Excel product uploads, and PWA installation and update flows.",
     "role": "Front-End Developer",
     "highlights": [
-      "Unified product and prescription checkout across cart, shipping, payments and invoices.",
-      "Built live prescription updates, inventory uploads and user-controlled PWA updates."
+      "Unified product and prescription checkout with Socket.IO live updates and user-controlled PWA updates.",
+      "Added web-vitals Core Web Vitals monitoring, GlobalErrorBoundary and Axios 401 token-refresh interceptors."
     ],
     "caseStudy": {
       "context": "An online pharmacy combining product purchases, prescription fulfillment and operational tools for pharmacy staff.",
@@ -341,8 +341,8 @@
     "summary": "Doctor, receptionist and patient panels with multi-insurer e-prescription forms, appointments, self-hosted vector maps (MapLibre GL / PMTiles) and React Flow cancer treatment pathways with version-conflict handling.",
     "role": "Front-End Developer",
     "highlights": [
-      "Built multi-insurer prescription, appointment and map-based clinic interfaces.",
-      "Added pathway editing with save feedback, request retries and version-conflict handling."
+      "Built multi-insurer prescriptions, MapLibre/PMTiles maps and React Flow cancer pathways with conflict handling.",
+      "Enforced DOMPurify XSS sanitization, Vite manualChunks splitting, GlobalErrorBoundary and 47 automated tests."
     ],
     "caseStudy": {
       "context": "A medical-center platform with doctor, receptionist and patient panels, multi-insurer electronic prescriptions, self-hosted vector maps and interactive cancer treatment pathways.",
@@ -509,8 +509,8 @@
     "summary": "Organization-scoped course and contract management built with a CVA component system, dark/light theme controls, Highcharts analytics, Zod API validation and CSRF protection.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Built course and contract interfaces with shared UI components and guided tours.",
-      "Integrated Zod-validated APIs, CSRF tokens and recovery after role switches."
+      "Built course and contract interfaces with shared CVA UI components, GlobalErrorBoundary and guided tours.",
+      "Integrated Zod schema validation (19 modules), RBAC route guards and 13 Vitest specs in GitLab CI."
     ],
     "screenshots": {
       "home": {

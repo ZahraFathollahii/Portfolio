@@ -68,6 +68,7 @@ export const skillGroups = [
       { labelKey: "skills.practices.solid" },
       { labelKey: "skills.practices.cleanCode" },
       { labelKey: "skills.practices.architecture" },
+      { labelKey: "skills.practices.monorepo" },
       { labelKey: "skills.practices.designSystems" },
       { labelKey: "skills.practices.performance" },
       { labelKey: "skills.practices.agile" },
@@ -77,6 +78,8 @@ export const skillGroups = [
     labelKey: "skills.groups.tooling",
     items: [
       { name: "Vitest" },
+      { name: "Playwright" },
+      { name: "React Testing Library", icon: SiTestinglibrary },
       { name: "Git", icon: SiGit },
       { name: "GitHub Actions", icon: SiGit },
       { name: "GitLab", icon: SiGit },
@@ -93,10 +96,8 @@ export const skillGroups = [
 
 export const familiarSkills = [
   { name: "Zustand" },
-  { name: "React Testing Library", icon: SiTestinglibrary },
   { name: "Jest" },
   { name: "Cypress" },
-  { name: "Playwright" },
   { name: "Material UI" },
   { name: "Nx" },
 ] as const satisfies readonly Skill[];

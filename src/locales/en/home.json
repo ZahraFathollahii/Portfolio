@@ -42,6 +42,7 @@
       "solid": "SOLID Design Principles",
       "cleanCode": "Clean Code",
       "architecture": "Front-End Architecture",
+      "monorepo": "Monorepo Architecture",
       "designSystems": "Design Systems",
       "performance": "Web Performance",
       "agile": "Agile (Scrum/Kanban)"
