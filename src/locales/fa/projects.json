@@ -257,8 +257,8 @@
           "body": "بخش فروشگاه با رندر بهینه برای سئو، چیدمان کامل فارسی RTL، سرویس‌ورکر Serwist برای تجربه‌ی PWA، بهینه‌سازی React Compiler و کپچای بدون ردیابی Altcha (Proof-of-Work) توسعه داده شد."
         },
         {
-          "title": "امنیت، رصد خطا و تست E2E با Playwright در GitHub Actions",
-          "body": "فروشگاه و پنل ادمین با کوکی‌های HttpOnly، سیاست‌های CSP و Trusted Types، اعتبارسنجی Zod، ورود دومرحله‌ای با QRCode و ردیابی خطای GlitchTip (سازگار با Sentry) همراه با حذف داده‌های حساس پیاده‌سازی شدند و با بیش از ۱۴۵ تست Vitest و Playwright و Lighthouse CI ارزیابی می‌شوند."
+          "title": "امنیت فرانت‌اند، تست Playwright E2E و Lighthouse CI",
+          "body": "فروشگاه و پنل ادمین با سیاست‌های CSP و Trusted Types، اعتبارسنجی Zod، ثبت ورود دومرحله‌ای با QRCode و تقویم شمسی پیاده‌سازی شدند و با تست‌های واحد Vitest، جریان‌های E2E با Playwright و Lighthouse CI در GitHub Actions ارزیابی می‌شوند."
         }
       ],
       "challenges": "هماهنگ‌کردن دو اپلیکیشن مجزا (Next.js App Router و Vite SPA) روی توکن‌های طراحی و تایپ‌های مشترک در مونوریپو، در کنار حفظ امتیاز بالای عملکرد و سئو و پیاده‌سازی تست‌های E2E، چالش‌های اصلی پروژه بودند.",
@@ -275,8 +275,8 @@
       ]
     },
     "highlights": [
-      "معماری مونوریپوی Yarn 4 (@ganotic/ui و @ganotic/types) برای فروشگاه PWA Next.js 16 و پنل ادمین React 19.",
-      "پیاده‌سازی CSP/Trusted Types، ردیابی خطای GlitchTip با حذف PII و بیش از ۱۴۵ تست Vitest و Playwright در GitHub Actions."
+      "توسعه‌ی فرانت‌اند در مونوریپوی Yarn 4 (@ganotic/ui و @ganotic/types) برای فروشگاه PWA Next.js 16 و پنل ادمین React 19.",
+      "پیاده‌سازی CSP/Trusted Types، اعتبارسنجی Zod، تست‌های Vitest و Playwright E2E همراه با Lighthouse CI در GitHub Actions."
     ]
   },
   "sepehr-pharmacy": {

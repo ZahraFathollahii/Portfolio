@@ -257,8 +257,8 @@
           "body": "Engineered the customer storefront with Persian RTL layouts, React Compiler optimizations, Serwist service-worker PWA support and privacy-friendly Altcha proof-of-work anti-bot protection."
         },
         {
-          "title": "Security, observability and Playwright E2E in GitHub Actions CI",
-          "body": "Engineered the customer storefront and admin panel with HttpOnly session cookies, CSP and Trusted Types specs, Zod validation, QRCode 2FA and GlitchTip (Sentry-compatible) error tracking with PII redaction—verified by 145+ Vitest and Playwright E2E tests plus Lighthouse CI."
+          "title": "Front-end security, Playwright E2E and Lighthouse CI",
+          "body": "Engineered the customer storefront and admin panel with CSP and Trusted Types policies, Zod validation, QRCode 2FA enrollment and Persian Jalali date pickers—backed by front-end Vitest unit tests, Playwright E2E flows and Lighthouse CI in GitHub Actions."
         }
       ],
       "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and end-to-end Playwright coverage.",
@@ -275,8 +275,8 @@
       ]
     },
     "highlights": [
-      "Architected a Yarn 4 monorepo (@ganotic/ui, @ganotic/types) pairing a Next.js 16 PWA storefront with a React 19 admin panel.",
-      "Implemented CSP/Trusted Types, GlitchTip error tracking with PII redaction, and 145+ Vitest & Playwright E2E tests in GitHub Actions."
+      "Architected a Yarn 4 monorepo front end (@ganotic/ui, @ganotic/types) pairing a Next.js 16 PWA storefront with a React 19 admin panel.",
+      "Implemented CSP/Trusted Types, Zod validation, Vitest unit tests and Playwright E2E + Lighthouse CI in GitHub Actions."
     ]
   },
   "sepehr-pharmacy": {
