@@ -24,7 +24,7 @@
   "about": {
     "title": "About",
     "p1": "I started freelance front-end work in January 2023 and joined Pardazeshgaran Sepehr in Tehran in July 2023. At Sepehr, I have worked on 15+ production healthcare, pharmacy, insurance and cybersecurity products—including Iran’s Ministry of Health national telemedicine platform.",
-    "p2": "My engineering approach centers on SOLID design principles, Clean Code, reusable design systems, web performance optimization and predictable state management within Agile (Scrum/Kanban) workflows—taking products from Figma wireframes to accessible, installable PWAs.",
+    "p2": "My engineering approach centers on SOLID design principles, Clean Code, reusable design systems, web performance optimization and predictable state management in cross-functional product teams—taking products from Figma wireframes to accessible, installable PWAs.",
     "p3": "I hold a master’s degree in Computer Software Engineering; my thesis evaluated a smart-school agent-based architecture using ATAM and formally verified system behavior with CSP in PAT."
   },
   "skills": {
@@ -45,7 +45,7 @@
       "monorepo": "Monorepo Architecture",
       "designSystems": "Design Systems",
       "performance": "Web Performance",
-      "agile": "Agile (Scrum/Kanban)"
+      "agile": "Cross-functional Collaboration"
     }
   },
   "work": {

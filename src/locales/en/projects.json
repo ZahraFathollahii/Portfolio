@@ -275,7 +275,6 @@
       ]
     },
     "highlights": [
-      "Architected a Yarn 4 monorepo front end (@ganotic/ui, @ganotic/types) pairing a Next.js 16 PWA storefront with a React 19 admin panel.",
       "Implemented CSP/Trusted Types, Zod validation, Vitest unit tests and Playwright E2E + Lighthouse CI in GitHub Actions."
     ]
   },

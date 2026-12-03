@@ -80,6 +80,7 @@ export const skillGroups = [
       { name: "Vitest" },
       { name: "Playwright" },
       { name: "React Testing Library", icon: SiTestinglibrary },
+      { name: "MSW" },
       { name: "Git", icon: SiGit },
       { name: "GitHub Actions", icon: SiGit },
       { name: "GitLab", icon: SiGit },

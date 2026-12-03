@@ -275,7 +275,6 @@
       ]
     },
     "highlights": [
-      "توسعه‌ی فرانت‌اند در مونوریپوی Yarn 4 (@ganotic/ui و @ganotic/types) برای فروشگاه PWA Next.js 16 و پنل ادمین React 19.",
       "پیاده‌سازی CSP/Trusted Types، اعتبارسنجی Zod، تست‌های Vitest و Playwright E2E همراه با Lighthouse CI در GitHub Actions."
     ]
   },
