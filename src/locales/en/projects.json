@@ -70,7 +70,7 @@
     },
     "highlights": [
       "Built admin, customer and SOC workspaces with a shared Tailwind component system and GlobalErrorBoundary.",
-      "Enforced cookie-based RBAC guards, 401 Axios interceptors and 18 Vitest + MSW regression tests in GitLab CI."
+      "Enforced cookie-based RBAC guards, 401 Axios interceptors and 18 Vitest + React Testing Library tests in GitLab CI."
     ],
     "screenshots": {
       "home": {

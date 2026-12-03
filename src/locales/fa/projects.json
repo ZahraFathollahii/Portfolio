@@ -70,7 +70,7 @@
     },
     "highlights": [
       "توسعه‌ی پنل‌های مدیر، مشتری و SOC با کامپوننت‌های مشترک Tailwind و GlobalErrorBoundary.",
-      "پیاده‌سازی گاردهای دسترسی RBAC مبتنی بر کوکی، کنترل ۴۰۱ در Axios و ۱۸ تست Vitest و MSW در GitLab CI."
+      "پیاده‌سازی گاردهای دسترسی RBAC مبتنی بر کوکی، کنترل ۴۰۱ در Axios و ۱۸ تست Vitest و RTL در GitLab CI."
     ],
     "screenshots": {
       "home": {
