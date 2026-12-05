@@ -18,6 +18,7 @@ type SelectedWorkProps = {
 };
 
 const archiveDomains: Partial<Record<ProjectSlug, ArchiveDomain>> = {
+  cancermed: "healthcare",
   "sepehr-pharmacy": "pharmacy",
   "pharmacy-aggregator": "pharmacy",
   "sepehr-salamat": "healthcare",
@@ -28,7 +29,6 @@ const archiveDomains: Partial<Record<ProjectSlug, ArchiveDomain>> = {
   paraclinic: "healthcare",
   "document-management": "enterprise",
   "hub-panel": "enterprise",
-  "sepehr-website": "enterprise",
   "registration-portal": "enterprise",
   "training-management": "enterprise",
 };
