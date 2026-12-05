@@ -21,7 +21,6 @@ const archiveDomains: Partial<Record<ProjectSlug, ArchiveDomain>> = {
   cancermed: "healthcare",
   "sepehr-pharmacy": "pharmacy",
   "pharmacy-aggregator": "pharmacy",
-  "sepehr-salamat": "healthcare",
   "4040": "healthcare",
   "helsan-admin": "healthcare",
   "consultation-admin": "healthcare",
@@ -29,6 +28,7 @@ const archiveDomains: Partial<Record<ProjectSlug, ArchiveDomain>> = {
   paraclinic: "healthcare",
   "document-management": "enterprise",
   "hub-panel": "enterprise",
+  "sepehr-website": "enterprise",
   "registration-portal": "enterprise",
   "training-management": "enterprise",
 };
