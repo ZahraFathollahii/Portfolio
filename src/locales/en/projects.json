@@ -266,7 +266,7 @@
         },
         {
           "title": "Front-end security, Vitest suite and Lighthouse CI",
-          "body": "Engineered the customer storefront and admin panel with CSP and Trusted Types policies, Zod validation, QRCode 2FA enrollment and Persian Jalali date pickers—backed by front-end Vitest unit tests and Lighthouse CI in GitHub Actions."
+          "body": "Engineered the customer storefront and admin panel with CSP and Trusted Types policies, QRCode 2FA enrollment and Persian Jalali date pickers—backed by front-end Vitest unit tests and Lighthouse CI in GitHub Actions."
         }
       ],
       "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and automated test coverage.",
@@ -493,10 +493,10 @@
     "title": "Pardazeshgaran Sepehr Website",
     "subtitle": "Corporate Website & Article Publishing",
     "category": "Corporate website",
-    "summary": "Corporate and product showcase with rich-text article publishing, infinite-scroll feeds, interactive Leaflet location maps and localized per-route SEO metadata.",
+    "summary": "Corporate and product showcase with rich-text article publishing, infinite-scroll feeds and localized per-route SEO metadata.",
     "role": "Front-End Contributor",
     "highlights": [
-      "Built rich-text article publishing, infinite-scroll feeds and interactive maps.",
+      "Built rich-text article publishing and infinite-scroll feeds.",
       "Added localized SEO metadata and responsive product and company pages."
     ]
   },
