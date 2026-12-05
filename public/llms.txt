@@ -13,7 +13,7 @@
 
 ## Experience
 - Front-End Developer, Pardazeshgaran Sepehr, Jul 2023 – Present, full-time, Tehran, Iran: Developed and maintained front-end architectures across 15+ production healthcare, e-commerce, pharmacy, and cybersecurity applications within Agile (Scrum/Kanban) teams: Payment, Checkout & Map Flows: Built client-side e-commerce and prescription checkout flows—handling cart state, courier/delivery selection, interactive vector/tile maps (MapLibre GL, Leaflet), payment gateway redirects, and client-side payment status handling upon gateway return. Complex State & Workflow Engines: Engineered interactive clinical workflow editors (React Flow, Highcharts) and multi-step, schema-validated forms (React Hook Form, Zod) with version-conflict checks, retry-safe request IDs, and recoverable draft persistence using Redux Toolkit and TanStack Query. Architecture, Security & Design Systems: Built documented, accessible, bilingual (FA/EN, RTL/LTR) component libraries and role-based UI views (RBAC), consuming multi-insurer REST APIs and real-time event streams (SSE, Service Workers). Performance & Reliability: Improved runtime rendering and Core Web Vitals via code-splitting, memoization, and TanStack Query caching, while maintaining strict TypeScript type safety and schema validation across modules.
-- Freelance Front-End Developer, Self-employed, January 2023–June 2023: built responsive user interfaces and reusable front-end components remotely using React, TypeScript and Figma.
+- Freelance Front-End Developer, Self-employed, January 2023–June 2023: built responsive user interfaces and reusable front-end components remotely using React, JavaScript and Figma.
 - Robotics Instructor, SIGMA Educational Company, April 2021–June 2023: Arduino, Scratch and mBlock teaching; judged national robotics competitions at the University of Tehran.
 
 ## Technical Skills
@@ -27,7 +27,7 @@
 - Familiar with: Zustand, React Testing Library, Cypress and Nx.
 
 ## Projects
-- Ganotic (Sep 2026 – Present), Front-End Developer & UI/UX Designer: health and wellness e-commerce; Yarn 4 monorepo with Next.js 16 Persian RTL PWA storefront (Serwist, Altcha), React 19 admin panel, order management, catalog filtering, payment integration, Vitest tests and a Figma design system.
+- Ganotic (Sep 2026 – Present), Front-End Developer & UI/UX Designer: health and wellness e-commerce; Yarn 4 monorepo with Next.js 16 Persian RTL PWA storefront (Serwist, Altcha), React 19 admin panel, product discovery, guest cart and wishlist, OTP sign-in, address and delivery selection, checkout, order tracking, admin catalog and order interfaces, Vitest tests and a Figma design system.
 - MSSP: https://mssp.inhso.ir — managed security services; administrator, customer and SOC workspaces, security dashboards, TanStack Query API caching and pagination, and Vitest + React Testing Library tests for auth guards and API adapters.
 - PicoPet: veterinary care; appointments, pet medical records, role-based interfaces, Persian/English localization and TanStack Query caching.
 - Salam: https://inhso.ir/ — authorized Ministry of Health telemedicine operator platform; Jalali booking, filterable specialist directories with infinite loading and Leaflet map discovery, patient records and medical charts, text consultations, meeting/payment APIs and SSE browser alerts through Service Workers, backed by Vitest + MSW tests.

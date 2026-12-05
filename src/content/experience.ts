@@ -39,7 +39,7 @@ export const experience = [
         descriptionKey: "experience.freelance.frontend.description",
         start: "2023-01-01",
         end: "2023-06-01",
-        techs: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Figma"],
+        techs: ["HTML5", "CSS3", "JavaScript", "React", "Figma"],
       },
     ],
   },

@@ -242,7 +242,7 @@
     "title": "Ganotic",
     "subtitle": "Health & Wellness E-Commerce Platform",
     "category": "Health & wellness · E-commerce",
-    "summary": "Yarn 4 monorepo pairing an SEO-focused Next.js 16 Persian RTL PWA storefront (Serwist + Altcha) with a React 19 admin panel on shared Tailwind v4 UI tokens and OpenAPI types.",
+    "summary": "Persian health and wellness storefront and admin panel, with product discovery, checkout, order tracking and shared UI components.",
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
       "context": "A health and wellness e-commerce platform architected as a Yarn 4 monorepo with a public SEO-focused storefront and an operational React administration panel.",
@@ -257,6 +257,14 @@
           "body": "Engineered the customer storefront with Persian RTL layouts, React Compiler optimizations, Serwist service-worker PWA support and privacy-friendly Altcha proof-of-work anti-bot protection."
         },
         {
+          "title": "Shopping and checkout flows",
+          "body": "Built interfaces for product discovery, guest cart and wishlist, OTP sign-in, address and shipping selection, order review and payment handoff. The checkout uses API-provided quotes and supports a catalog-only mode when payments are unavailable."
+        },
+        {
+          "title": "Catalog and order administration",
+          "body": "Built React interfaces for searching and filtering products, editing product details and images, managing publication, reviewing orders and returns, and moderating customer reviews. Shared components and TanStack Query support consistent loading, updates and feedback."
+        },
+        {
           "title": "Front-end security, Vitest suite and Lighthouse CI",
           "body": "Engineered the customer storefront and admin panel with CSP and Trusted Types policies, Zod validation, QRCode 2FA enrollment and Persian Jalali date pickers—backed by front-end Vitest unit tests and Lighthouse CI in GitHub Actions."
         }
@@ -266,16 +274,18 @@
       "outcomes": [
         {
           "title": "An installable storefront",
-          "body": "Customers can access the Persian RTL storefront as a PWA, with catalog, order and payment interfaces."
+          "body": "Customers can browse products, save favorites, manage a cart, select an address and delivery method, and follow orders through a Persian RTL PWA."
         },
         {
           "title": "Tools for commerce operations",
-          "body": "The React administration panel supports catalog filtering, order tracking and payment workflows, using the reusable interface system designed in Figma."
+          "body": "The React admin panel provides interfaces for catalog editing and publication, order and return management, and customer reviews using the shared UI system."
         }
       ]
     },
     "highlights": [
-      "Implemented CSP/Trusted Types, Zod validation, Vitest unit tests and Lighthouse CI in GitHub Actions."
+      "Built a Persian RTL storefront with product discovery, cart, wishlist, OTP sign-in and a multi-step checkout with address and delivery selection.",
+      "Developed admin interfaces for product catalog, orders and customer reviews, with shared UI components and typed API integration.",
+      "Designed the UI/UX in Figma and built an installable Next.js PWA with SEO, accessibility and Vitest coverage."
     ]
   },
   "sepehr-pharmacy": {
