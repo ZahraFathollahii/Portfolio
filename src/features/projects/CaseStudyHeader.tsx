@@ -19,7 +19,6 @@ import { screenshots } from "@/features/projects/screenshots.data";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { localeUrl } from "@/lib/seo";
-import { isTodo } from "@/lib/todo";
 
 type CaseStudyHeaderProps = {
   project: (typeof detailProjects)[number];
@@ -99,7 +98,7 @@ export async function CaseStudyHeader({
           </p>
         )}
         <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
-          {!isTodo(role) && (
+          {role.trim().length > 0 && (
             <div>
               <dt className="text-sm text-muted">{t("labels.role")}</dt>
               <dd className="mt-1 font-medium">{role}</dd>

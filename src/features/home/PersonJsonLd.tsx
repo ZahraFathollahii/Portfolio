@@ -1,3 +1,4 @@
+import { degrees } from "@/content/education";
 import { profile, socialLinks } from "@/content/profile";
 import { getT } from "@/i18n/getT";
 import { type Locale, locales } from "@/i18n/settings";
@@ -18,6 +19,9 @@ export async function PersonJsonLd({ locale }: PersonJsonLdProps) {
       .map(async (other) => (await getT(other, "common"))("site.name")),
   );
   const photo = getProfilePhoto();
+  const alumniSchools = Array.from(
+    new Set(degrees.map((degree) => tHome(degree.schoolKey))),
+  );
 
   const person = {
     "@context": "https://schema.org",
@@ -25,6 +29,14 @@ export async function PersonJsonLd({ locale }: PersonJsonLdProps) {
     name: tCommon("site.name"),
     alternateName: otherNames,
     jobTitle: tHome("hero.role"),
+    worksFor: {
+      "@type": "Organization",
+      name: tHome("experience.sepehr.company"),
+    },
+    alumniOf: alumniSchools.map((name) => ({
+      "@type": "EducationalOrganization",
+      name,
+    })),
     url: localeUrl(locale),
     sameAs: socialLinks
       .filter((link) => link.id === "linkedin" || link.id === "github")

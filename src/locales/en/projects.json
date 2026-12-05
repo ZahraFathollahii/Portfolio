@@ -11,7 +11,7 @@
     ]
   },
   "status": {
-    "ganoticLaunch": "Since 2026"
+    "ganoticLaunch": "October 2026"
   },
   "labels": {
     "breadcrumbs": "Breadcrumbs",
@@ -70,7 +70,7 @@
     },
     "highlights": [
       "Built admin, customer and SOC workspaces with a shared Tailwind component system and GlobalErrorBoundary.",
-      "Enforced cookie-based RBAC guards, 401 Axios interceptors and 18 Vitest + React Testing Library tests in GitLab CI."
+      "Enforced cookie-based RBAC guards, 401 Axios interceptors and Vitest + React Testing Library tests for auth guards and API adapters in GitLab CI."
     ],
     "screenshots": {
       "home": {
@@ -177,12 +177,12 @@
   },
   "salam-operator": {
     "title": "Salam",
-    "subtitle": "Ministry of Health National Healthcare Platform",
-    "category": "National healthcare · Ministry of Health",
-    "summary": "Iran’s Ministry of Health national platform for appointment booking, patient health records and remote consultations.",
+    "subtitle": "Ministry of Health Telemedicine Operator Platform",
+    "category": "Healthcare · Ministry of Health Operator",
+    "summary": "An authorized Ministry of Health telemedicine operator platform for appointment booking, patient health records and remote consultations.",
     "role": "Front-End Developer",
     "caseStudy": {
-      "context": "A national Ministry of Health platform for healthcare appointments, patient health records and remote consultations.",
+      "context": "An authorized Ministry of Health telemedicine operator platform for healthcare appointments, patient health records and remote consultations.",
       "scope": "Developed Jalali booking, filterable specialist directories, map discovery and patient-record interfaces with medical charts. Integrated text consultations with attachments, meeting and payment APIs, and SSE notifications displayed through Service Workers.",
       "decisions": [
         {
@@ -246,7 +246,7 @@
     "role": "Front-End Developer · UI/UX Designer",
     "caseStudy": {
       "context": "A health and wellness e-commerce platform architected as a Yarn 4 monorepo with a public SEO-focused storefront and an operational React administration panel.",
-      "scope": "Designed the UI/UX and design tokens in Figma, structured shared workspace packages (@ganotic/ui and OpenAPI-generated @ganotic/types), built the Next.js 16 storefront with Serwist PWA and Altcha CAPTCHA, developed the Vite/React 19 admin panel with Jalali scheduling and QRCode 2FA, and verified flows with Vitest and Playwright.",
+      "scope": "Designed the UI/UX and design tokens in Figma, structured shared workspace packages (@ganotic/ui and OpenAPI-generated @ganotic/types), built the Next.js 16 storefront with Serwist PWA and Altcha CAPTCHA, developed the Vite/React 19 admin panel with Jalali scheduling and QRCode 2FA, and verified flows with Vitest.",
       "decisions": [
         {
           "title": "Monorepo architecture with shared UI tokens and OpenAPI types",
@@ -257,11 +257,11 @@
           "body": "Engineered the customer storefront with Persian RTL layouts, React Compiler optimizations, Serwist service-worker PWA support and privacy-friendly Altcha proof-of-work anti-bot protection."
         },
         {
-          "title": "Front-end security, Playwright E2E and Lighthouse CI",
-          "body": "Engineered the customer storefront and admin panel with CSP and Trusted Types policies, Zod validation, QRCode 2FA enrollment and Persian Jalali date pickers—backed by front-end Vitest unit tests, Playwright E2E flows and Lighthouse CI in GitHub Actions."
+          "title": "Front-end security, Vitest suite and Lighthouse CI",
+          "body": "Engineered the customer storefront and admin panel with CSP and Trusted Types policies, Zod validation, QRCode 2FA enrollment and Persian Jalali date pickers—backed by front-end Vitest unit tests and Lighthouse CI in GitHub Actions."
         }
       ],
-      "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and end-to-end Playwright coverage.",
+      "challenges": "Keeping a Next.js App Router storefront and a Vite SPA admin panel aligned on shared monorepo packages while maintaining strong SEO, Core Web Vitals scores and automated test coverage.",
       "result": "A Persian shopping interface and an administration panel supported by a reusable Figma design system.",
       "outcomes": [
         {
@@ -275,7 +275,7 @@
       ]
     },
     "highlights": [
-      "Implemented CSP/Trusted Types, Zod validation, Vitest unit tests and Playwright E2E + Lighthouse CI in GitHub Actions."
+      "Implemented CSP/Trusted Types, Zod validation, Vitest unit tests and Lighthouse CI in GitHub Actions."
     ]
   },
   "sepehr-pharmacy": {
@@ -341,7 +341,7 @@
     "role": "Front-End Developer",
     "highlights": [
       "Built multi-insurer prescriptions, MapLibre/PMTiles maps and React Flow cancer pathways with conflict handling.",
-      "Enforced DOMPurify XSS sanitization, Vite manualChunks splitting, GlobalErrorBoundary and 47 automated tests."
+      "Enforced DOMPurify XSS sanitization, Vite manualChunks splitting and GlobalErrorBoundary across clinical workflows."
     ],
     "caseStudy": {
       "context": "A medical-center platform with doctor, receptionist and patient panels, multi-insurer electronic prescriptions, self-hosted vector maps and interactive cancer treatment pathways.",
@@ -509,7 +509,7 @@
     "role": "Front-End Contributor",
     "highlights": [
       "Built course and contract interfaces with shared CVA UI components, GlobalErrorBoundary and guided tours.",
-      "Integrated Zod schema validation (19 modules), RBAC route guards and 13 Vitest specs in GitLab CI."
+      "Integrated Zod schema validation, RBAC route guards and Vitest tests for auth and form flows in GitLab CI."
     ],
     "screenshots": {
       "home": {

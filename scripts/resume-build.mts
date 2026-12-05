@@ -35,7 +35,7 @@ try {
       "--virtual-time-budget=2000",
       `--user-data-dir=${join(workDir, "chrome")}`,
       `--print-to-pdf=${generated}`,
-      pathToFileURL(join(root, "docs", "resume-draft.html")).href,
+      pathToFileURL(join(root, "resume-draft.html")).href,
     ],
     { stdio: "pipe", timeout: 30000 },
   );

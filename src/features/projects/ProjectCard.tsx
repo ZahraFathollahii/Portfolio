@@ -13,7 +13,6 @@ import { hasProjectDetails, projects } from "@/features/projects/projects.data";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { formatNumber } from "@/lib/format";
-import { isTodo } from "@/lib/todo";
 
 type ProjectCardProps = {
   project: (typeof projects)[number];
@@ -70,7 +69,7 @@ export async function ProjectCard({
             <li key={highlight}>{highlight}</li>
           ))}
         </ul>
-        {!isTodo(role) && (
+        {role.trim().length > 0 && (
           <dl className="mt-3 flex flex-wrap gap-x-2 text-xs">
             <dt className="text-muted">{t("labels.role")}</dt>
             <dd className="font-medium">{role}</dd>

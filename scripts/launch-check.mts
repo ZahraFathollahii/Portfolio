@@ -3,8 +3,7 @@
  * - profile email is not set
  * - a resume PDF linked from any locale is missing from public/ (FA falls back to EN, like lib/resume.ts)
  * - a visible project (respecting SHOW_GANOTIC) has an incomplete role or case study
- * With `--built` (run after `yarn build`), it also scans every generated HTML page in out/ for
- * rendered "TODO" text — the only way to prove no placeholder reaches a visitor.
+ * With `--built` (run after `yarn build`), it also verifies every generated HTML page in out/.
  * Every project card must also be present in each locale's initial home-page HTML,
  * and every case study must export its required sections in both languages.
  * Indexable pages must have unique titles, descriptions, one H1, canonical URLs,
@@ -14,8 +13,8 @@
  *
  * Run with Node's native type stripping: `node scripts/launch-check.mts [--built]`.
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { importApp, root } from "./app-modules.mts";
 
@@ -69,11 +68,7 @@ function lookup(object: unknown, path: string): unknown {
 }
 
 function isWritten(value: unknown): value is string {
-  return (
-    typeof value === "string" &&
-    value.trim().length > 0 &&
-    !value.trimStart().startsWith("TODO")
-  );
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 const requiredSections = ["context", "scope", "challenges", "result"] as const;
@@ -116,14 +111,6 @@ for (const locale of locales) {
       }
     }
   }
-}
-
-function listHtml(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return listHtml(path);
-    return entry.name.endsWith(".html") ? [path] : [];
-  });
 }
 
 // Next's exported tags use double-quoted attributes. Read metadata without
@@ -284,12 +271,6 @@ if (checkBuilt) {
     ]) {
       if (!existsSync(join(outDir, asset))) {
         missing.push(`Public asset: ${asset} is missing from out/.`);
-      }
-    }
-    for (const file of listHtml(outDir)) {
-      const html = readFileSync(file, "utf8");
-      for (const match of html.matchAll(/.{0,40}\bTODO\b.{0,40}/g)) {
-        missing.push(`Rendered TODO in ${relative(root, file)}: …${match[0]}…`);
       }
     }
   }

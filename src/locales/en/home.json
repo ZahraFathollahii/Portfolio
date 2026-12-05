@@ -1,13 +1,13 @@
 {
   "hero": {
     "role": "Front-End Developer",
-    "intro": "Front-End Developer with 4+ years of experience building React, Next.js and TypeScript applications and installable PWAs. I turn complex workflows into clear interfaces across healthcare, cybersecurity, pet-care and e-commerce.",
+    "intro": "Front-End Developer with 3+ years of experience building React, Next.js and TypeScript applications and installable PWAs. I turn complex workflows into clear interfaces across healthcare, cybersecurity, pet-care and e-commerce.",
     "location": "Tehran, Iran",
     "workMode": "Open to on-site, hybrid & remote roles",
     "available": "Available for opportunities",
     "photoAlt": "Portrait of Zahra Fathollahi",
     "healthcareBadge": "Enterprise Healthcare Platforms",
-    "healthcareDesc": "Healthcare and telemedicine interfaces, including Iran’s Ministry of Health platform",
+    "healthcareDesc": "Healthcare and telemedicine interfaces, including an authorized Ministry of Health telemedicine operator platform",
     "craftBadge": "Figma Design to Production",
     "craftDesc": "Figma UI/UX design, reusable components and responsive RTL/LTR interfaces",
     "headline": "Complex products.",
@@ -23,7 +23,7 @@
   },
   "about": {
     "title": "About",
-    "p1": "I started freelance front-end work in January 2023 and joined Pardazeshgaran Sepehr in Tehran in July 2023. At Sepehr, I have worked on 15+ production healthcare, pharmacy, insurance and cybersecurity products—including Iran’s Ministry of Health national telemedicine platform.",
+    "p1": "I started freelance front-end work in January 2023 and joined Pardazeshgaran Sepehr in Tehran in July 2023. At Pardazeshgaran Sepehr, I have worked on 15+ production healthcare, pharmacy, insurance and cybersecurity products—including an authorized Ministry of Health telemedicine operator platform (Salam).",
     "p2": "My engineering approach centers on SOLID design principles, Clean Code, reusable design systems, web performance optimization and predictable state management in cross-functional product teams—taking products from Figma wireframes to accessible, installable PWAs.",
     "p3": "I hold a master’s degree in Computer Software Engineering; my thesis evaluated a smart-school agent-based architecture using ATAM and formally verified system behavior with CSP in PAT."
   },
@@ -75,14 +75,14 @@
       "company": "Pardazeshgaran Sepehr",
       "frontend": {
         "title": "Front-End Developer",
-        "description": "Owned front-end architecture and feature delivery across 15+ production healthcare, pharmacy, insurance and security systems. Consolidated legacy screens into shared component libraries, engineered RBAC workspaces for 6+ clinical and operational roles, shipped real-time SSE/Socket.IO updates, integrated MapLibre/PMTiles self-hosted vector maps and wrote Vitest regression suites."
+        "description": "Built and maintained front-end features and shared UI patterns across 15+ production healthcare, pharmacy, insurance, and security products. Consolidated duplicated legacy screens across multiple platforms into shared component primitives and standardized form and table patterns, built RBAC workspaces for clinical and operational roles, shipped real-time SSE and Socket.IO updates, integrated MapLibre/PMTiles self-hosted vector maps, and wrote Vitest regression suites."
       }
     },
     "freelance": {
       "company": "Self-employed",
       "frontend": {
         "title": "Freelance Front-End Developer",
-        "description": "Worked remotely as a freelance front-end developer for client projects."
+        "description": "Built responsive user interfaces and reusable front-end components remotely for client web projects using React, TypeScript, and Figma."
       }
     },
     "sigma": {
@@ -124,10 +124,8 @@
     },
     "personal": {
       "title": "Personal Details",
-      "birthDateLabel": "Date of Birth",
-      "birthDateValue": "August 26, 2000",
-      "maritalStatusLabel": "Marital Status",
-      "maritalStatusValue": "Single",
+      "birthYearLabel": "Birth Year",
+      "birthYearValue": "Born 2000",
       "locationLabel": "Location",
       "locationValue": "Tehran, Iran",
       "availabilityLabel": "Status",

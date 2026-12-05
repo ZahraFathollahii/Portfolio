@@ -5,7 +5,6 @@ import { degrees, thesis } from "@/content/education";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { formatNumber } from "@/lib/format";
-import { isTodo } from "@/lib/todo";
 
 type ResearchProps = {
   locale: Locale;
@@ -36,7 +35,7 @@ export async function Research({ locale }: ResearchProps) {
           {degrees.map((degree) => {
             const year = degree.yearKey ? t(degree.yearKey) : null;
             const details = [
-              year && !isTodo(year) ? year : null,
+              year ? year : null,
               degree.noteKey ? t(degree.noteKey) : null,
               t("research.degrees.gpa", {
                 value: formatNumber(degree.gpa.value, locale, {
@@ -124,12 +123,8 @@ export async function Research({ locale }: ResearchProps) {
           <dl className="mt-4 divide-y divide-border/50 text-sm">
             {[
               {
-                label: t("research.personal.birthDateLabel"),
-                value: t("research.personal.birthDateValue"),
-              },
-              {
-                label: t("research.personal.maritalStatusLabel"),
-                value: t("research.personal.maritalStatusValue"),
+                label: t("research.personal.birthYearLabel"),
+                value: t("research.personal.birthYearValue"),
               },
               {
                 label: t("research.personal.locationLabel"),

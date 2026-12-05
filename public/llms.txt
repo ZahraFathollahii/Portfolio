@@ -1,7 +1,7 @@
 # Zahra Fathollahi — Front-End Developer
 
 ## Profile
-- 4+ years of experience building web applications and installable PWAs with React, Next.js and TypeScript.
+- 3+ years of experience building web applications and installable PWAs with React, Next.js and TypeScript.
 - Domains: healthcare, cybersecurity, pet-care and e-commerce.
 - Location: Tehran, Iran.
 - Portfolio: https://zahrafathollahi.ir
@@ -12,26 +12,27 @@
 - LinkedIn: https://www.linkedin.com/in/zahra-fathollahi
 
 ## Experience
-- Front-End Developer, Pardazeshgaran Sepehr, July 2023–present: built and maintained front ends across 15+ healthcare, pharmacy, insurance and cybersecurity products; reusable components, role-based workflows and responsive PWAs.
+- Front-End Developer, Pardazeshgaran Sepehr, July 2023–present: built and maintained front-end features and shared UI patterns across 15+ healthcare, pharmacy, insurance and cybersecurity products; reusable components, role-based workflows and responsive PWAs.
+- Freelance Front-End Developer, Self-employed, January 2023–June 2023: built responsive user interfaces and reusable front-end components remotely using React, TypeScript and Figma.
 - Robotics Instructor, SIGMA Educational Company, July 2021–June 2023: Arduino, Scratch and mBlock teaching; judged national robotics competitions at the University of Tehran.
 
 ## Technical Skills
 - React, Next.js, TypeScript, JavaScript, HTML5, CSS3, RESTful APIs, Axios, i18next and RTL/LTR.
 - Redux Toolkit, TanStack Query, React Hook Form and Zod.
-- Tailwind CSS, Ant Design, Framer Motion, React Flow, Recharts, Highcharts and Leaflet.
-- SOLID Design Principles, Clean Code, Front-End Architecture, Design Systems, Web Performance and Agile (Scrum/Kanban).
+- Tailwind CSS, Ant Design, Framer Motion, React Flow, Recharts, Highcharts, MapLibre GL / PMTiles and Leaflet.
+- SOLID Design Principles, Clean Code, Front-End Architecture, Monorepo Architecture, Design Systems, Web Performance and Cross-functional Collaboration.
 - PWA, Service Workers, Socket.IO and Server-Sent Events (SSE).
-- Testing: Vitest.
+- Testing: Vitest, MSW.
 - Git, GitLab, GitHub Actions, Vite, Figma and Chrome DevTools.
-- Familiar with: Zustand, React Testing Library, Jest, Cypress, Material UI and Nx.
+- Familiar with: Zustand, React Testing Library, Cypress and Nx.
 
 ## Projects
-- Ganotic: https://ganotic.ir — health and wellness e-commerce; Next.js PWA storefront with Persian RTL, React admin panel, order management, catalog filtering, payment integration and a Figma design system.
-- MSSP: https://mssp.inhso.ir — managed security services; administrator, customer and SOC workspaces, security dashboards, TanStack Query API caching and pagination, and Vitest tests for API services and authentication.
-- PicoPet: https://picopet.ir — veterinary care; appointments, pet medical records, role-based interfaces, Persian/English localization and TanStack Query caching.
-- Salam: https://inhso.ir/ — Ministry of Health national platform; Jalali booking, filterable specialist directories with infinite loading and map discovery, patient records and medical charts, text consultations, meeting/payment APIs and SSE browser alerts through Service Workers.
+- Ganotic (October 2026): health and wellness e-commerce; Yarn 4 monorepo with Next.js 16 Persian RTL PWA storefront (Serwist, Altcha), React 19 admin panel, order management, catalog filtering, payment integration, Vitest tests and a Figma design system.
+- MSSP: https://mssp.inhso.ir — managed security services; administrator, customer and SOC workspaces, security dashboards, TanStack Query API caching and pagination, and Vitest + React Testing Library tests for auth guards and API adapters.
+- PicoPet: veterinary care; appointments, pet medical records, role-based interfaces, Persian/English localization and TanStack Query caching.
+- Salam: https://inhso.ir/ — authorized Ministry of Health telemedicine operator platform; Jalali booking, filterable specialist directories with infinite loading and Leaflet map discovery, patient records and medical charts, text consultations, meeting/payment APIs and SSE browser alerts through Service Workers, backed by Vitest + MSW tests.
 - Sepehr Pharmacy: https://pharmacy.isikato.ir/drgharaee — pharmacy management and e-commerce; product and prescription checkout, inventory tools, real-time updates and PWA installation/update flows.
-- Sepehr Salamat (INHS): https://inhs.isikato.ir — medical center and cancer pathway system; multi-insurer e-prescriptions, appointments, patient records and interactive React Flow treatment pathways.
+- Sepehr Salamat (INHS): https://inhs.isikato.ir — medical center and cancer pathway system; multi-insurer e-prescriptions, appointments, patient records, MapLibre GL / PMTiles vector maps and interactive React Flow treatment pathways.
 - Payesh: https://payesh.inhso.ir/login — occupational health monitoring platform.
 
 ## Education
@@ -49,9 +50,7 @@
 - Hub Panel: Developed role-specific workspaces for service catalogs, client assignments and service requests. Integrated API-driven operational charts, reports and downloadable service documentation.
 - Laboratory Management: Implemented electronic and paper prescription workflows across insurance providers. Developed laboratory-result upload, review and patient-facing retrieval interfaces.
 - Paraclinic Management: https://paraclinic.isikato.ir/home — Developed multi-insurer prescription inquiry, service selection and submission workflows. Integrated insurance-specific service search, attachment uploads and cached API queries.
-- Pharmacy Aggregator: https://pharmacy.isikato.ir/ — Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels. Developed pharmacy discovery with maps, paginated loading and normalized API responses.
-- Pardazeshgaran Sepehr Website: https://picsepehr.com/ — Developed article-publishing interfaces with rich-text editing and media uploads. Implemented localized route metadata and responsive product, article and company-information pages.
-- Registration Portal: https://mokamel.isikato.ir/ — Implemented applicant profiles, family-information forms and supporting-document submission workflows. Developed administrator monitoring with chart drill-downs, filtered user lists and account controls.
-- Training Management: Developed course, training-run and contract-management interfaces within organization-specific workspaces. Integrated Zod-validated APIs, CSRF-token handling and recovery from active-assignment changes.
-
-These descriptions concern frontend contributions. Supplied backend repositories are not claimed as backend development work.
+- Pharmacy Aggregator: https://pharmacy.isikato.ir/ — Implemented prescription reservation and order-tracking workflows across patient, operator and pharmacy-supervisor panels. Developed pharmacy discovery with MapLibre GL / PMTiles maps, paginated loading and normalized API responses.
+- Pardazeshgaran Sepehr Website: Developed article-publishing interfaces with rich-text editing and media uploads. Implemented localized route metadata and responsive product, article and company-information pages.
+- Registration Portal: Implemented applicant profiles, family-information forms and supporting-document submission workflows. Developed administrator monitoring with chart drill-downs, filtered user lists and account controls.
+- Training Management: Developed course, training-run and contract-management interfaces within organization-specific workspaces. Integrated Zod-validated APIs, CSRF-token handling and Vitest tests in GitLab CI.

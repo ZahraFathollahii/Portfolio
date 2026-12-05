@@ -4,7 +4,7 @@
  * so translation keys must never be built with template strings.
  * Exception: slug-keyed namespaces (`<slug>.field`), whose fields are read with typed template keys —
  * there a key counts as used when its slug appears as a literal (TypeScript checks the fields).
- * Values starting with "TODO" are listed as a reminder, not an error.
+ * Values must be non-empty.
  *
  * Run with Node's native type stripping: `node scripts/i18n-check.mts`.
  */
@@ -47,7 +47,6 @@ function listSourceFiles(dir: string): string[] {
 }
 
 const errors: string[] = [];
-const todos: string[] = [];
 const locales = readdirSync(localesDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
@@ -72,8 +71,6 @@ for (const file of files) {
         );
       if (value.trim() === "")
         errors.push(`${locale}/${file}: empty value for "${key}"`);
-      if (value.trimStart().startsWith("TODO"))
-        todos.push(`${locale}/${file}: ${key}`);
     }
   }
 
@@ -91,12 +88,6 @@ for (const file of files) {
       errors.push(`${referenceLocale}/${file}: unused "${key}"`);
     }
   }
-}
-
-if (todos.length > 0) {
-  console.log(
-    `TODO values (${todos.length}) — render nothing until written:\n  ${todos.join("\n  ")}`,
-  );
 }
 
 if (errors.length > 0) {

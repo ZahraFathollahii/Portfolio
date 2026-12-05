@@ -7,7 +7,7 @@ import { getT } from "@/i18n/getT";
 import { defaultLocale, locales } from "@/i18n/settings";
 import { cn } from "@/lib/cn";
 import { inter, iransans } from "@/lib/fonts";
-import { languageAlternates } from "@/lib/seo";
+import { languageAlternates, localeUrl } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT(defaultLocale, "common");
@@ -16,7 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("site.title"),
     description: t("site.description"),
     robots: { index: false, follow: true },
-    alternates: { languages: languageAlternates() },
+    alternates: {
+      canonical: localeUrl(defaultLocale),
+      languages: languageAlternates(),
+    },
   };
 }
 
@@ -40,13 +43,11 @@ export default async function RootPage() {
     >
       <head>
         <ThemeScript />
+        <meta
+          httpEquiv="refresh"
+          content={`0;url=${BASE_PATH}/${defaultLocale}/`}
+        />
         <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
-        <noscript>
-          <meta
-            httpEquiv="refresh"
-            content={`0;url=${BASE_PATH}/${defaultLocale}/`}
-          />
-        </noscript>
       </head>
       <body>
         <main className="grid min-h-dvh place-items-center">

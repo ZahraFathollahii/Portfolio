@@ -22,3 +22,6 @@ next-env.d.ts
 
 # Original unstripped portrait source
 photo-source/
+
+# Local editable resume source (compiled PDF lives in public/resume/)
+resume-draft.html

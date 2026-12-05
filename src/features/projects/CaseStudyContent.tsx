@@ -9,7 +9,6 @@ import { ScreenshotGallery } from "@/features/projects/ScreenshotGallery";
 import { getT } from "@/i18n/getT";
 import type { Locale } from "@/i18n/settings";
 import { formatNumber } from "@/lib/format";
-import { isTodo } from "@/lib/todo";
 
 type CaseStudyContentProps = {
   project: (typeof caseStudyProjects)[number];
@@ -18,7 +17,9 @@ type CaseStudyContentProps = {
 
 type Block = { id: string; title: string; content: ReactNode };
 
-/** Unwritten (TODO) parts are dropped before numbering, so no empty heading or gap in the count. */
+const isWritten = (value: string) => value.trim().length > 0;
+
+/** Unwritten parts are dropped before numbering, so no empty heading or gap in the count. */
 export async function CaseStudyContent({
   project,
   locale,
@@ -27,21 +28,21 @@ export async function CaseStudyContent({
   const { slug } = project;
 
   const prose = (id: string, title: string, text: string): Block | null =>
-    isTodo(text)
-      ? null
-      : {
+    isWritten(text)
+      ? {
           id,
           title,
           content: <p className="text-lead text-pretty text-muted">{text}</p>,
-        };
+        }
+      : null;
 
   const decisions = t(`${slug}.caseStudy.decisions`, {
     returnObjects: true,
-  }).filter((decision) => !isTodo(decision.title));
+  }).filter((decision) => isWritten(decision.title));
   const result = t(`${slug}.caseStudy.result`);
   const outcomes = t(`${slug}.caseStudy.outcomes`, {
     returnObjects: true,
-  }).filter((outcome) => !isTodo(outcome.title) && !isTodo(outcome.body));
+  }).filter((outcome) => isWritten(outcome.title) && isWritten(outcome.body));
   const gallery = await getScreenshotGallery(slug, locale);
 
   const blocks = [
@@ -65,7 +66,7 @@ export async function CaseStudyContent({
           {decisions.map((decision) => (
             <li key={decision.title}>
               <Heading level={3}>{decision.title}</Heading>
-              {!isTodo(decision.body) && (
+              {isWritten(decision.body) && (
                 <p className="mt-2 text-pretty text-muted">{decision.body}</p>
               )}
             </li>
@@ -78,7 +79,7 @@ export async function CaseStudyContent({
       t("caseStudy.challenges"),
       t(`${slug}.caseStudy.challenges`),
     ),
-    !isTodo(result) && {
+    isWritten(result) && {
       id: "result",
       title: t("caseStudy.result"),
       content: (

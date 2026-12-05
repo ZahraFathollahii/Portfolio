@@ -46,7 +46,7 @@ import preview24 from "@/assets/projects/training-management/mobile-preview.webp
 import type { ProjectSlug } from "@/features/projects/projects.data";
 import type { Screenshot } from "@/features/projects/types";
 
-// Public pages captured without authentication. Provenance: docs/project-screenshots.json.
+// Public pages captured without authentication.
 export const screenshots: Partial<Record<ProjectSlug, readonly Screenshot[]>> =
   {
     mssp: [

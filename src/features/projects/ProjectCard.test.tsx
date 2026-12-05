@@ -46,7 +46,7 @@ describe("ProjectCard", () => {
     expect(live).toHaveAccessibleDescription("MSSP");
   });
 
-  it("renders nothing for an unwritten (TODO) role", async () => {
+  it("renders nothing for an empty role", async () => {
     const originalGetT = getTModule.getT;
     const spy = vi
       .spyOn(getTModule, "getT")
@@ -54,7 +54,7 @@ describe("ProjectCard", () => {
         const realT = await originalGetT(locale, ns);
         if (ns === "projects") {
           const fakeT = (key: string, ...rest: unknown[]) => {
-            if (key === "payesh.role") return "TODO: unwritten role";
+            if (key === "payesh.role") return "   ";
             return (realT as unknown as (...args: unknown[]) => unknown)(
               key,
               ...rest,
@@ -68,7 +68,6 @@ describe("ProjectCard", () => {
     try {
       const card = await renderCard("payesh");
       expect(within(card).queryByText("My role")).not.toBeInTheDocument();
-      expect(card).not.toHaveTextContent("TODO");
     } finally {
       spy.mockRestore();
     }
@@ -113,7 +112,7 @@ describe("ProjectCard", () => {
       name: "مشارکت‌های فنی",
     });
     expect(within(contributions).getAllByRole("listitem")).toHaveLength(2);
-    expect(contributions).toHaveTextContent("اعتبارسنجی Zod");
+    expect(contributions).toHaveTextContent(/اعتبارسنجی.*Zod/);
     expect(
       within(card).getByRole("link", { name: "سامانه‌ی مدیریت آموزش" }),
     ).toHaveAttribute("href", "/fa/projects/training-management/");

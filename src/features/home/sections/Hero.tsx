@@ -146,7 +146,7 @@ export async function Hero({ locale }: HeroProps) {
                 className="order-first text-3xl font-semibold tracking-tight text-text"
                 dir="ltr"
               >
-                {formatNumber(4, locale)}+
+                {formatNumber(3, locale)}+
               </dd>
             </div>
             <div className="flex items-center gap-3">

@@ -5,7 +5,7 @@ import type { Project } from "@/features/projects/types";
 const allProjects = [
   {
     slug: "ganotic",
-    url: "https://ganotic.ir",
+    url: null,
     techs: [
       "Next.js",
       "React",
@@ -15,7 +15,6 @@ const allProjects = [
       "Zod",
       "PWA",
       "Vitest",
-      "Playwright",
       "Figma",
     ],
     statusKey: "status.ganoticLaunch",
@@ -57,7 +56,7 @@ const allProjects = [
   },
   {
     slug: "picopet",
-    url: "https://picopet.ir",
+    url: null,
     techs: [
       "React",
       "TypeScript",
@@ -273,7 +272,7 @@ const allProjects = [
   },
   {
     slug: "sepehr-website",
-    url: "https://picsepehr.com/",
+    url: null,
     techs: [
       "React",
       "JavaScript",
@@ -290,7 +289,7 @@ const allProjects = [
   },
   {
     slug: "registration-portal",
-    url: "https://mokamel.isikato.ir/",
+    url: null,
     techs: [
       "React",
       "JavaScript",
