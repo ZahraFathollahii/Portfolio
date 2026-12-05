@@ -52,7 +52,7 @@ export const experience = [
         id: "instructor",
         titleKey: "experience.sigma.instructor.title",
         descriptionKey: "experience.sigma.instructor.description",
-        start: "2021-07-01",
+        start: "2021-04-01",
         end: "2023-06-01",
         techs: ["Arduino", "mBlock", "Scratch"],
       },

@@ -1,7 +1,7 @@
 {
   "hero": {
     "role": "Front-End Developer",
-    "intro": "Front-End Developer with 3+ years of experience building React, Next.js and TypeScript applications and installable PWAs. I turn complex workflows into clear interfaces across healthcare, cybersecurity, pet-care and e-commerce.",
+    "intro": "Front-End Developer with 4+ years of experience building React, Next.js and TypeScript applications and installable PWAs. I turn complex workflows into clear interfaces across healthcare, cybersecurity, pet-care and e-commerce.",
     "location": "Tehran, Iran",
     "workMode": "Open to on-site, hybrid & remote roles",
     "available": "Available for opportunities",
@@ -68,14 +68,14 @@
     "present": "Present",
     "locations": {
       "tehranRemote": "Tehran · Remote",
-      "tehranOnsite": "Tehran · On-site",
+      "tehranOnsite": "Tehran, Iran · Full-time",
       "tehranHybrid": "Tehran · Hybrid (online & on-site)"
     },
     "sepehr": {
       "company": "Pardazeshgaran Sepehr",
       "frontend": {
         "title": "Front-End Developer",
-        "description": "Built and maintained front-end features and shared UI patterns across 15+ production healthcare, pharmacy, insurance, and security products. Consolidated duplicated legacy screens across multiple platforms into shared component primitives and standardized form and table patterns, built RBAC workspaces for clinical and operational roles, shipped real-time SSE and Socket.IO updates, integrated MapLibre/PMTiles self-hosted vector maps, and wrote Vitest regression suites."
+        "description": "Developed and maintained front-end architectures across 15+ production healthcare, e-commerce, pharmacy, and cybersecurity applications within Agile (Scrum/Kanban) teams: Payment, Checkout & Map Flows: Built client-side e-commerce and prescription checkout flows—handling cart state, courier/delivery selection, interactive vector/tile maps (MapLibre GL, Leaflet), payment gateway redirects, and client-side payment status handling upon gateway return. Complex State & Workflow Engines: Engineered interactive clinical workflow editors (React Flow, Highcharts) and multi-step, schema-validated forms (React Hook Form, Zod) with version-conflict checks, retry-safe request IDs, and recoverable draft persistence using Redux Toolkit and TanStack Query. Architecture, Security & Design Systems: Built documented, accessible, bilingual (FA/EN, RTL/LTR) component libraries and role-based UI views (RBAC), consuming multi-insurer REST APIs and real-time event streams (SSE, Service Workers). Performance & Reliability: Improved runtime rendering and Core Web Vitals via code-splitting, memoization, and TanStack Query caching, while maintaining strict TypeScript type safety and schema validation across modules."
       }
     },
     "freelance": {
