@@ -5,7 +5,7 @@ import type { Project } from "@/features/projects/types";
 const allProjects = [
   {
     slug: "ganotic",
-    url: null,
+    url: "https://ganotic.ir",
     techs: [
       "Next.js",
       "React",
