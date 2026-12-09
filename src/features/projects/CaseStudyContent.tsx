@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Container, Heading } from "@/components/ui";
+import { GanoticXRay } from "@/features/projects/xray/GanoticXRay";
 import { CaseStudyBlock } from "@/features/projects/CaseStudyBlock";
 import { GalleryPrivacyNote } from "@/features/projects/GalleryPrivacyNote";
 import { getScreenshotGallery } from "@/features/projects/getScreenshotGallery";
@@ -105,6 +106,12 @@ export async function CaseStudyContent({
 
   return (
     <Container>
+      {slug === "ganotic" && (
+        <GanoticXRay
+          locale={locale}
+          content={t("ganotic.xray", { returnObjects: true })}
+        />
+      )}
       {blocks.map((block, index) => (
         <CaseStudyBlock
           key={block.id}

@@ -1,0 +1,39 @@
+.window {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+.window[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+@starting-style {
+  .window[open] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.window::backdrop {
+  transition: opacity 160ms ease;
+}
+.cursor {
+  animation: blink 1.2s step-end infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .window::backdrop {
+    transition: none;
+  }
+  .cursor {
+    animation: none;
+  }
+}

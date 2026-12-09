@@ -286,7 +286,116 @@
       "Built a Persian RTL storefront with product discovery, cart, wishlist, OTP sign-in and a multi-step checkout with address and delivery selection.",
       "Developed admin interfaces for product catalog, orders and customer reviews, with shared UI components and typed API integration.",
       "Designed the UI/UX in Figma and built an installable Next.js PWA with SEO, accessibility and Vitest coverage."
-    ]
+    ],
+    "xray": {
+      "entry": "Under the Hood",
+      "tabs": ["Architecture", "Engineering Decisions", "Data Flow"],
+      "intro": "A focused view of the storefront and admin boundaries in the Yarn workspace. Select a node to inspect its connections.",
+      "evidence": "Verified against the local Ganotic source. This diagram focuses on the front-end boundary; it is not the complete deployment topology.",
+      "connections": "Connected to",
+      "responsibility": "Responsibility",
+      "dependencies": "Dependencies",
+      "purpose": "Architectural purpose",
+      "context": "Context",
+      "approach": "Approach",
+      "reasoning": "Reasoning",
+      "benefits": "Benefits",
+      "tradeoffs": "Trade-offs",
+      "flowIntro": "Signed-in cart: changing an item quantity. Select a step to follow the request, response and failure path.",
+      "nodes": [
+        {
+          "title": "Next.js storefront",
+          "responsibility": "Customer-facing shopping experience using Next.js App Router and React.",
+          "dependencies": "Shared UI, generated API types, TanStack Query and the browser API client.",
+          "purpose": "Keep customer journeys and storefront rendering separate from administration."
+        },
+        {
+          "title": "React admin",
+          "responsibility": "Commerce operations in a separate Vite / React application.",
+          "dependencies": "Shared UI, generated API types and TanStack Query.",
+          "purpose": "Let operational workflows evolve independently of the storefront runtime."
+        },
+        {
+          "title": "Shared UI",
+          "responsibility": "@ganotic/ui exports shared styles, fonts and React components.",
+          "dependencies": "React and Tailwind CSS peer dependencies.",
+          "purpose": "Keep common interface primitives and design tokens aligned across both applications."
+        },
+        {
+          "title": "API contracts",
+          "responsibility": "@ganotic/types generates storefront and admin types from OpenAPI documents.",
+          "dependencies": "OpenAPI documents and openapi-typescript generation.",
+          "purpose": "Make API shape changes visible to TypeScript consumers; runtime validation remains a separate concern."
+        },
+        {
+          "title": "API integration",
+          "responsibility": "The storefront browser client sends same-origin requests under /api/v1 to the NestJS API.",
+          "dependencies": "Typed requests, session refresh and structured ApiError responses.",
+          "purpose": "Centralize transport and authentication handling outside individual components."
+        },
+        {
+          "title": "Verification",
+          "responsibility": "Vitest covers front-end units; Playwright exercises storefront flows, including cart behavior.",
+          "dependencies": "Application code and browser test scenarios.",
+          "purpose": "Check behavior at both isolated and user-journey boundaries."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "One workspace, distinct applications",
+          "context": "The storefront and operations panel have different routing and rendering needs.",
+          "approach": "Use Yarn workspaces with Next.js for the storefront and Vite / React for administration.",
+          "reasoning": "Share UI and API contracts while preserving separate application entry points.",
+          "benefits": "Shared changes can be reviewed alongside their consumers.",
+          "tradeoffs": "Shared package changes require checks in both applications."
+        },
+        {
+          "title": "Share contracts, keep transport explicit",
+          "context": "Both front ends need to agree with the backend data model.",
+          "approach": "Generate types from OpenAPI and use an explicit browser API client.",
+          "reasoning": "Compile-time contracts help identify shape drift; transport owns refresh and error conversion.",
+          "benefits": "Components consume typed data without repeating request plumbing.",
+          "tradeoffs": "Generated types need regeneration and do not validate runtime payloads on their own."
+        },
+        {
+          "title": "Server-authoritative cart, separate guest storage",
+          "context": "Guests need a cart before signing in, but prices must come from the server.",
+          "approach": "Store guest variant IDs and quantities locally; fetch preview totals. For signed-in users, cache server cart responses in TanStack Query.",
+          "reasoning": "Separate browser persistence from authoritative pricing and account state.",
+          "benefits": "A successful quantity mutation replaces the cached cart with the server response.",
+          "tradeoffs": "Pricing needs an API response; session, preview and mutation failures need distinct handling."
+        }
+      ],
+      "steps": [
+        {
+          "title": "01 · Change quantity",
+          "body": "The cart line invokes useCartMutations().setQty. Zero means remove the line."
+        },
+        {
+          "title": "02 · Bound the mutation",
+          "body": "The hook clamps quantity to 0–10. This path follows the signed-in branch; guests update the local guest store instead."
+        },
+        {
+          "title": "03 · Send typed request",
+          "body": "The browser API client sends PUT /cart/items/:variantId, or DELETE for zero, under /api/v1. Session refresh and ApiError conversion live in this layer."
+        },
+        {
+          "title": "04 · Return the server cart",
+          "body": "The authenticated NestJS cart controller delegates to CartService.setQty and returns CartDto."
+        },
+        {
+          "title": "05 · Update the interface",
+          "body": "On success, setQueryData replaces the [\"cart\"] cache with the returned cart. The subscribed cart UI renders updated quantities and totals."
+        },
+        {
+          "title": "↳ Failure path",
+          "body": "The mutation error callback shows a localized danger toast. Cart query failures render an alert and retry action; a failed mutation does not replace the cache."
+        }
+      ],
+      "error": "This feature could not be loaded. Reload the page to try again.",
+      "reload": "Reload page",
+      "loading": "Loading architecture…"
+    }
   },
   "sepehr-pharmacy": {
     "title": "Sepehr Online Pharmacy",

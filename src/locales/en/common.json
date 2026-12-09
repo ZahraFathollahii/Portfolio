@@ -34,5 +34,40 @@
   "footer": {
     "copyright": "© {{year}} Zahra Fathollahi",
     "built": "Built with Next.js & Tailwind CSS"
+  },
+  "terminal": {
+    "open": "Open developer terminal",
+    "close": "Close terminal",
+    "input": "Command",
+    "run": "Run",
+    "loading": "Loading terminal…",
+    "welcome": "Welcome, curious developer! 👋\n\nYou've discovered a little corner of my portfolio.\n\nType 'help' to explore.",
+    "unknown": "404: Command not found. Type 'help' to see available commands.",
+    "coffee": "Caffeine dependency installed successfully. ☕",
+    "bug": "It's not a bug. It's a feature with personality.",
+    "sudo": "403 Forbidden. Nice try, though.",
+    "hire": "200 OK — Let's build something great!",
+    "unavailable": "Ganotic is currently hidden from the portfolio.",
+    "commands": {
+      "help": "List commands",
+      "whoami": "Meet Zahra",
+      "skills": "Primary technologies",
+      "projects": "Selected work",
+      "ganotic": "Explore Ganotic",
+      "experience": "Professional background",
+      "github": "GitHub profile",
+      "linkedin": "LinkedIn profile",
+      "contact": "Get in touch",
+      "coffee": "Install caffeine",
+      "bug": "Inspect a bug",
+      "sudo": "Try elevated access",
+      "hire": "Build together",
+      "clear": "Clear history",
+      "exit": "Close terminal"
+    },
+    "history": "Command history",
+    "error": "This feature could not be loaded. Reload the page to try again.",
+    "reload": "Reload page",
+    "trigger": "Developer terminal"
   }
 }
