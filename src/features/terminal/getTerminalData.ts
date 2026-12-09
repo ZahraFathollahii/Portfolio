@@ -19,7 +19,6 @@ export async function getTerminalData(locale: Locale): Promise<TerminalData> {
     labels: {
       history: common("terminal.history"),
       open: common("terminal.open"),
-      trigger: common("terminal.trigger"),
       close: common("terminal.close"),
       input: common("terminal.input"),
       run: common("terminal.run"),

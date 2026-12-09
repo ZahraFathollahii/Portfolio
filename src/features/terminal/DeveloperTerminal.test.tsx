@@ -34,7 +34,8 @@ async function openTerminal(locale: "en" | "fa" = "en") {
   render(<TerminalTrigger data={data} />);
   const trigger = screen.getByRole("button", { name: data.labels.open });
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(within(trigger).getByText(data.labels.trigger)).toBeVisible();
+  expect(trigger.textContent).toBe("");
+  expect(trigger).toHaveAttribute("title", data.labels.open);
   await user.click(trigger);
   const input = await screen.findByRole("textbox", { name: data.labels.input });
   await waitFor(() => expect(input).toHaveFocus());

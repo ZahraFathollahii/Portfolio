@@ -67,7 +67,6 @@
     },
     "history": "Command history",
     "error": "This feature could not be loaded. Reload the page to try again.",
-    "reload": "Reload page",
-    "trigger": "Developer terminal"
+    "reload": "Reload page"
   }
 }
